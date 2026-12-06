@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>邱小民社會 - 課程報名與教材寄送</title>
+    <!-- 引入 Tailwind CSS 與 Supabase -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=PingFang+TC:wght@400;500;600;700&display=swap');
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif; 
+            background-color: #F8FAFC; 
+            color: #334155; 
+        }
+        
+        .input-field {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s ease;
+        }
+        .input-field:focus {
+            border-color: #0284c7;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+        }
+        
+        select.input-field {
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+        
+        .custom-checkbox {
+            accent-color: #0284c7;
+            width: 1.1rem;
+            height: 1.1rem;
+            cursor: pointer;
+        }
+        
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            opacity: 0;
+        }
+        .expandable-content.active {
+            max-height: 150px;
+            opacity: 1;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-start justify-center p-4 pb-24 antialiased">
+
+    <div class="w-full max-w-lg bg-white rounded-2xl p-6 md:p-8 shadow-xl shadow-slate-200/50 my-4 border border-slate-100">
+        
+        <!-- 通用大標題 -->
+        <div class="text-center mb-6 border-b border-slate-100 pb-5">
+            <h1 class="text-2xl font-bold text-slate-800 tracking-tight">線上課程｜報名與教材寄送</h1>
+            <p class="text-sm text-slate-500 mt-1.5">請填寫學員資料並選擇場次，行政中心將盡速為您安排寄送！</p>
+        </div>
+
+        <form id="signup-form" class="space-y-6" onsubmit="submitForm(event)">
+            <input type="hidden" id="field-uid">
+
+            <!-- 🌟 LINE 帳號自動綁定與暱稱顯示區（右上角清楚呈現小名） -->
+            <div class="p-3.5 bg-sky-50/80 border border-sky-100 rounded-xl flex justify-between items-center shadow-xs">
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs font-bold text-sky-800 bg-sky-200/60 px-2.5 py-1 rounded-md">LINE 綁定帳號</span>
+                </div>
+                <span id="display-nickname" class="text-sm font-bold text-sky-900 tracking-wide animate-pulse">連線讀取中...</span>
+            </div>
+
+            <!-- 1. 置頂提問：得知管道 -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-sm">
+                <label class="block text-sm text-slate-800 mb-3 font-bold">您是從哪裡得知本次直播講座？ <span class="text-rose-500">*</span></label>
+                <select id="source-channel" required class="w-full input-field rounded-lg px-4 py-3 text-[16px] appearance-none bg-white">
+                    <option value="" disabled selected>請選擇得知管道...</option>
+                    <option value="Facebook 粉絲專頁">Facebook 粉絲專頁</option>
+                    <option value="Google 官方網站">Google 官方網站</option>
+                    <option value="Line 官方社群">Line 官方社群</option>
+                </select>
+            </div>
+
+            <div class="space-y-5 pt-2">
+                <!-- 學生姓名 -->
+                <div>
+                    <label class="block text-sm text-slate-700 mb-1.5 font-semibold">學生姓名 <span class="text-rose-500">*</span></label>
+                    <input type="text" id="student-name" required class="w-full input-field rounded-lg px-4 py-3 text-[16px]" placeholder="請輸入真實姓名">
+                </div>
+
+                <!-- 聯絡電話 -->
+                <div>
+                    <label class="block text-sm text-slate-700 mb-1.5 font-semibold">聯絡電話 (家長/學生) <span class="text-rose-500">*</span></label>
+                    <input type="tel" id="contact-phone" required class="w-full input-field rounded-lg px-4 py-3 text-[16px]" placeholder="例如：0912-345-678">
+                </div>
+
+                <!-- 聯絡信箱 -->
+                <div>
+                    <label class="block text-sm text-slate-700 mb-1.5 font-semibold">聯絡信箱 <span class="text-rose-500">*</span></label>
+                    <input type="email" id="email" required class="w-full input-field rounded-lg px-4 py-3 text-[16px]" placeholder="example@email.com">
+                    <p class="text-xs text-slate-500 mt-1">⚠️ 此信箱將作為發送直播課或講座連結用途，請務必填寫正確。</p>
+                </div>
+
+                <!-- 就讀學校 -->
+                <div>
+                    <label class="block text-sm text-slate-700 mb-1.5 font-semibold">就讀學校 <span class="text-rose-500">*</span></label>
+                    <input type="text" id="school" required class="w-full input-field rounded-lg px-4 py-3 text-[16px]" placeholder="例如：中正國中">
+                </div>
+
+                <!-- 就讀年級：切換即自動吐出文案 -->
+                <div>
+                    <label class="block text-sm text-slate-700 mb-1.5 font-semibold">目前就讀年級 <span class="text-rose-500">*</span></label>
+                    <select id="grade" required onchange="updateAvailableSessions()" class="w-full input-field rounded-lg px-4 py-3 text-[16px] appearance-none bg-white">
+                        <option value="" disabled selected>請選擇您目前的年級...</option>
+                        <option value="國七">小六升國七／國七</option>
+                        <option value="國八">國七升國八／國八</option>
+                        <option value="國九">國八升國九／國九</option>
+                    </select>
+                </div>
+
+                <!-- 2. 動態注入後端文案區塊 -->
+                <div id="grade-intro-container" class="hidden bg-sky-50/50 p-5 rounded-xl border border-sky-100 shadow-sm transition-all duration-300">
+                </div>
+
+                <!-- 3. 動態注入後端場次 Checkbox 區塊 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <label class="block text-sm text-slate-900 mb-2 font-bold">請勾選您想參與的直播場次 (可複選) <span class="text-rose-500">*</span></label>
+                    <p class="text-xs text-slate-500 mb-3">系統將根據您上方選擇的年級，自動列出專屬可報名的場次：</p>
+                    <div id="dynamic-sessions-container" class="space-y-2">
+                        <span class="text-xs text-slate-400">請先上方選擇「目前就讀年級」，即可載入對應場次...</span>
+                    </div>
+                </div>
+
+                <!-- 4. 教材寄送資訊 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 shadow-sm">
+                    <h3 class="text-sm font-bold text-slate-800 border-l-4 border-[#0284c7] pl-2">📦 教材寄送資訊（必填）</h3>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">題本講義收件地址 <span class="text-rose-500">*</span></label>
+                        <input type="text" id="shipping-address" required class="w-full input-field rounded-lg px-3 py-2.5 text-sm" placeholder="請填寫郵遞區號與完整收件地址（含收件人全名）">
+                    </div>
+                </div>
+
+                <!-- 5. 通用型問卷題 1：準備社會科常遇問題 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <label class="block text-sm text-slate-800 mb-3 font-bold">學生在準備社會科時，最常遇到哪些問題？ <span class="text-rose-500">*</span></label>
+                    <div class="space-y-2">
+                        <label class="flex items-start space-x-2 cursor-pointer"><input type="checkbox" name="q1" value="內容繁雜抓不到重點，不知如何做筆記" class="custom-checkbox mt-1"><span class="text-sm text-slate-600 leading-tight">內容繁雜抓不到重點，不知如何做筆記</span></label>
+                        <label class="flex items-start space-x-2 cursor-pointer"><input type="checkbox" name="q1" value="背過就忘，無法形成長期記憶" class="custom-checkbox mt-1"><span class="text-sm text-slate-600 leading-tight">背過就忘，無法形成長期記憶</span></label>
+                        <label class="flex items-start space-x-2 cursor-pointer"><input type="checkbox" name="q1" value="題目太長抓不到關鍵字，經常被陷阱騙" class="custom-checkbox mt-1"><span class="text-sm text-slate-600 leading-tight">題目太長抓不到關鍵字，經常被陷阱騙</span></label>
+                        <label class="flex items-start space-x-2 cursor-pointer"><input type="checkbox" name="q1" value="圖表、地圖等新式素養題型不會判讀" class="custom-checkbox mt-1"><span class="text-sm text-slate-600 leading-tight">圖表、地圖等新式素養題型不會判讀</span></label>
+                        <label class="flex items-start space-x-2 cursor-pointer"><input type="checkbox" name="q1" value="歷史年代與公民觀念容易混淆" class="custom-checkbox mt-1"><span class="text-sm text-slate-600 leading-tight">歷史年代與公民觀念容易混淆</span></label>
+                        <label class="flex items-start space-x-2 cursor-pointer"><input type="checkbox" name="q1" value="沒有固定的複習進度，考前才抱佛腳" class="custom-checkbox mt-1"><span class="text-sm text-slate-600 leading-tight">沒有固定的複習進度，考前才抱佛腳</span></label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" id="q1-other-check" class="custom-checkbox"><span class="text-sm text-slate-600">其他</span>
+                        </label>
+                        <div id="q1-other-container" class="expandable-content pl-6">
+                            <input type="text" id="q1-other-text" class="w-full input-field rounded-lg px-3 py-2 text-sm" placeholder="請簡述遇到的問題">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. 通用型問卷題 2：希望獲得的幫助 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <label class="block text-sm text-slate-800 mb-3 font-bold">家長希望孩子參加本次講座後，獲得哪些幫助？ <span class="text-rose-500">*</span></label>
+                    <div class="space-y-2">
+                        <label class="flex items-start space-x-2 cursor-pointer"><input type="checkbox" name="q2" value="學會更有效率的社會科讀書方法" class="custom-checkbox mt-1"><span class="text-sm text-slate-600 leading-tight">學會更有效率的社會科讀書方法</span></label>
+                        <label class="flex items-start space-x-2 cursor-pointer"><input type="checkbox" name="q2" value="精準掌握學校段考與會考的必考重點" class="custom-checkbox mt-1"><span class="text-sm text-slate-600 leading-tight">精準掌握學校段考與會考的必考重點</span></label>
+                        <label class="flex items-start space-x-2 cursor-pointer"><input type="checkbox" name="q2" value="提升「圖表判讀」與「素養題」解題力" class="custom-checkbox mt-1"><span class="text-sm text-slate-600 leading-tight">提升「圖表判讀」與「素養題」解題力</span></label>
+                        <label class="flex items-start space-x-2 cursor-pointer"><input type="checkbox" name="q2" value="找出目前不熟悉的單元與學習盲點" class="custom-checkbox mt-1"><span class="text-sm text-slate-600 leading-tight">找出目前不熟悉的單元與學習盲點</span></label>
+                        <label class="flex items-start space-x-2 cursor-pointer"><input type="checkbox" name="q2" value="建立清晰的歷史、地理、公民知識架構" class="custom-checkbox mt-1"><span class="text-sm text-slate-600 leading-tight">建立清晰的歷史、地理、公民知識架構</span></label>
+                        <label class="flex items-start space-x-2 cursor-pointer"><input type="checkbox" name="q2" value="提升孩子準備考試的信心與動力" class="custom-checkbox mt-1"><span class="text-sm text-slate-600 leading-tight">提升孩子準備考試的信心與動力</span></label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" id="q2-other-check" class="custom-checkbox"><span class="text-sm text-slate-600">其他</span>
+                        </label>
+                        <div id="q2-other-container" class="expandable-content pl-6">
+                            <input type="text" id="q2-other-text" class="w-full input-field rounded-lg px-3 py-2 text-sm" placeholder="請簡述希望的幫助">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 舊生介紹 -->
+                <div class="border-t border-slate-100 pt-4">
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="checkbox" id="is-referred" class="custom-checkbox">
+                        <span class="text-sm font-semibold text-sky-700">我有舊生（好朋友）介紹</span>
+                    </label>
+                    <div id="referrer-container" class="expandable-content">
+                        <input type="text" id="referrer-name" class="w-full input-field rounded-lg px-4 py-3 text-[16px] mt-2" placeholder="請填寫介紹您的學生或家長姓名">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 隱私權條款 -->
+            <div class="space-y-3 bg-slate-50 p-4 border border-slate-200 rounded-xl mt-6">
+                <label class="block text-xs font-bold tracking-wide text-slate-500 uppercase">個人資料保護與隱私權條款</label>
+                <div class="text-[12px] text-slate-500 h-20 overflow-y-auto bg-white p-2.5 rounded border border-slate-200 leading-relaxed">
+                    本班（邱小民社會）依據個人資料保護法規定，蒐集您的個人資料（如姓名、年級、電話、地址、信箱等），僅限於本班進行課程開通、教材寄送、學習狀況關懷及行政庶務聯繫使用。我們承諾採取嚴密的防護措施保護您的隱私，絕不將您的個人資料外洩或提供給第三方機構。當您按下同意並送出時，即視為您已閱讀並同意上述條款。
+                </div>
+                <div class="flex items-start gap-2 pt-1">
+                    <input type="checkbox" id="privacy-check" required class="mt-1 custom-checkbox">
+                    <label for="privacy-check" class="text-xs text-slate-600 cursor-pointer font-medium select-none leading-tight">我已閱讀並同意上述個人資料保護條款 <span class="text-rose-500">*</span></label>
+                </div>
+            </div>
+
+            <button type="submit" id="submit-btn" class="w-full bg-[#0284c7] hover:bg-[#0369a1] text-white text-lg font-bold py-4 rounded-xl shadow-md transition-all tracking-wide active:scale-[0.98]">
+                確認送出報名資料
+            </button>
+        </form>
+    </div>
+
+    <script>
+        const SUPABASE_URL = 'https://gpajuhalqqijeioxcblg.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdwYWp1aGFscXFpamVpb3hjYmxnIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MDkxODMxMywiZXhwIjoyMDk2NDk0MzEzfQ.SjIr-fClGEYzgXy0zzzgBt4lg0TTNtHYKVIvOesveYg'; 
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        let globalSessions = []; 
+        let globalGradeSettings = []; 
+        let isFormSubmitted = false;
+
+        // 🛡️ 頁面防誤關保護
+        window.addEventListener('beforeunload', (e) => {
+            if (!isFormSubmitted) {
+                e.preventDefault();
+                e.returnValue = '您的報名資料尚未送出，離開將會遺失填寫內容，確定要離開嗎？';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // 1. 同步抓取場次與年級文案
+            try {
+                const [sessionsRes, settingsRes] = await Promise.all([
+                    supabaseClient.from('live_sessions').select('*').eq('is_active', true),
+                    supabaseClient.from('grade_settings').select('*')
+                ]);
+
+                if (!sessionsRes.error) globalSessions = sessionsRes.data || [];
+                if (!settingsRes.error) globalGradeSettings = settingsRes.data || [];
+            } catch (err) {
+                console.error('場次與文案資料載入失敗:', err);
+            }
+
+            // 2. 從網址取得綁定的 UID
+            const urlParams = new URLSearchParams(window.location.search);
+            const uid = urlParams.get('uid') || urlParams.get('lineId') || urlParams.get('line_user_id');
+            const nickParam = urlParams.get('name') || urlParams.get('nickname') || urlParams.get('line_nickname');
+
+            const displayEl = document.getElementById('display-nickname');
+
+            if (!uid) {
+                displayEl.innerText = '未綁定帳號';
+                displayEl.classList.remove('animate-pulse');
+                alert('安全性提示：缺少用戶識別碼，請由 LINE 官方帳號點擊專屬連結進入。');
+                return;
+            }
+            document.getElementById('field-uid').value = uid;
+
+            // 3. 🎯 雙重自動抓取：優先看網址有沒有帶名字，若沒有立即向 users 資料表查詢 line_nickname
+            if (nickParam && nickParam !== '家長' && nickParam.trim() !== '') {
+                displayEl.innerText = decodeURIComponent(nickParam);
+                displayEl.classList.remove('animate-pulse');
+            } else {
+                try {
+                    const { data: userData } = await supabaseClient
+                        .from('
