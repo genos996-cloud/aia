@@ -15,28 +15,32 @@
       overflow-x: hidden;
     }
     .glass-panel {
-      background: rgba(10, 19, 36, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(56, 189, 248, 0.18);
+      background: rgba(9, 17, 33, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.2);
     }
     .glass-card {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(8, 15, 30, 0.92));
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(8, 15, 30, 0.94));
       border: 1px solid rgba(148, 163, 184, 0.14);
     }
+    .hero-scrim {
+      background: radial-gradient(ellipse at top left, rgba(5, 10, 20, 0.82) 0%, rgba(5, 10, 20, 0.42) 55%, rgba(5, 10, 20, 0) 100%);
+    }
     .alert-glow {
-      box-shadow: 0 0 28px rgba(239, 68, 68, 0.35);
-      border-color: rgba(239, 68, 68, 0.65) !important;
+      box-shadow: 0 0 32px rgba(239, 68, 68, 0.38);
+      border-color: rgba(239, 68, 68, 0.68) !important;
     }
     .station-btn.active {
-      background: linear-gradient(90deg, rgba(14, 165, 233, 0.28), rgba(16, 185, 129, 0.22));
-      border-color: rgba(56, 189, 248, 0.8);
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.3), rgba(16, 185, 129, 0.24));
+      border-color: rgba(56, 189, 248, 0.85);
       color: #ffffff;
-      box-shadow: 0 0 18px rgba(14, 165, 233, 0.25);
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.28);
     }
     canvas {
       display: block;
       cursor: grab;
+      touch-action: none;
     }
     canvas:active {
       cursor: grabbing;
@@ -46,8 +50,21 @@
     }
     @keyframes pulseRing {
       0% { transform: scale(0.85); opacity: 0.9; }
-      70% { transform: scale(1.6); opacity: 0; }
-      100% { transform: scale(1.6); opacity: 0; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .label-3d {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .label-3d:hover {
+      transform: translate(-50%, -112%) scale(1.05);
+      z-index: 30;
     }
   </style>
 </head>
@@ -56,30 +73,30 @@
   <!-- Top Navigation -->
   <header class="fixed top-0 inset-x-0 z-50 glass-panel border-b border-sky-500/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-emerald-400 flex items-center justify-center font-black text-slate-950 text-sm tracking-tighter shadow-lg shadow-sky-500/20">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 shrink-0 rounded-lg bg-gradient-to-br from-sky-500 to-emerald-400 flex items-center justify-center font-black text-slate-950 text-sm tracking-tighter shadow-lg shadow-sky-500/20">
           KW
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span class="font-bold tracking-wide text-white text-sm sm:text-base">KEYWIN 奇雲國際</span>
-            <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            <span class="font-bold tracking-wide text-white text-sm sm:text-base whitespace-nowrap">KEYWIN 奇雲國際</span>
+            <span class="hidden sm:inline-block shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
               Eco-Trace™ 3D Showcase
             </span>
           </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block" data-i18n="navSub">FLEETIVITY 智慧雲端平台 × 事業廢棄物全流程 AIoT 解決方案</p>
+          <p class="text-[11px] text-slate-400 hidden sm:block truncate" data-i18n="navSub">FLEETIVITY 智慧雲端平台 × 事業廢棄物全流程 AIoT 解決方案</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button id="btnAutoTour" onclick="toggleAutoTour()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-sky-500/30 transition flex items-center gap-1.5">
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <button id="btnAutoTour" onclick="toggleAutoTour()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-sky-500/30 transition flex items-center gap-1.5 whitespace-nowrap">
           <span id="tourDot" class="w-2 h-2 rounded-full bg-sky-400"></span>
           <span data-i18n="btnTour">自動導覽</span>
         </button>
-        <button id="btnAnomaly" onclick="toggleAnomaly()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-red-950/80 text-amber-300 border border-amber-500/30 transition">
+        <button id="btnAnomaly" onclick="toggleAnomaly()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-red-950/80 text-amber-300 border border-amber-500/30 transition whitespace-nowrap">
           <span data-i18n="btnAnomaly">模擬異常告警</span>
         </button>
-        <button id="btnLang" onclick="toggleLang()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/30 transition">
+        <button id="btnLang" onclick="toggleLang()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/30 transition whitespace-nowrap">
           EN
         </button>
       </div>
@@ -88,37 +105,44 @@
 
   <!-- Hero 3D Interactive WebGL Stage -->
   <section class="relative pt-16 min-h-screen flex flex-col">
-    <div class="relative flex-1 min-h-[640px] lg:min-h-[760px] w-full overflow-hidden">
+    <div id="stageContainer" class="relative flex-1 min-h-[680px] lg:min-h-[780px] w-full overflow-hidden">
       <!-- 3D WebGL Canvas -->
       <canvas id="webglCanvas" class="absolute inset-0 w-full h-full"></canvas>
 
-      <!-- Top-Left Brand Headline Overlay -->
-      <div class="relative z-10 pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 flex flex-col lg:flex-row justify-between items-start gap-4">
-        <div class="max-w-lg pointer-events-auto">
+      <!-- Floating 3D Projected Station Labels -->
+      <div id="labelsLayer" class="absolute inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+      <!-- Subtle Top-Left Readability Scrim -->
+      <div class="pointer-events-none absolute top-0 left-0 w-full lg:w-3/5 h-72 hero-scrim z-10"></div>
+
+      <!-- Top Overlay: Brand Headline & Live Telemetry HUD -->
+      <div class="relative z-20 pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 flex flex-col lg:flex-row justify-between items-start gap-4">
+        <!-- Left Headline -->
+        <div class="max-w-xl pointer-events-auto">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel text-xs font-medium text-sky-300 mb-3">
-            <span class="relative flex h-2 w-2">
+            <span class="relative flex h-2 w-2 shrink-0">
               <span class="pulse-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
             </span>
             <span data-i18n="heroBadge">B2B 互動式數位孿生｜拖曳旋轉・滾輪縮放・點擊站點導覽</span>
           </div>
-          <h1 class="text-2xl sm:text-4xl font-black text-white leading-tight tracking-tight drop-shadow">
-            <span data-i18n="heroTitle1">讓廢棄物處理廠的每一公斤</span><br />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400" data-i18n="heroTitle2">全程可視、自動勾稽、合規零斷鏈</span>
+          <h1 class="text-2xl sm:text-3xl xl:text-[34px] font-black text-white leading-[1.28] tracking-tight drop-shadow-md">
+            <span class="block" data-i18n="heroTitle1">讓廢棄物處理廠的每一公斤</span>
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400" data-i18n="heroTitle2">全程可視、自動勾稽、合規零斷鏈</span>
           </h1>
-          <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md" data-i18n="heroDesc">
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md drop-shadow" data-i18n="heroDesc">
             整合影像辨識、智慧地磅、車牌辨識與雲端規則引擎，打通「進場 → 貯存 → 處理 → 再利用 → 出場」五大查核點，協助企業一次滿足環保稽核、廠務降本與 ESG 減碳佐證。
           </p>
         </div>
 
-        <!-- Top-Right Live Telemetry HUD -->
-        <div id="hudCard" class="pointer-events-auto w-full lg:w-[370px] glass-panel rounded-2xl p-4 sm:p-5 transition-all duration-300 shadow-2xl">
-          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-700/70">
-            <div>
-              <span id="hudTag" class="text-[11px] font-bold uppercase tracking-wider text-sky-400">PLANT OVERVIEW</span>
-              <h2 id="hudTitle" class="text-base sm:text-lg font-bold text-white mt-0.5">五項查核點全域監控總覽</h2>
+        <!-- Right Live Telemetry HUD -->
+        <div id="hudCard" class="pointer-events-auto w-full lg:w-[400px] glass-panel rounded-2xl p-4 sm:p-5 transition-all duration-300 shadow-2xl">
+          <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-700/70">
+            <div class="min-w-0 flex-1">
+              <span id="hudTag" class="block text-[11px] font-bold uppercase tracking-wider text-sky-400 truncate">PLANT OVERVIEW｜全廠數位孿生</span>
+              <h2 id="hudTitle" class="text-base sm:text-lg font-bold text-white mt-0.5 leading-snug">五項查核點全域監控總覽</h2>
             </div>
-            <span id="hudStatusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+            <span id="hudStatusBadge" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
               勾稽正常
             </span>
           </div>
@@ -129,13 +153,13 @@
 
           <!-- Telemetry Metrics Grid -->
           <div id="hudMetrics" class="grid grid-cols-2 gap-2.5 mt-4">
-            <div class="rounded-xl bg-slate-900/75 border border-slate-700/60 p-2.5">
-              <div class="text-[11px] text-slate-400" id="m1Label">即時總貯存量</div>
-              <div class="text-base font-extrabold text-white mt-0.5" id="m1Val">16,523 <span class="text-xs font-normal text-sky-400">kg</span></div>
+            <div class="rounded-xl bg-slate-900/80 border border-slate-700/60 p-2.5">
+              <div class="text-[11px] text-slate-400 truncate" id="m1Label">即時總貯存量</div>
+              <div class="text-sm sm:text-base font-extrabold text-white mt-0.5 truncate" id="m1Val">16,523 kg</div>
             </div>
-            <div class="rounded-xl bg-slate-900/75 border border-slate-700/60 p-2.5">
-              <div class="text-[11px] text-slate-400" id="m2Label">活躍儲位監測</div>
-              <div class="text-base font-extrabold text-emerald-400 mt-0.5" id="m2Val">215A / 216A-V</div>
+            <div class="rounded-xl bg-slate-900/80 border border-slate-700/60 p-2.5">
+              <div class="text-[11px] text-slate-400 truncate" id="m2Label">活躍監測儲位</div>
+              <div class="text-sm sm:text-base font-extrabold text-emerald-400 mt-0.5 truncate" id="m2Val">215A / 216A-V</div>
             </div>
           </div>
 
@@ -152,28 +176,28 @@
       <!-- Bottom Checkpoint Selector Dock -->
       <div class="absolute bottom-4 inset-x-0 z-20 px-4">
         <div class="max-w-6xl mx-auto glass-panel rounded-2xl p-2 sm:p-2.5 shadow-2xl">
-          <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
-            <button onclick="focusStation(-1)" id="stBtn--1" class="station-btn active flex-1 min-w-[100px] px-3 py-2 rounded-xl border border-slate-700/70 text-left transition">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2">
+            <button onclick="selectStationManual(-1)" id="stBtn--1" class="station-btn active px-3 py-2 rounded-xl border border-slate-700/70 text-left transition">
               <div class="text-[10px] font-bold text-sky-400">00 / ALL</div>
               <div class="text-xs font-bold truncate" data-i18n="stAll">全廠總覽</div>
             </button>
-            <button onclick="focusStation(0)" id="stBtn-0" class="station-btn flex-1 min-w-[120px] px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
+            <button onclick="selectStationManual(0)" id="stBtn-0" class="station-btn px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
               <div class="text-[10px] font-bold text-sky-400">CP 01</div>
               <div class="text-xs font-bold truncate" data-i18n="st0">廢棄物進場</div>
             </button>
-            <button onclick="focusStation(1)" id="stBtn-1" class="station-btn flex-1 min-w-[120px] px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
+            <button onclick="selectStationManual(1)" id="stBtn-1" class="station-btn px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
               <div class="text-[10px] font-bold text-sky-400">CP 02</div>
               <div class="text-xs font-bold truncate" data-i18n="st1">廢棄物貯存</div>
             </button>
-            <button onclick="focusStation(2)" id="stBtn-2" class="station-btn flex-1 min-w-[120px] px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
+            <button onclick="selectStationManual(2)" id="stBtn-2" class="station-btn px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
               <div class="text-[10px] font-bold text-amber-400">CP 03</div>
               <div class="text-xs font-bold truncate" data-i18n="st2">廢棄物處理</div>
             </button>
-            <button onclick="focusStation(3)" id="stBtn-3" class="station-btn flex-1 min-w-[120px] px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
+            <button onclick="selectStationManual(3)" id="stBtn-3" class="station-btn px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
               <div class="text-[10px] font-bold text-emerald-400">CP 04</div>
               <div class="text-xs font-bold truncate" data-i18n="st3">再利用產品貯存</div>
             </button>
-            <button onclick="focusStation(4)" id="stBtn-4" class="station-btn flex-1 min-w-[120px] px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
+            <button onclick="selectStationManual(4)" id="stBtn-4" class="station-btn px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
               <div class="text-[10px] font-bold text-emerald-400">CP 05</div>
               <div class="text-xs font-bold truncate" data-i18n="st4">再利用產品出場</div>
             </button>
@@ -294,13 +318,13 @@
           <div class="text-xs text-slate-400 space-y-1.5 mt-3">
             <p>📍 台北市內湖區新湖一路 88 號 2 樓</p>
             <p>📞 02-2791-2060（週一至週五 09:00 - 18:00）</p>
-            <p>🌐 https://www.fleetivity.com/wastemanagement</p>
+            <p>🌐 <a href="https://www.fleetivity.com/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">https://www.fleetivity.com/</a></p>
           </div>
           <div class="mt-5 flex flex-wrap gap-3">
-            <a href="https://www.fleetivity.com/wastemanagement" target="_blank" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-sky-500/20" data-i18n="ctaPrimary">
+            <a href="https://www.fleetivity.com/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-sky-500/20" data-i18n="ctaPrimary">
               預約專屬方案顧問
             </a>
-            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'}); focusStation(0);" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm border border-slate-700 transition" data-i18n="ctaSecondary">
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'}); selectStationManual(0);" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm border border-slate-700 transition" data-i18n="ctaSecondary">
               回到 3D 廠區互動
             </button>
           </div>
@@ -421,7 +445,7 @@
 
     const stationInfo = {
       '-1': {
-        cam: { lookAt: [0, 1.5, 0], theta: 0.62, phi: 1.08, radius: 24 },
+        cam: { lookAt: [0, 1.8, 0], theta: 0.58, phi: 1.06, radius: 24.5 },
         zh: {
           tag: 'PLANT OVERVIEW｜全廠數位孿生',
           title: '五項查核點全域監控總覽',
@@ -440,9 +464,9 @@
         }
       },
       '0': {
-        cam: { lookAt: [-10, 1.4, 2], theta: 0.45, phi: 1.12, radius: 11.5 },
+        cam: { lookAt: [-10, 1.5, 2.2], theta: 0.48, phi: 1.12, radius: 11.8 },
         zh: {
-          tag: 'CHECKPOINT 01｜車牌比對 × 聯單串接',
+          tag: 'CP 01｜車牌比對 × 聯單串接',
           title: '廢棄物進場智能查核',
           summary: '清運車輛進場即自動完成車牌辨識、地磅重量讀取與電子聯單即時比對，同步錄存進場影像，從源頭杜絕幽靈車次或超重夾帶。',
           m1Label: '聯單自動核銷率', m1Val: '99.2%',
@@ -450,7 +474,7 @@
           value: '免除地磅室人工手抄與二次登打錯誤，車輛通行效率提升 40%，第一關就鎖死進料帳務真實性。'
         },
         en: {
-          tag: 'CHECKPOINT 01 | LPR × MANIFEST SYNC',
+          tag: 'CP 01 | LPR × MANIFEST SYNC',
           title: 'Automated Waste Inbound Gate',
           summary: 'Automatically binds license plate recognition, smart weighbridge telemetry, and digital manifests upon arrival with synchronized visual evidence.',
           m1Label: 'Manifest Match Rate', m1Val: '99.2%',
@@ -459,9 +483,9 @@
         }
       },
       '1': {
-        cam: { lookAt: [-5, 1.8, -1.5], theta: 0.55, phi: 1.05, radius: 11.5 },
+        cam: { lookAt: [-5, 1.8, -1.5], theta: 0.56, phi: 1.05, radius: 11.8 },
         zh: {
-          tag: 'CHECKPOINT 02｜自動盤點 × 即時告警',
+          tag: 'CP 02｜自動盤點 × 即時告警',
           title: '廢棄物貯存分區監控',
           summary: '即時追蹤各儲位（如 104A-V、215A-V、216A-V）貯存量趨勢與堆置狀態，過濾感測器瞬間抖動，針對超量貯存或異常短少即時觸發告警。',
           m1Label: '215A-V / 216A-V', m1Val: '14,561 / 1,962 kg',
@@ -469,7 +493,7 @@
           value: '解決傳統人工盤點盲區與法規貯存上限超標風險，管理層在手機與戰情室即可秒看全廠庫存水位。'
         },
         en: {
-          tag: 'CHECKPOINT 02 | AUTO INVENTORY × ALERTS',
+          tag: 'CP 02 | AUTO INVENTORY × ALERTS',
           title: 'Smart Waste Storage Monitoring',
           summary: 'Tracks bay-level storage volumes (104A-V, 215A-V, 216A-V) in real time with noise filtering to catch overflow or unauthorized stock drops.',
           m1Label: '215A-V / 216A-V', m1Val: '14,561 / 1,962 kg',
@@ -478,9 +502,9 @@
         }
       },
       '2': {
-        cam: { lookAt: [0, 2.5, 0], theta: 0.72, phi: 1.06, radius: 12 },
+        cam: { lookAt: [0, 2.5, 0], theta: 0.72, phi: 1.05, radius: 12.2 },
         zh: {
-          tag: 'CHECKPOINT 03｜爐火 × 液位監測',
+          tag: 'CP 03｜爐火 × 液位監測',
           title: '廢棄物處理製程核心監控',
           summary: '結合高溫爐火狀態、關鍵槽體液位感測與異常特徵預警，在設備效能衰退或製程偏移前提前示警，確保處理流程穩定合規。',
           m1Label: '爐膛核心狀態', m1Val: '865°C 穩定',
@@ -488,7 +512,7 @@
           value: '降低非預期停爐搶修成本，並可銜接製程能耗分析，為企業節能 1% 規範與設備更新補助建立連續數據佐證。'
         },
         en: {
-          tag: 'CHECKPOINT 03 | FURNACE × LEVEL TELEMETRY',
+          tag: 'CP 03 | FURNACE × LEVEL TELEMETRY',
           title: 'Core Treatment & Process Monitoring',
           summary: 'Monitors furnace thermal profiles and tank liquid levels continuously to detect equipment drift before unscheduled downtime occurs.',
           m1Label: 'Furnace Core', m1Val: '865°C Optimal',
@@ -497,9 +521,9 @@
         }
       },
       '3': {
-        cam: { lookAt: [5, 1.8, -1.2], theta: 0.85, phi: 1.05, radius: 11.5 },
+        cam: { lookAt: [5, 1.8, -1.2], theta: 0.85, phi: 1.05, radius: 11.8 },
         zh: {
-          tag: 'CHECKPOINT 04｜智能記錄 × 異常追蹤',
+          tag: 'CP 04｜智能記錄 × 異常追蹤',
           title: '再利用產品貯存溯源',
           summary: '針對處理後產出的再生料或 SRF 等再利用產品進行智能入庫記錄，自動與前端廢棄物進料量進行轉換率勾稽，防止後段帳務斷鏈。',
           m1Label: '循環轉換勾稽', m1Val: '即時比對中',
@@ -507,7 +531,7 @@
           value: '補齊最容易失真的後段產出紀錄，為企業循環經濟與碳足跡認證提供鐵證如山的物料流數據。'
         },
         en: {
-          tag: 'CHECKPOINT 04 | SMART LOGGING × TRACEABILITY',
+          tag: 'CP 04 | SMART LOGGING × TRACE',
           title: 'Recycled Output Storage & Traceability',
           summary: 'Logs recycled outputs (e.g., circular materials / SRF) automatically and reconciles conversion yields against inbound waste records.',
           m1Label: 'Yield Reconciliation', m1Val: 'Synced',
@@ -516,9 +540,9 @@
         }
       },
       '4': {
-        cam: { lookAt: [10, 1.4, 2], theta: 0.95, phi: 1.12, radius: 11.5 },
+        cam: { lookAt: [10, 1.5, 2.2], theta: 0.94, phi: 1.12, radius: 11.8 },
         zh: {
-          tag: 'CHECKPOINT 05｜車牌比對 × 聯單比對',
+          tag: 'CP 05｜車牌比對 × 聯單比對',
           title: '再利用產品出場閉環查核',
           summary: '產品出廠再度執行車牌、重量與出場聯單三重勾稽，並無縫銜接 FLEETIVITY 雲端車隊管理追蹤去向，完成全生命週期閉環。',
           m1Label: '出場聯單比對', m1Val: '100% 閉環',
@@ -526,7 +550,7 @@
           value: '從進廠到最終去化全程可查、可證、可稽核，徹底守護品牌商譽並協助業務快速贏得大型標案信任。'
         },
         en: {
-          tag: 'CHECKPOINT 05 | LPR × OUTBOUND MANIFEST',
+          tag: 'CP 05 | LPR × OUTBOUND MANIFEST',
           title: 'Closed-Loop Outbound Verification',
           summary: 'Performs triple-check LPR, weight, and manifest matching on departure, seamlessly handing off to FLEETIVITY cloud fleet tracking.',
           m1Label: 'Outbound Match', m1Val: '100% Closed',
@@ -536,78 +560,103 @@
       }
     };
 
+    const labelDefs = [
+      { idx: 0, pos: new THREE.Vector3(-10, 4.1, 2.2), zh: 'CP01 進場地磅', en: 'CP01 Inbound' },
+      { idx: 1, pos: new THREE.Vector3(-5, 4.3, -1.5), zh: 'CP02 廢棄物貯存', en: 'CP02 Storage' },
+      { idx: 2, pos: new THREE.Vector3(0, 6.4, 0), zh: 'CP03 爐火液位', en: 'CP03 Furnace' },
+      { idx: 3, pos: new THREE.Vector3(5, 4.5, -1.2), zh: 'CP04 再利用貯存', en: 'CP04 Recycled' },
+      { idx: 4, pos: new THREE.Vector3(10, 4.1, 2.2), zh: 'CP05 出場查核', en: 'CP05 Outbound' },
+      { idx: -1, pos: new THREE.Vector3(0, 9.7, -2), zh: 'FLEETIVITY 雲端核心', en: 'FLEETIVITY Cloud' }
+    ];
+
     // ==========================================
     // 2. Three.js WebGL 3D Factory Scene Setup
     // ==========================================
+    const stageContainer = document.getElementById('stageContainer');
     const canvas = document.getElementById('webglCanvas');
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x050a14, 0.022);
+    const labelsLayer = document.getElementById('labelsLayer');
 
-    const camera = new THREE.PerspectiveCamera(42, canvas.clientWidth / canvas.clientHeight, 0.1, 150);
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x050a14, 0.02);
+
+    const camera = new THREE.PerspectiveCamera(42, stageContainer.clientWidth / stageContainer.clientHeight, 0.1, 150);
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+    renderer.setSize(stageContainer.clientWidth, stageContainer.clientHeight, false);
 
     // Lighting
-    const ambientLight = new THREE.AmbientLight(0x88b2d8, 0.75);
+    const ambientLight = new THREE.AmbientLight(0x88b2d8, 0.8);
     scene.add(ambientLight);
 
-    const dirLight = new THREE.DirectionalLight(0xe0f2fe, 1.1);
+    const dirLight = new THREE.DirectionalLight(0xe0f2fe, 1.15);
     dirLight.position.set(16, 26, 18);
     scene.add(dirLight);
 
-    const rimLight = new THREE.DirectionalLight(0x10b981, 0.55);
+    const rimLight = new THREE.DirectionalLight(0x10b981, 0.6);
     rimLight.position.set(-18, 12, -14);
     scene.add(rimLight);
 
-    const furnaceLight = new THREE.PointLight(0xf97316, 2.2, 12);
+    const furnaceLight = new THREE.PointLight(0xf97316, 2.3, 13);
     furnaceLight.position.set(0, 2.5, 0);
     scene.add(furnaceLight);
 
-    // Industrial Tech Ground Grid & Base Plate
-    const grid = new THREE.GridHelper(52, 52, 0x0ea5e9, 0x0f1f38);
-    grid.position.y = 0;
+    // Ground Grid & Base
+    const grid = new THREE.GridHelper(54, 54, 0x0ea5e9, 0x0f1f38);
     scene.add(grid);
 
     const groundPlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(52, 52),
+      new THREE.PlaneGeometry(54, 54),
       new THREE.MeshStandardMaterial({ color: 0x060d1b, roughness: 0.9, metalness: 0.2 })
     );
     groundPlane.rotation.x = -Math.PI / 2;
     groundPlane.position.y = -0.02;
     scene.add(groundPlane);
 
-    // Road & Conveyor Spine
+    // Road Spine
     const roadMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7, metalness: 0.3 });
     const road = new THREE.Mesh(new THREE.BoxGeometry(28, 0.08, 2.6), roadMat);
     road.position.set(0, 0.04, 2.2);
     scene.add(road);
 
-    // Glowing data pipe connecting all 5 stations
+    // Glowing Data Pipe connecting all 5 stations
     const pipeCurvePoints = [
-      new THREE.Vector3(-10, 0.2, 2.2),
-      new THREE.Vector3(-5, 0.2, -1.2),
-      new THREE.Vector3(0, 0.2, 0),
-      new THREE.Vector3(5, 0.2, -1.2),
-      new THREE.Vector3(10, 0.2, 2.2)
+      new THREE.Vector3(-10, 0.22, 2.2),
+      new THREE.Vector3(-5, 0.22, -1.5),
+      new THREE.Vector3(0, 0.22, 0),
+      new THREE.Vector3(5, 0.22, -1.2),
+      new THREE.Vector3(10, 0.22, 2.2)
     ];
-    const pipeGeo = new THREE.BufferGeometry().setFromPoints(pipeCurvePoints);
-    const pipeLine = new THREE.Line(pipeGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7 }));
-    scene.add(pipeLine);
+    const pipeCurve = new THREE.CatmullRomCurve3(pipeCurvePoints);
+    const pipeGeo = new THREE.TubeGeometry(pipeCurve, 64, 0.06, 8, false);
+    const pipeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65 });
+    const pipeMesh = new THREE.Mesh(pipeGeo, pipeMat);
+    scene.add(pipeMesh);
 
-    // Reusable Materials
+    // Flow pulses moving along the data pipe
+    const pulseSpheres = [];
+    for (let i = 0; i < 6; i++) {
+      const sp = new THREE.Mesh(
+        new THREE.SphereGeometry(0.14, 12, 12),
+        new THREE.MeshBasicMaterial({ color: 0x7dd3fc })
+      );
+      sp.userData = { offset: i / 6 };
+      scene.add(sp);
+      pulseSpheres.push(sp);
+    }
+
+    // Shared Materials
     const metalDark = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.75 });
     const metalLight = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35, metalness: 0.65 });
     const cyanGlow = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
     const emeraldGlow = new THREE.MeshBasicMaterial({ color: 0x10b981 });
-    const amberGlow = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
 
     const stationBeacons = [];
     const stationRings = [];
+    const clickableHitboxes = [];
 
-    function addStationBeacon(x, y, z, hexColor) {
-      const ringGeo = new THREE.RingGeometry(1.6, 1.85, 32);
-      const ringMat = new THREE.MeshBasicMaterial({ color: hexColor, side: THREE.DoubleSide, transparent: true, opacity: 0.55 });
+    function addStationInteractive(idx, x, y, z, hexColor, hitSize) {
+      const ringGeo = new THREE.RingGeometry(1.7, 1.95, 36);
+      const ringMat = new THREE.MeshBasicMaterial({ color: hexColor, side: THREE.DoubleSide, transparent: true, opacity: 0.58 });
       const ring = new THREE.Mesh(ringGeo, ringMat);
       ring.rotation.x = -Math.PI / 2;
       ring.position.set(x, 0.06, z);
@@ -618,42 +667,48 @@
       const beaconMat = new THREE.MeshBasicMaterial({ color: hexColor });
       const beacon = new THREE.Mesh(beaconGeo, beaconMat);
       beacon.position.set(x, y, z);
-      beacon.userData = { baseColor: hexColor };
+      beacon.userData = { baseColor: hexColor, baseY: y };
       scene.add(beacon);
       stationBeacons.push(beacon);
+
+      // Invisible Raycaster Hitbox for effortless 3D clicking
+      const hitGeo = new THREE.BoxGeometry(hitSize[0], hitSize[1], hitSize[2]);
+      const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+      const hitbox = new THREE.Mesh(hitGeo, hitMat);
+      hitbox.position.set(x, hitSize[1] / 2, z);
+      hitbox.userData = { stationIdx: idx };
+      scene.add(hitbox);
+      clickableHitboxes.push(hitbox);
     }
 
-    // --- Station 1: Inbound Gate & Weighbridge (-10, 0, 2.2) ---
+    // --- Station 1: Inbound Gate & Weighbridge ---
     const cp1Group = new THREE.Group();
     cp1Group.position.set(-10, 0, 2.2);
     const pad1 = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.16, 2.2), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3, metalness: 0.6 }));
     pad1.position.y = 0.08;
-    cp1Group.add(pad1);
-    const pillar1L = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.8, 0.25), metalLight);
+    const pillar1L = new THREE.Mesh(new THREE.BoxGeometry(0.26, 2.8, 0.26), metalLight);
     pillar1L.position.set(0, 1.4, -1.4);
     const pillar1R = pillar1L.clone();
     pillar1R.position.z = 1.4;
-    const arch1 = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.3, 3.2), metalLight);
+    const arch1 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.32, 3.2), metalLight);
     arch1.position.set(0, 2.8, 0);
-    const scanBar1 = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.1, 2.6), cyanGlow);
+    const scanBar1 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 2.6), cyanGlow);
     scanBar1.position.set(0, 2.62, 0);
-    cp1Group.add(pillar1L, pillar1R, arch1, scanBar1);
+    cp1Group.add(pad1, pillar1L, pillar1R, arch1, scanBar1);
     scene.add(cp1Group);
-    addStationBeacon(-10, 3.6, 2.2, 0x38bdf8);
+    addStationInteractive(0, -10, 3.55, 2.2, 0x38bdf8, [4.2, 4.0, 3.6]);
 
-    // --- Station 2: Waste Storage Bays (-5, 0, -1.5) ---
+    // --- Station 2: Waste Storage Bays ---
     const cp2Group = new THREE.Group();
     cp2Group.position.set(-5, 0, -1.5);
     const bayBase = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.25, 3.4), metalDark);
     bayBase.position.y = 0.12;
     cp2Group.add(bayBase);
-    const bayHeights = [1.8, 2.7, 1.4];
-    const bayFillMeshes = [];
-    bayHeights.forEach((h, i) => {
+    [1.8, 2.75, 1.45].forEach((h, i) => {
       const xPos = (i - 1) * 1.35;
       const shell = new THREE.Mesh(
-        new THREE.BoxGeometry(1.1, 3.0, 2.4),
-        new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18, roughness: 0.2 })
+        new THREE.BoxGeometry(1.12, 3.05, 2.45),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.2, roughness: 0.2 })
       );
       shell.position.set(xPos, 1.65, 0);
       const fill = new THREE.Mesh(
@@ -662,74 +717,80 @@
       );
       fill.position.set(xPos, 0.25 + h / 2, 0);
       cp2Group.add(shell, fill);
-      bayFillMeshes.push(fill);
     });
     scene.add(cp2Group);
-    addStationBeacon(-5, 3.8, -1.5, 0x38bdf8);
+    addStationInteractive(1, -5, 3.75, -1.5, 0x38bdf8, [5.0, 4.2, 3.8]);
 
-    // --- Station 3: Furnace & Liquid Level Monitoring (0, 0, 0) ---
+    // --- Station 3: Furnace & Liquid Level ---
     const cp3Group = new THREE.Group();
     cp3Group.position.set(0, 0, 0);
-    const furnaceBody = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.7, 3.6, 16), metalDark);
+    const furnaceBody = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.7, 3.6, 18), metalDark);
     furnaceBody.position.y = 1.8;
-    const furnaceCore = new THREE.Mesh(new THREE.CylinderGeometry(1.48, 1.48, 0.85, 16), new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.85 }));
+    const furnaceCore = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.48, 1.48, 0.85, 18),
+      new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.88 })
+    );
     furnaceCore.position.y = 1.9;
-    const chimney = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.55, 2.2, 12), metalLight);
+    const chimney = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.55, 2.2, 14), metalLight);
     chimney.position.set(0, 4.4, 0);
-    // Liquid Level Column next to furnace
     const tankGlass = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.55, 0.55, 2.6, 16),
-      new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.25 })
+      new THREE.CylinderGeometry(0.56, 0.56, 2.65, 18),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.26 })
     );
-    tankGlass.position.set(2.1, 1.35, 0.4);
+    tankGlass.position.set(2.15, 1.35, 0.4);
     const tankFluid = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.46, 0.46, 1.8, 16),
-      new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.5 })
+      new THREE.CylinderGeometry(0.46, 0.46, 1.85, 18),
+      new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.55 })
     );
-    tankFluid.position.set(2.1, 0.95, 0.4);
+    tankFluid.position.set(2.15, 0.95, 0.4);
     cp3Group.add(furnaceBody, furnaceCore, chimney, tankGlass, tankFluid);
     scene.add(cp3Group);
-    addStationBeacon(0, 5.9, 0, 0xf59e0b);
+    addStationInteractive(2, 0, 5.85, 0, 0xf59e0b, [5.2, 6.2, 4.0]);
 
-    // --- Station 4: Recycled Product Storage (5, 0, -1.2) ---
+    // --- Station 4: Recycled Product Storage ---
     const cp4Group = new THREE.Group();
     cp4Group.position.set(5, 0, -1.2);
-    const siloPos = [-1.1, 0, 1.1];
-    siloPos.forEach((sx) => {
+    [-1.1, 0, 1.1].forEach((sx) => {
       const silo = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 2.9, 18), metalLight);
       silo.position.set(sx, 1.45, 0);
-      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.54, 0.5, 18), new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.5 }));
-      cap.position.set(sx, 3.15, 0);
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.54, 0.52, 18), new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.5 }));
+      cap.position.set(sx, 3.16, 0);
       const band = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.54, 0.14, 18), emeraldGlow);
       band.position.set(sx, 2.2, 0);
       cp4Group.add(silo, cap, band);
     });
     scene.add(cp4Group);
-    addStationBeacon(5, 4.0, -1.2, 0x10b981);
+    addStationInteractive(3, 5, 3.95, -1.2, 0x10b981, [4.2, 4.2, 3.2]);
 
-    // --- Station 5: Outbound Gate & Fleetivity Tracking (10, 0, 2.2) ---
+    // --- Station 5: Outbound Gate ---
     const cp5Group = cp1Group.clone();
     cp5Group.position.set(10, 0, 2.2);
     cp5Group.children[0].material = new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.3, metalness: 0.6 });
     cp5Group.children[4].material = emeraldGlow;
     scene.add(cp5Group);
-    addStationBeacon(10, 3.6, 2.2, 0x10b981);
+    addStationInteractive(4, 10, 3.55, 2.2, 0x10b981, [4.2, 4.0, 3.6]);
 
-    // --- Stylized FLEETIVITY Cloud Core floating above plant ---
+    // --- Floating FLEETIVITY Cloud Core ---
     const cloudGroup = new THREE.Group();
     cloudGroup.position.set(0, 8.2, -2);
     const coreIco = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1.05, 1),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.6 })
+      new THREE.IcosahedronGeometry(1.08, 1),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.65 })
     );
     const innerCore = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.55, 0),
-      new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.85 })
+      new THREE.OctahedronGeometry(0.56, 0),
+      new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.88 })
     );
     cloudGroup.add(coreIco, innerCore);
     scene.add(cloudGroup);
 
-    // --- Animated Trucks (Inbound & Outbound) ---
+    const cloudHit = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 12), new THREE.MeshBasicMaterial({ visible: false }));
+    cloudHit.position.set(0, 8.2, -2);
+    cloudHit.userData = { stationIdx: -1 };
+    scene.add(cloudHit);
+    clickableHitboxes.push(cloudHit);
+
+    // --- Animated Trucks ---
     function createTruck(accentColor) {
       const g = new THREE.Group();
       const cargo = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.85, 0.9), new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.5 }));
@@ -759,84 +820,164 @@
       pPositions[i * 3] = origin.x + (Math.random() - 0.5) * 1.4;
       pPositions[i * 3 + 1] = Math.random() * 8;
       pPositions[i * 3 + 2] = origin.z + (Math.random() - 0.5) * 1.4;
-      pSeeds.push({ stIdx, speed: 0.02 + Math.random() * 0.035 });
+      pSeeds.push({ stIdx, speed: 0.02 + Math.random() * 0.032 });
     }
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
-    const pMat = new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.18, transparent: true, opacity: 0.8 });
+    const pMat = new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.18, transparent: true, opacity: 0.82 });
     const particles = new THREE.Points(pGeo, pMat);
     scene.add(particles);
 
+    // Create 2D projected label elements
+    const labelEls = labelDefs.map((def) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'label-3d px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-950/80 border border-sky-500/40 text-sky-200 shadow-lg backdrop-blur-md';
+      el.textContent = def.zh;
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectStationManual(def.idx);
+      });
+      labelsLayer.appendChild(el);
+      return { def, el };
+    });
+
     // ==========================================
-    // 3. Smooth Camera Orbit & Interaction
+    // 3. Orbit, Raycaster Click & Resize Handling
     // ==========================================
     const camState = {
-      lookAt: new THREE.Vector3(0, 1.5, 0),
-      targetLookAt: new THREE.Vector3(0, 1.5, 0),
-      theta: 0.62, targetTheta: 0.62,
-      phi: 1.08, targetPhi: 1.08,
-      radius: 24, targetRadius: 24
+      lookAt: new THREE.Vector3(0, 1.8, 0),
+      targetLookAt: new THREE.Vector3(0, 1.8, 0),
+      theta: 0.58, targetTheta: 0.58,
+      phi: 1.06, targetPhi: 1.06,
+      radius: 24.5, targetRadius: 24.5
     };
 
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
     let isDragging = false;
-    let prevX = 0, prevY = 0;
+    let downX = 0, downY = 0, prevX = 0, prevY = 0;
+
+    function getPointerNdc(e) {
+      const rect = canvas.getBoundingClientRect();
+      pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    }
 
     canvas.addEventListener('pointerdown', (e) => {
       isDragging = true;
-      prevX = e.clientX;
-      prevY = e.clientY;
+      downX = prevX = e.clientX;
+      downY = prevY = e.clientY;
     });
-    window.addEventListener('pointerup', () => { isDragging = false; });
+
     window.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - prevX;
-      const dy = e.clientY - prevY;
-      prevX = e.clientX;
-      prevY = e.clientY;
-      camState.targetTheta -= dx * 0.0065;
-      camState.targetPhi = Math.max(0.35, Math.min(1.42, camState.targetPhi - dy * 0.0065));
+      if (isDragging) {
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5 && isAutoTour) {
+          stopAutoTour();
+        }
+        camState.targetTheta -= dx * 0.0065;
+        camState.targetPhi = Math.max(0.35, Math.min(1.42, camState.targetPhi - dy * 0.0065));
+      } else {
+        getPointerNdc(e);
+        raycaster.setFromCamera(pointerNdc, camera);
+        const hits = raycaster.intersectObjects(clickableHitboxes, false);
+        canvas.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+      }
     });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+      if (moved < 6) {
+        getPointerNdc(e);
+        raycaster.setFromCamera(pointerNdc, camera);
+        const hits = raycaster.intersectObjects(clickableHitboxes, false);
+        if (hits.length > 0) {
+          selectStationManual(hits[0].object.userData.stationIdx);
+        }
+      }
+    });
+
     canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
       camState.targetRadius = Math.max(8.5, Math.min(36, camState.targetRadius + e.deltaY * 0.014));
     }, { passive: false });
 
-    window.addEventListener('resize', () => {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
+    function handleResize() {
+      const w = stageContainer.clientWidth;
+      const h = stageContainer.clientHeight;
+      if (w === 0 || h === 0) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
-    });
+    }
+    new ResizeObserver(handleResize).observe(stageContainer);
 
     // ==========================================
-    // 4. UI Controls & State Updates
+    // 4. UI Controls & Telemetry State
     // ==========================================
     function renderHUD() {
       const info = stationInfo[String(activeStation)][currentLang];
-      document.getElementById('hudTag').textContent = info.tag;
-      document.getElementById('hudTitle').textContent = info.title;
-      document.getElementById('hudSummary').textContent = info.summary;
-      document.getElementById('m1Label').textContent = info.m1Label;
-      document.getElementById('m1Val').textContent = info.m1Val;
-      document.getElementById('m2Label').textContent = info.m2Label;
-      document.getElementById('m2Val').textContent = info.m2Val;
-      document.getElementById('hudValue').textContent = info.value;
-
+      const m1LabelEl = document.getElementById('m1Label');
+      const m1ValEl = document.getElementById('m1Val');
+      const m2LabelEl = document.getElementById('m2Label');
+      const m2ValEl = document.getElementById('m2Val');
       const badge = document.getElementById('hudStatusBadge');
       const card = document.getElementById('hudCard');
+
+      document.getElementById('hudTag').textContent = info.tag;
+      document.getElementById('hudTitle').textContent = info.title;
+      document.getElementById('hudValue').textContent = info.value;
+
       if (isAnomaly) {
         card.classList.add('alert-glow');
-        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500/25 text-red-300 border border-red-400/50 animate-pulse';
+        badge.className = 'shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500/25 text-red-300 border border-red-400/60 animate-pulse';
         badge.textContent = currentLang === 'zh' ? 'CHECK 異常告警' : 'ALERT TRIGGERED';
+
         document.getElementById('hudSummary').textContent = currentLang === 'zh'
-          ? '【勾稽規則攔截】偵測到查核點 2（215A-V）貯存量瞬間掉零波動，且查核點 4 轉換率低於基準值！系統已過濾雜訊並同步推播廠務端啟動 ACT 調查。'
-          : '[RULE ENGINE ALERT] Detected sudden drop-to-zero telemetry spike at Bay 215A-V & downstream conversion variance. Auto-notifying plant ops for PDCA ACT resolution.';
+          ? '【勾稽規則攔截】偵測到 CP02（215A-V）貯存量瞬間掉零波動，且 CP04 轉換率低於基準值！系統已過濾設備雜訊並同步推播廠務端啟動 ACT 調查。'
+          : '[RULE ENGINE ALERT] Detected drop-to-zero telemetry spike at Bay 215A-V & CP04 conversion variance. Auto-filtered noise and dispatched PDCA ACT alert.';
+
+        m1LabelEl.textContent = currentLang === 'zh' ? '215A-V 訊號檢核' : 'Bay 215A-V Signal';
+        m1ValEl.textContent = currentLang === 'zh' ? '掉零雜訊已攔截' : 'Drop-Zero Filtered';
+        m1ValEl.className = 'text-sm sm:text-base font-extrabold text-amber-300 mt-0.5 truncate';
+
+        m2LabelEl.textContent = currentLang === 'zh' ? 'CP04 轉換率勾稽' : 'CP04 Yield Check';
+        m2ValEl.textContent = currentLang === 'zh' ? '偏差 -14.2% 待查' : '-14.2% Variance';
+        m2ValEl.className = 'text-sm sm:text-base font-extrabold text-red-400 mt-0.5 truncate';
       } else {
         card.classList.remove('alert-glow');
-        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+        badge.className = 'shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
         badge.textContent = currentLang === 'zh' ? '勾稽正常' : 'SYNCED OK';
+
+        document.getElementById('hudSummary').textContent = info.summary;
+        m1LabelEl.textContent = info.m1Label;
+        m1ValEl.textContent = info.m1Val;
+        m1ValEl.className = 'text-sm sm:text-base font-extrabold text-white mt-0.5 truncate';
+
+        m2LabelEl.textContent = info.m2Label;
+        m2ValEl.textContent = info.m2Val;
+        m2ValEl.className = 'text-sm sm:text-base font-extrabold text-emerald-400 mt-0.5 truncate';
       }
+
+      // Sync 3D label styles & text
+      labelEls.forEach(({ def, el }) => {
+        el.textContent = def[currentLang];
+        const isAlertNode = isAnomaly && (def.idx === 1 || def.idx === 3);
+        const isCurrent = activeStation === def.idx;
+        if (isAlertNode) {
+          el.className = 'label-3d px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-950/90 border border-red-400 text-red-200 shadow-lg shadow-red-500/30 animate-pulse';
+        } else if (isCurrent) {
+          el.className = 'label-3d px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-500/90 border border-white/80 text-slate-950 shadow-lg shadow-sky-400/40';
+        } else {
+          el.className = 'label-3d px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-950/80 border border-sky-500/35 text-sky-200 shadow-lg backdrop-blur-md';
+        }
+      });
     }
 
     function focusStation(idx) {
@@ -853,38 +994,49 @@
       renderHUD();
     }
 
-    function toggleAnomaly() {
-      isAnomaly = !isAnomaly;
-      const btn = document.getElementById('btnAnomaly');
-      if (isAnomaly) {
-        btn.classList.add('bg-red-600/30', 'text-red-200', 'border-red-400');
-        btn.querySelector('span').textContent = i18nStatic[currentLang].btnAnomalyReset;
-        focusStation(1);
-      } else {
-        btn.classList.remove('bg-red-600/30', 'text-red-200', 'border-red-400');
-        btn.querySelector('span').textContent = i18nStatic[currentLang].btnAnomaly;
-      }
-      renderHUD();
+    function selectStationManual(idx) {
+      if (isAutoTour) stopAutoTour();
+      focusStation(idx);
+    }
+
+    function stopAutoTour() {
+      isAutoTour = false;
+      clearInterval(autoTourTimer);
+      const dot = document.getElementById('tourDot');
+      dot.classList.remove('bg-emerald-400', 'animate-ping');
+      document.getElementById('btnAutoTour').querySelector('[data-i18n]').textContent = i18nStatic[currentLang].btnTour;
     }
 
     function toggleAutoTour() {
-      isAutoTour = !isAutoTour;
-      const btn = document.getElementById('btnAutoTour');
-      const dot = document.getElementById('tourDot');
       if (isAutoTour) {
+        stopAutoTour();
+      } else {
+        isAutoTour = true;
+        const dot = document.getElementById('tourDot');
         dot.classList.add('bg-emerald-400', 'animate-ping');
-        btn.querySelector('[data-i18n]').textContent = i18nStatic[currentLang].btnTourStop;
+        document.getElementById('btnAutoTour').querySelector('[data-i18n]').textContent = i18nStatic[currentLang].btnTourStop;
         let step = activeStation < 0 ? 0 : activeStation;
         focusStation(step);
         autoTourTimer = setInterval(() => {
           step = (step + 1) > 4 ? -1 : step + 1;
           focusStation(step);
         }, 4200);
-      } else {
-        clearInterval(autoTourTimer);
-        dot.classList.remove('bg-emerald-400', 'animate-ping');
-        btn.querySelector('[data-i18n]').textContent = i18nStatic[currentLang].btnTour;
       }
+    }
+
+    function toggleAnomaly() {
+      isAnomaly = !isAnomaly;
+      const btn = document.getElementById('btnAnomaly');
+      if (isAnomaly) {
+        btn.classList.add('bg-red-600/30', 'text-red-200', 'border-red-400');
+        btn.querySelector('span').textContent = i18nStatic[currentLang].btnAnomalyReset;
+        if (isAutoTour) stopAutoTour();
+        focusStation(1);
+      } else {
+        btn.classList.remove('bg-red-600/30', 'text-red-200', 'border-red-400');
+        btn.querySelector('span').textContent = i18nStatic[currentLang].btnAnomaly;
+      }
+      renderHUD();
     }
 
     function toggleLang() {
@@ -900,23 +1052,23 @@
     }
 
     // ==========================================
-    // 5. Render Loop
+    // 5. Render Loop & 3D-to-2D Label Projection
     // ==========================================
     const clock = new THREE.Clock();
+    const tempVec = new THREE.Vector3();
+
     function animate() {
       requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      // Gentle idle rotation when overview & not dragging
       if (!isDragging && activeStation === -1 && !isAutoTour) {
         camState.targetTheta += 0.0012;
       }
 
-      // Smooth Camera Lerp
-      camState.lookAt.lerp(camState.targetLookAt, 0.06);
-      camState.theta += (camState.targetTheta - camState.theta) * 0.06;
-      camState.phi += (camState.targetPhi - camState.phi) * 0.06;
-      camState.radius += (camState.targetRadius - camState.radius) * 0.06;
+      camState.lookAt.lerp(camState.targetLookAt, 0.065);
+      camState.theta += (camState.targetTheta - camState.theta) * 0.065;
+      camState.phi += (camState.targetPhi - camState.phi) * 0.065;
+      camState.radius += (camState.targetRadius - camState.radius) * 0.065;
 
       camera.position.x = camState.lookAt.x + camState.radius * Math.sin(camState.phi) * Math.sin(camState.theta);
       camera.position.y = camState.lookAt.y + camState.radius * Math.cos(camState.phi);
@@ -928,15 +1080,23 @@
       innerCore.rotation.x = t * 0.8;
       cloudGroup.position.y = 8.2 + Math.sin(t * 1.5) * 0.22;
 
-      // Furnace flicker & liquid level subtle pulse
-      furnaceLight.intensity = isAnomaly ? (2.5 + Math.sin(t * 14) * 1.5) : (2.0 + Math.sin(t * 5) * 0.35);
+      // Furnace & Fluid
+      furnaceLight.intensity = isAnomaly ? (2.5 + Math.sin(t * 14) * 1.5) : (2.1 + Math.sin(t * 5) * 0.35);
       tankFluid.scale.y = 1 + Math.sin(t * 1.8) * 0.08;
 
-      // Truck subtle movement along gate paths
+      // Trucks
       truckIn.position.x = -13.2 + ((t * 0.9) % 5.8);
       truckOut.position.x = 8.2 + ((t * 0.9) % 5.8);
 
-      // Station Beacons & Rings Feedback
+      // Pipeline Flow Pulses
+      pipeMat.color.setHex(isAnomaly ? 0xf87171 : 0x38bdf8);
+      pulseSpheres.forEach((sp) => {
+        const u = (sp.userData.offset + t * 0.14) % 1;
+        pipeCurve.getPointAt(u, sp.position);
+        sp.material.color.setHex(isAnomaly ? 0xfca5a5 : 0x7dd3fc);
+      });
+
+      // Beacons & Rings
       stationBeacons.forEach((b, i) => {
         const isAlertStation = isAnomaly && (i === 1 || i === 3);
         if (isAlertStation) {
@@ -950,27 +1110,47 @@
           const s = activeStation === i ? 1.2 + Math.sin(t * 4) * 0.12 : 1.0;
           stationRings[i].scale.set(s, s, 1);
         }
-        b.position.y += Math.sin(t * 3 + i) * 0.0025;
+        b.position.y = b.userData.baseY + Math.sin(t * 3 + i) * 0.12;
       });
 
-      // Rising Data Particles toward FLEETIVITY Cloud
+      // Rising Cloud Particles
       const posArr = pGeo.attributes.position.array;
       for (let i = 0; i < particleCount; i++) {
         const seed = pSeeds[i];
         const orig = pipeCurvePoints[seed.stIdx];
         posArr[i * 3 + 1] += seed.speed;
-        // Pull gently toward cloud center (0, 8.2, -2) as particle rises
         const ratio = Math.min(1, posArr[i * 3 + 1] / 8.2);
         posArr[i * 3] = orig.x * (1 - ratio * 0.85);
         posArr[i * 3 + 2] = orig.z * (1 - ratio * 0.85) + (-2 * ratio * 0.85);
-        if (posArr[i * 3 + 1] > 8.2) {
-          posArr[i * 3 + 1] = 0.3;
-        }
+        if (posArr[i * 3 + 1] > 8.2) posArr[i * 3 + 1] = 0.3;
       }
       pGeo.attributes.position.needsUpdate = true;
       pMat.color.setHex(isAnomaly ? 0xf87171 : 0x7dd3fc);
 
       renderer.render(scene, camera);
+
+      // Project 3D positions to 2D floating labels
+      const w = stageContainer.clientWidth;
+      const h = stageContainer.clientHeight;
+      labelEls.forEach(({ def, el }) => {
+        tempVec.copy(def.pos);
+        if (def.idx === -1) tempVec.y = cloudGroup.position.y + 1.5;
+        tempVec.project(camera);
+        if (tempVec.z > 1) {
+          el.style.display = 'none';
+          return;
+        }
+        const sx = (tempVec.x * 0.5 + 0.5) * w;
+        const sy = (-tempVec.y * 0.5 + 0.5) * h;
+        // Hide labels that drift too close to top nav or bottom dock
+        if (sy < 90 || sy > h - 85 || sx < 20 || sx > w - 20) {
+          el.style.display = 'none';
+        } else {
+          el.style.display = 'block';
+          el.style.left = sx + 'px';
+          el.style.top = sy + 'px';
+        }
+      });
     }
 
     renderHUD();
