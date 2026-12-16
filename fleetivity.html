@@ -7,9 +7,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap');
     body {
-      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      font-family: 'Inter', 'Noto Sans TC', 'Noto Sans Thai', sans-serif;
       background-color: #050a14;
       color: #e2e8f0;
       overflow-x: hidden;
@@ -36,6 +36,17 @@
       border-color: rgba(56, 189, 248, 0.85);
       color: #ffffff;
       box-shadow: 0 0 18px rgba(14, 165, 233, 0.28);
+    }
+    .lang-btn {
+      color: #94a3b8;
+    }
+    .lang-btn:hover {
+      color: #e2e8f0;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.35), rgba(16, 185, 129, 0.3));
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
     }
     canvas {
       display: block;
@@ -72,15 +83,15 @@
 
   <!-- Top Navigation -->
   <header class="fixed top-0 inset-x-0 z-50 glass-panel border-b border-sky-500/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <div class="w-9 h-9 shrink-0 rounded-lg bg-gradient-to-br from-sky-500 to-emerald-400 flex items-center justify-center font-black text-slate-950 text-sm tracking-tighter shadow-lg shadow-sky-500/20">
           KW
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <span class="font-bold tracking-wide text-white text-sm sm:text-base whitespace-nowrap">KEYWIN 奇雲國際</span>
-            <span class="hidden sm:inline-block shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            <span class="hidden md:inline-block shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
               Eco-Trace™ 3D Showcase
             </span>
           </div>
@@ -88,17 +99,21 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <button id="btnAutoTour" onclick="toggleAutoTour()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-sky-500/30 transition flex items-center gap-1.5 whitespace-nowrap">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <button id="btnAutoTour" onclick="toggleAutoTour()" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-sky-500/30 transition flex items-center gap-1.5 whitespace-nowrap">
           <span id="tourDot" class="w-2 h-2 rounded-full bg-sky-400"></span>
           <span data-i18n="btnTour">自動導覽</span>
         </button>
-        <button id="btnAnomaly" onclick="toggleAnomaly()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-red-950/80 text-amber-300 border border-amber-500/30 transition whitespace-nowrap">
+        <button id="btnAnomaly" onclick="toggleAnomaly()" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-red-950/80 text-amber-300 border border-amber-500/30 transition whitespace-nowrap">
           <span data-i18n="btnAnomaly">模擬異常告警</span>
         </button>
-        <button id="btnLang" onclick="toggleLang()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/30 transition whitespace-nowrap">
-          EN
-        </button>
+
+        <!-- Trilingual Switcher: ZH / EN / TH -->
+        <div class="flex items-center rounded-lg bg-slate-900/95 border border-sky-400/30 p-0.5 text-[11px] font-bold" role="group" aria-label="Language Selector">
+          <button type="button" onclick="setLang('zh')" id="lang-zh" class="lang-btn active px-2 py-1 rounded-md transition whitespace-nowrap">繁中</button>
+          <button type="button" onclick="setLang('en')" id="lang-en" class="lang-btn px-2 py-1 rounded-md transition whitespace-nowrap">EN</button>
+          <button type="button" onclick="setLang('th')" id="lang-th" class="lang-btn px-2 py-1 rounded-md transition whitespace-nowrap">ไทย</button>
+        </div>
       </div>
     </div>
   </header>
@@ -126,9 +141,9 @@
             </span>
             <span data-i18n="heroBadge">B2B 互動式數位孿生｜拖曳旋轉・滾輪縮放・點擊站點導覽</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl xl:text-[34px] font-black text-white leading-[1.28] tracking-tight drop-shadow-md">
-            <span class="block" data-i18n="heroTitle1">讓廢棄物處理廠的每一公斤</span>
-            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400" data-i18n="heroTitle2">全程可視、自動勾稽、合規零斷鏈</span>
+          <h1 class="text-2xl sm:text-3xl xl:text-[34px] font-black text-white leading-[1.38] tracking-tight drop-shadow-md">
+            <span class="block py-0.5" data-i18n="heroTitle1">讓廢棄物處理廠的每一公斤</span>
+            <span class="block py-0.5 text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400" data-i18n="heroTitle2">全程可視、自動勾稽、合規零斷鏈</span>
           </h1>
           <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md drop-shadow" data-i18n="heroDesc">
             整合影像辨識、智慧地磅、車牌辨識與雲端規則引擎，打通「進場 → 貯存 → 處理 → 再利用 → 出場」五大查核點，協助企業一次滿足環保稽核、廠務降本與 ESG 減碳佐證。
@@ -136,7 +151,7 @@
         </div>
 
         <!-- Right Live Telemetry HUD -->
-        <div id="hudCard" class="pointer-events-auto w-full lg:w-[400px] glass-panel rounded-2xl p-4 sm:p-5 transition-all duration-300 shadow-2xl">
+        <div id="hudCard" class="pointer-events-auto w-full lg:w-[410px] glass-panel rounded-2xl p-4 sm:p-5 transition-all duration-300 shadow-2xl">
           <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-700/70">
             <div class="min-w-0 flex-1">
               <span id="hudTag" class="block text-[11px] font-bold uppercase tracking-wider text-sky-400 truncate">PLANT OVERVIEW｜全廠數位孿生</span>
@@ -211,14 +226,14 @@
   <section class="py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
     <div class="text-center max-w-2xl mx-auto mb-12">
       <span class="text-xs font-bold tracking-widest uppercase text-sky-400" data-i18n="valEyebrow">WHY ECO-TRACE</span>
-      <h2 class="text-2xl sm:text-3xl font-black text-white mt-2" data-i18n="valTitle">為什麼處理廠與企業主選擇奇雲國際？</h2>
-      <p class="text-sm text-slate-400 mt-3" data-i18n="valSub">我們交付的不只是一台攝影機或一張報表，而是串聯現場硬體、雲端勾稽與合規決策的完整商轉系統。</p>
+      <h2 class="text-2xl sm:text-3xl font-black text-white mt-2 leading-snug" data-i18n="valTitle">為什麼處理廠與企業主選擇奇雲國際？</h2>
+      <p class="text-sm text-slate-400 mt-3 leading-relaxed" data-i18n="valSub">我們交付的不只是一台攝影機或一張報表，而是串聯現場硬體、雲端勾稽與合規決策的完整商轉系統。</p>
     </div>
 
     <div class="grid md:grid-cols-3 gap-6">
       <div class="glass-card rounded-2xl p-6 hover:border-sky-500/40 transition">
         <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 font-black text-lg mb-4">01</div>
-        <h3 class="text-lg font-bold text-white" data-i18n="v1Title">跨設備整合，消除資料孤島</h3>
+        <h3 class="text-lg font-bold text-white leading-snug" data-i18n="v1Title">跨設備整合，消除資料孤島</h3>
         <p class="text-sm text-slate-400 mt-2.5 leading-relaxed" data-i18n="v1Desc">
           單一平台串接車牌辨識、智慧地磅、液位／爐溫感測與 AI 影像辨識，無須客戶自行對接多間軟硬體廠商，一次補齊從車隊到廠內的最後一哩路。
         </p>
@@ -226,7 +241,7 @@
 
       <div class="glass-card rounded-2xl p-6 hover:border-emerald-500/40 transition">
         <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-black text-lg mb-4">02</div>
-        <h3 class="text-lg font-bold text-white" data-i18n="v2Title">五關勾稽規則，主動防弊降本</h3>
+        <h3 class="text-lg font-bold text-white leading-snug" data-i18n="v2Title">五關勾稽規則，主動防弊降本</h3>
         <p class="text-sm text-slate-400 mt-2.5 leading-relaxed" data-i18n="v2Desc">
           以自動化勾稽規則取代事後人工對帳：重量異常、違規混料、貯存超量或感測異常即時推播預警，大幅降低環保裁罰與非預期停機風險。
         </p>
@@ -234,7 +249,7 @@
 
       <div class="glass-card rounded-2xl p-6 hover:border-amber-500/40 transition">
         <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 font-black text-lg mb-4">03</div>
-        <h3 class="text-lg font-bold text-white" data-i18n="v3Title">ESG 永續與能效升級佐證鏈</h3>
+        <h3 class="text-lg font-bold text-white leading-snug" data-i18n="v3Title">ESG 永續與能效升級佐證鏈</h3>
         <p class="text-sm text-slate-400 mt-2.5 leading-relaxed" data-i18n="v3Desc">
           自動沉澱可追溯的進出場與再利用數據，直接支援企業 ESG 減碳永續申報、循環經濟流向證明，並可延伸對接節能管理與設備能效改善驗證。
         </p>
@@ -248,9 +263,9 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>
           <span class="text-xs font-bold tracking-widest uppercase text-emerald-400">DIGITAL TRANSFORMATION PDCA</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-white mt-2" data-i18n="pdcaTitle">四階段導入方法論：讓系統真的跑出效益</h2>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-2 leading-snug" data-i18n="pdcaTitle">四階段導入方法論：讓系統真的跑出效益</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-400 max-w-md" data-i18n="pdcaSub">
+        <p class="text-xs sm:text-sm text-slate-400 max-w-md leading-relaxed" data-i18n="pdcaSub">
           從查核點盤點到異常閉環改善，確保每一座案場都能依自身製程節奏穩健落地。
         </p>
       </div>
@@ -261,7 +276,7 @@
             <span class="px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-black text-xs tracking-wider">PLAN</span>
             <span class="text-slate-500 text-xs font-mono">STEP 01</span>
           </div>
-          <h3 class="text-base font-bold text-white" data-i18n="pTitle">訂定廠內查核點作業</h3>
+          <h3 class="text-base font-bold text-white leading-snug" data-i18n="pTitle">訂定廠內查核點作業</h3>
           <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="pDesc">盤點進料、儲位、製程與出料關鍵節點，對齊法規聯單與廠務管理 KPI。</p>
         </div>
 
@@ -270,7 +285,7 @@
             <span class="px-2.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-black text-xs tracking-wider">DO</span>
             <span class="text-slate-500 text-xs font-mono">STEP 02</span>
           </div>
-          <h3 class="text-base font-bold text-white" data-i18n="dTitle">設置適合 IoT 設備蒐集數據</h3>
+          <h3 class="text-base font-bold text-white leading-snug" data-i18n="dTitle">設置適合 IoT 設備蒐集數據</h3>
           <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="dDesc">依案場環境配置車牌辨識、地磅、液位與 AI 影像辨識設備，穩定回傳雲端。</p>
         </div>
 
@@ -279,7 +294,7 @@
             <span class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-black text-xs tracking-wider">CHECK</span>
             <span class="text-slate-500 text-xs font-mono">STEP 03</span>
           </div>
-          <h3 class="text-base font-bold text-white" data-i18n="cTitle">設定勾稽規則發送異常警報</h3>
+          <h3 class="text-base font-bold text-white leading-snug" data-i18n="cTitle">設定勾稽規則發送異常警報</h3>
           <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="cDesc">自動比對跨站重量、聯單與儲位變化，過濾設備雜訊並即時發送精準告警。</p>
         </div>
 
@@ -288,7 +303,7 @@
             <span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-black text-xs tracking-wider">ACT</span>
             <span class="text-slate-500 text-xs font-mono">STEP 04</span>
           </div>
-          <h3 class="text-base font-bold text-white" data-i18n="aTitle">調查異常並改善</h3>
+          <h3 class="text-base font-bold text-white leading-snug" data-i18n="aTitle">調查異常並改善</h3>
           <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="aDesc">調閱完整影像與數據證據鏈快速歸因，優化廠內作業流程並拉升查核達成率。</p>
         </div>
       </div>
@@ -301,7 +316,7 @@
       <div class="grid lg:grid-cols-2 gap-8 items-center">
         <div>
           <span class="text-xs font-bold tracking-widest uppercase text-sky-400" data-i18n="secEyebrow">APPLICABLE SCENARIOS</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-white mt-2" data-i18n="secTitle">四大高合規場域，即刻預約場勘與 PoC 規劃</h2>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-2 leading-snug" data-i18n="secTitle">四大高合規場域，即刻預約場勘與 PoC 規劃</h2>
           <p class="text-sm text-slate-300 mt-3 leading-relaxed" data-i18n="secDesc">
             無論是公營焚化廠、事業廢棄物處理廠、醫療廢棄物或水處理廠，奇雲國際皆可依既有設備與管理流程提供客製化雲端整合方案。
           </p>
@@ -314,10 +329,10 @@
         </div>
 
         <div class="bg-slate-950/75 rounded-2xl p-6 border border-slate-800">
-          <div class="text-sm font-bold text-white mb-1">奇雲國際股份有限公司 Keywin Information Inc.</div>
+          <div class="text-sm font-bold text-white mb-1" data-i18n="companyName">奇雲國際股份有限公司 Keywin Information Inc.</div>
           <div class="text-xs text-slate-400 space-y-1.5 mt-3">
-            <p>📍 台北市內湖區新湖一路 88 號 2 樓</p>
-            <p>📞 02-2791-2060（週一至週五 09:00 - 18:00）</p>
+            <p data-i18n="addrText">📍 台北市內湖區新湖一路 88 號 2 樓（服務據點涵蓋台灣、上海、泰國）</p>
+            <p data-i18n="hoursText">📞 +886-2-2791-2060（週一至週五 09:00 - 18:00）</p>
             <p>🌐 <a href="https://www.fleetivity.com/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">https://www.fleetivity.com/</a></p>
           </div>
           <div class="mt-5 flex flex-wrap gap-3">
@@ -333,14 +348,14 @@
     </div>
 
     <footer class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <div>Interactive WebGL B2B Sales Concept Prototype for Keywin Eco-Trace™</div>
+      <div>Interactive WebGL B2B Sales Concept Prototype for Keywin Eco-Trace™ (ZH / EN / TH)</div>
       <div>Crafted by Genos Kuo｜Full-Stack AI System Architect</div>
     </footer>
   </section>
 
   <script>
     // ==========================================
-    // 1. Bilingual Content & Station Metadata
+    // 1. Trilingual Content (ZH / EN / TH) & Station Metadata
     // ==========================================
     let currentLang = 'zh';
     let activeStation = -1;
@@ -392,6 +407,9 @@
         tag2: '事業廢棄物處理廠',
         tag3: '醫療廢棄物追蹤',
         tag4: '水處理與能效監控',
+        companyName: '奇雲國際股份有限公司 Keywin Information Inc.',
+        addrText: '📍 台北市內湖區新湖一路 88 號 2 樓（服務據點涵蓋台灣、上海、泰國）',
+        hoursText: '📞 +886-2-2791-2060（週一至週五 09:00 - 18:00）',
         ctaPrimary: '預約專屬方案顧問',
         ctaSecondary: '回到 3D 廠區互動'
       },
@@ -433,13 +451,95 @@
         aDesc: 'Trace root causes with synced video and weight logs to steadily elevate checkpoint compliance rates.',
         secEyebrow: 'APPLICABLE SCENARIOS',
         secTitle: 'Built for High-Compliance Industrial Sites',
-        secDesc: 'From public incinerators to industrial/medical waste and water treatment plants, Keywin tailors turnkey AIoT deployment.',
+        secDesc: 'From public incinerators to industrial/medical waste and water treatment plants, Keywin tailors turnkey AIoT deployment across APAC.',
         tag1: 'Public Incinerators',
         tag2: 'Industrial Waste Plants',
         tag3: 'Medical Waste Tracking',
         tag4: 'Water & Energy Monitoring',
+        companyName: 'Keywin Information Inc. (Taiwan · Shanghai · Thailand)',
+        addrText: '📍 2F, No. 88, Xinhu 1st Rd., Neihu Dist., Taipei City, Taiwan',
+        hoursText: '📞 +886-2-2791-2060 (Mon–Fri 09:00–18:00 GMT+8)',
         ctaPrimary: 'Book a Solution Briefing',
         ctaSecondary: 'Back to 3D Plant'
+      },
+      th: {
+        navSub: 'แพลตฟอร์มคลาวด์ FLEETIVITY × โซลูชัน AIoT จัดการกากอุตสาหกรรมครบวงจร',
+        btnTour: 'นำชมอัตโนมัติ',
+        btnTourStop: 'หยุดนำชม',
+        btnAnomaly: 'จำลองแจ้งเตือน',
+        btnAnomalyReset: 'ยกเลิกการจำลอง',
+        heroBadge: 'ดิจิทัลทวิน B2B แบบโต้ตอบ｜ลากเพื่อหมุน・เลื่อนเพื่อซูม・คลิกสถานีเพื่อดูข้อมูล',
+        heroTitle1: 'ควบคุมกากอุตสาหกรรมทุกกิโลกรัม',
+        heroTitle2: 'โปร่งใส ตรวจสอบอัตโนมัติ ครบถ้วนตามกฎหมาย',
+        heroDesc: 'ผสานระบบ AI วิเคราะห์ภาพ เครื่องชั่งอัจฉริยะ ระบบอ่านป้ายทะเบียน และกฎตรวจสอบบนคลาวด์ เชื่อมโยง 5 จุดตรวจสำคัญตั้งแต่ขาเข้า จัดเก็บ บำบัด รีไซเคิล จนถึงขาออก เพื่อรองรับมาตรฐาน ESG และการตรวจสอบสิ่งแวดล้อม',
+        salesValueLabel: 'คุณค่าทางธุรกิจสำหรับผู้ประกอบการ',
+        stAll: 'ภาพรวมโรงงาน',
+        st0: 'กากอุตสาหกรรมขาเข้า',
+        st1: 'พื้นที่จัดเก็บกาก',
+        st2: 'กระบวนการบำบัด',
+        st3: 'จัดเก็บวัสดุรีไซเคิล',
+        st4: 'วัสดุรีไซเคิลขาออก',
+        valEyebrow: 'WHY ECO-TRACE',
+        valTitle: 'ทำไมโรงงานบำบัดและองค์กรชั้นนำเลือก Keywin?',
+        valSub: 'เราไม่ได้ส่งมอบเพียงกล้องหรือรายงาน แต่สร้างระบบ AIoT ระดับอุตสาหกรรมที่เชื่อมโยงอุปกรณ์หน้างาน การตรวจสอบอัตโนมัติ และการตัดสินใจด้านสิ่งแวดล้อมอย่างสมบูรณ์',
+        v1Title: 'เชื่อมต่อครบทุกอุปกรณ์ ลดปัญหาข้อมูลแยกส่วน',
+        v1Desc: 'รวมระบบอ่านป้ายทะเบียน เครื่องชั่ง เซ็นเซอร์วัดระดับ/อุณหภูมิ และ AI วิเคราะห์ภาพไว้บนคลาวด์เดียว ไม่ต้องประสานงานหลายผู้ให้บริการ',
+        v2Title: 'ระบบกฎตรวจสอบ 5 ด่าน ป้องกันความเสี่ยงเชิงรุก',
+        v2Desc: 'แทนที่การกระทบยอดด้วยมือด้วยระบบตรวจจับอัตโนมัติ แจ้งเตือนทันทีเมื่อน้ำหนักผิดปกติ การทิ้งกากผิดประเภท หรือปริมาณจัดเก็บเกินกำหนด',
+        v3Title: 'หลักฐานดิจิทัลสำหรับ ESG และการประหยัดพลังงาน',
+        v3Desc: 'บันทึกเส้นทางกากอุตสาหกรรมและวัสดุรีไซเคิลแบบตรวจสอบย้อนกลับได้ รองรับรายงานความยั่งยืน ESG เศรษฐกิจหมุนเวียน และการตรวจวัดประสิทธิภาพพลังงาน',
+        pdcaTitle: 'แนวทางการติดตั้ง 4 ขั้นตอนแบบ PDCA เพื่อผลลัพธ์จริง',
+        pdcaSub: 'วางระบบตั้งแต่การกำหนดจุดตรวจจนถึงการแก้ไขความผิดปกติแบบครบวงจร ปรับให้เหมาะกับกระบวนการผลิตของแต่ละโรงงาน',
+        pTitle: 'กำหนดจุดตรวจสำคัญในโรงงาน',
+        pDesc: 'วางผังจุดควบคุมขาเข้า โซนจัดเก็บ เตาบำบัด และขาออกให้สอดคล้องกับใบกำกับการขนส่งและ KPI',
+        dTitle: 'ติดตั้งอุปกรณ์ IoT ที่เหมาะกับหน้างาน',
+        dDesc: 'ติดตั้งระบบอ่านป้ายทะเบียน เครื่องชั่ง เซ็นเซอร์ระดับของเหลว และกล้อง AI เพื่อส่งข้อมูลขึ้นคลาวด์อย่างเสถียร',
+        cTitle: 'ตั้งกฎกระทบยอดและแจ้งเตือนอัตโนมัติ',
+        cDesc: 'เปรียบเทียบน้ำหนัก ใบกำกับ และยอดจัดเก็บข้ามสถานี พร้อมกรองสัญญาณรบกวนก่อนส่งแจ้งเตือนอย่างแม่นยำ',
+        aTitle: 'ตรวจสอบสาเหตุและปรับปรุงต่อเนื่อง',
+        aDesc: 'เรียกดูภาพและข้อมูลย้อนหลังเพื่อวิเคราะห์ต้นตอความผิดปกติ ยกระดับความแม่นยำและอัตราความสอดคล้องของโรงงาน',
+        secEyebrow: 'APPLICABLE SCENARIOS',
+        secTitle: 'รองรับ 4 กลุ่มอุตสาหกรรมที่เข้มงวด พร้อมนัดสำรวจหน้างานและทำ PoC',
+        secDesc: 'ไม่ว่าจะเป็นโรงเผาขยะภาครัฐ โรงงานบำบัดกากอุตสาหกรรม กากติดเชื้อทางการแพทย์ หรือโรงบำบัดน้ำเสีย Keywin พร้อมออกแบบโซลูชันคลาวด์เฉพาะทางให้รองรับสาขาในไทยและเอเชีย',
+        tag1: 'โรงเผาขยะและพลังงาน',
+        tag2: 'โรงงานบำบัดกากอุตสาหกรรม',
+        tag3: 'ติดตามกากติดเชื้อทางการแพทย์',
+        tag4: 'ระบบบำบัดน้ำและพลังงาน',
+        companyName: 'บริษัท คีย์วิน อินฟอร์เมชัน จำกัด (Keywin Information Inc.)',
+        addrText: '📍 สำนักงานใหญ่ไทเป ไต้หวัน｜เครือข่ายบริการครอบคลุม ไต้หวัน・เซี่ยงไฮ้・ประเทศไทย',
+        hoursText: '📞 +886-2-2791-2060 (จันทร์–ศุกร์ 09:00–18:00 น.)',
+        ctaPrimary: 'นัดหมายปรึกษาโซลูชัน',
+        ctaSecondary: 'กลับสู่โรงงาน 3D'
+      }
+    };
+
+    const hudAlertI18n = {
+      zh: {
+        okBadge: '勾稽正常',
+        alertBadge: 'CHECK 異常告警',
+        alertSummary: '【勾稽規則攔截】偵測到 CP02（215A-V）貯存量瞬間掉零波動，且 CP04 轉換率低於基準值！系統已過濾設備雜訊並同步推播廠務端啟動 ACT 調查。',
+        m1Label: '215A-V 訊號檢核',
+        m1Val: '掉零雜訊已攔截',
+        m2Label: 'CP04 轉換率勾稽',
+        m2Val: '偏差 -14.2% 待查'
+      },
+      en: {
+        okBadge: 'SYNCED OK',
+        alertBadge: 'ALERT TRIGGERED',
+        alertSummary: '[RULE ENGINE ALERT] Detected drop-to-zero telemetry spike at Bay 215A-V & CP04 conversion variance. Auto-filtered noise and dispatched PDCA ACT alert.',
+        m1Label: 'Bay 215A-V Signal',
+        m1Val: 'Drop-Zero Filtered',
+        m2Label: 'CP04 Yield Check',
+        m2Val: '-14.2% Variance'
+      },
+      th: {
+        okBadge: 'ข้อมูลปกติ',
+        alertBadge: 'แจ้งเตือนผิดปกติ',
+        alertSummary: '[ระบบกฎตรวจสอบแจ้งเตือน] ตรวจพบสัญญาณน้ำหนักตกเป็นศูนย์ที่โซน CP02 (215A-V) และอัตราการแปรรูป CP04 ต่ำกว่าเกณฑ์ ระบบได้กรองสัญญาณรบกวนและแจ้งเตือนทีมโรงงานเข้าตรวจสอบ (ACT) แล้ว',
+        m1Label: 'สัญญาณโซน 215A-V',
+        m1Val: 'กรองค่าตกเป็นศูนย์แล้ว',
+        m2Label: 'อัตราแปรรูป CP04',
+        m2Val: 'คลาดเคลื่อน -14.2%'
       }
     };
 
@@ -461,6 +561,14 @@
           m1Label: 'Total Live Storage', m1Val: '16,523 kg',
           m2Label: 'Active Storage Bays', m2Val: '215A / 216A-V',
           value: 'Eliminate blind spots between haulers and plant ledgers with tamper-proof audit trails ready for ESG reporting.'
+        },
+        th: {
+          tag: 'PLANT OVERVIEW｜ภาพรวมโรงงาน 3D',
+          title: 'ศูนย์ควบคุมและติดตาม 5 จุดตรวจแบบเรียลไทม์',
+          summary: 'แพลตฟอร์มคลาวด์ FLEETIVITY รวบรวมข้อมูลจากจุดเสี่ยงทั้ง 5 สถานี ยกระดับจากการชั่งน้ำหนักจดมือสู่ระบบแจ้งเตือนอัตโนมัติ 24/7 และการบริหารแบบ PDCA',
+          m1Label: 'ปริมาณจัดเก็บรวม', m1Val: '16,523 kg',
+          m2Label: 'โซนจัดเก็บที่ใช้งาน', m2Val: '215A / 216A-V',
+          value: 'ปิดช่องโหว่บัญชีไม่ตรงกันระหว่างรถขนส่งกับโรงงาน บันทึกหลักฐานป้องกันการแก้ไข พร้อมรองรับการตรวจประเมิน ESG และมาตรฐานสิ่งแวดล้อม'
         }
       },
       '0': {
@@ -480,6 +588,14 @@
           m1Label: 'Manifest Match Rate', m1Val: '99.2%',
           m2Label: 'Live Weighbridge', m2Val: '14,280 kg',
           value: 'Eliminates manual logging errors, speeds up gate throughput by 40%, and locks in accurate intake records from minute one.'
+        },
+        th: {
+          tag: 'CP 01｜อ่านป้ายทะเบียน × ใบกำกับ',
+          title: 'จุดตรวจรับกากอุตสาหกรรมขาเข้าอัตโนมัติ',
+          summary: 'เมื่อรถขนส่งเข้าสู่โรงงาน ระบบจะอ่านป้ายทะเบียน บันทึกน้ำหนักจากเครื่องชั่ง และเทียบกับใบกำกับการขนส่งอิเล็กทรอนิกส์พร้อมบันทึกภาพอัตโนมัติ',
+          m1Label: 'อัตราจับคู่ใบกำกับ', m1Val: '99.2%',
+          m2Label: 'น้ำหนักชั่งล่าสุด', m2Val: '14,280 kg',
+          value: 'ลดข้อผิดพลาดจากการจดบันทึกด้วยมือ เพิ่มความเร็วการผ่านเข้า-ออกรถบรรทุก 40% และล็อกความถูกต้องของข้อมูลตั้งแต่ด่านแรก'
         }
       },
       '1': {
@@ -499,6 +615,14 @@
           m1Label: '215A-V / 216A-V', m1Val: '14,561 / 1,962 kg',
           m2Label: 'Inventory Cadence', m2Val: '24/7 Real-time',
           value: 'Prevents regulatory storage-limit violations and gives executives instant bay-by-bay visibility.'
+        },
+        th: {
+          tag: 'CP 02｜ตรวจนับอัตโนมัติ × แจ้งเตือน',
+          title: 'ระบบติดตามโซนจัดเก็บกากอุตสาหกรรม',
+          summary: 'ติดตามแนวโน้มปริมาณจัดเก็บแยกรายโซน (เช่น 104A-V, 215A-V, 216A-V) แบบเรียลไทม์ พร้อมกรองสัญญาณแกว่งและแจ้งเตือนทันทีเมื่อปริมาณเกินเกณฑ์หรือลดลงผิดปกติ',
+          m1Label: 'โซน 215A-V / 216A-V', m1Val: '14,561 / 1,962 kg',
+          m2Label: 'ความถี่การตรวจนับ', m2Val: 'เรียลไทม์ 24/7',
+          value: 'ป้องกันการกักเก็บเกินขีดจำกัดตามกฎหมายสิ่งแวดล้อม และช่วยให้ผู้บริหารตรวจสอบสต็อกทั้งโรงงานได้ทันทีจากทุกที่'
         }
       },
       '2': {
@@ -509,7 +633,7 @@
           summary: '結合高溫爐火狀態、關鍵槽體液位感測與異常特徵預警，在設備效能衰退或製程偏移前提前示警，確保處理流程穩定合規。',
           m1Label: '爐膛核心狀態', m1Val: '865°C 穩定',
           m2Label: '液位安全區間', m2Val: '74.5% 正常',
-          value: '降低非預期停爐搶修成本，並可銜接製程能耗分析，為企業節能 1% 規範與設備更新補助建立連續數據佐證。'
+          value: '降低非預期停爐搶修成本，並可銜接製程能耗分析，為企業節能規範與設備更新補助建立連續數據佐證。'
         },
         en: {
           tag: 'CP 03 | FURNACE × LEVEL TELEMETRY',
@@ -517,7 +641,15 @@
           summary: 'Monitors furnace thermal profiles and tank liquid levels continuously to detect equipment drift before unscheduled downtime occurs.',
           m1Label: 'Furnace Core', m1Val: '865°C Optimal',
           m2Label: 'Tank Level', m2Val: '74.5% Safe',
-          value: 'Minimizes unplanned downtime while building continuous efficiency baselines for ESG & energy-upgrade subsidies.'
+          value: 'Minimizes unplanned downtime while building continuous efficiency baselines for ESG & energy-upgrade verification.'
+        },
+        th: {
+          tag: 'CP 03｜ตรวจสอบเตาเผา × ระดับของเหลว',
+          title: 'ระบบควบคุมกระบวนการบำบัดและเฝ้าระวังอุปกรณ์',
+          summary: 'ผสานการตรวจจับอุณหภูมิเตาเผา เซ็นเซอร์วัดระดับถังเก็บ และระบบเตือนภัยล่วงหน้าก่อนอุปกรณ์เสื่อมสภาพ เพื่อรักษาเสถียรภาพการบำบัดให้เป็นไปตามมาตรฐาน',
+          m1Label: 'อุณหภูมิเตาเผา', m1Val: '865°C เสถียร',
+          m2Label: 'ระดับของเหลว', m2Val: '74.5% ปกติ',
+          value: 'ลดต้นทุนการหยุดเดินเครื่องกะทันหัน พร้อมต่อยอดวิเคราะห์การใช้พลังงานเพื่อรองรับโครงการอนุรักษ์พลังงานและมาตรฐาน ESG'
         }
       },
       '3': {
@@ -537,6 +669,14 @@
           m1Label: 'Yield Reconciliation', m1Val: 'Synced',
           m2Label: 'Traceability Chain', m2Val: 'Unbroken',
           value: 'Closes downstream data gaps and delivers verifiable mass-balance proof for circular economy & carbon audits.'
+        },
+        th: {
+          tag: 'CP 04｜บันทึกอัจฉริยะ × ตรวจสอบย้อนกลับ',
+          title: 'การจัดเก็บและตรวจสอบย้อนกลับวัสดุรีไซเคิล',
+          summary: 'บันทึกปริมาณผลผลิตวัสดุหมุนเวียนหรือเชื้อเพลิงขยะ (SRF) เข้าคลังอัตโนมัติ พร้อมกระทบยอดอัตราการแปรรูปเทียบกับกากขาเข้า ป้องกันข้อมูลขาดตอน',
+          m1Label: 'การเทียบยอดแปรรูป', m1Val: 'ซิงค์เรียลไทม์',
+          m2Label: 'ห่วงโซ่ข้อมูล', m2Val: 'ครบถ้วนไม่ขาดตอน',
+          value: 'อุดช่องโหว่บันทึกผลผลิตปลายน้ำ มอบหลักฐานสมดุลมวลสาร (Mass Balance) ที่น่าเชื่อถือสำหรับใบรับรองเศรษฐกิจหมุนเวียนและคาร์บอนฟุตพริ้นท์'
         }
       },
       '4': {
@@ -556,17 +696,25 @@
           m1Label: 'Outbound Match', m1Val: '100% Closed',
           m2Label: 'Fleet Telemetry', m2Val: 'GPS Live',
           value: 'Delivers cradle-to-destination accountability—protecting corporate reputation and winning enterprise tenders.'
+        },
+        th: {
+          tag: 'CP 05｜อ่านป้ายทะเบียน × ใบกำกับขาออก',
+          title: 'จุดตรวจสอบขาออกและติดตามรถขนส่งครบวงจร',
+          summary: 'ตรวจสอบป้ายทะเบียน น้ำหนัก และใบกำกับขาออก 3 ชั้นก่อนรถออกจากโรงงาน พร้อมส่งต่อข้อมูลเข้าสู่ระบบบริหารฟลีท FLEETIVITY เพื่อติดตามปลายทางผ่าน GPS',
+          m1Label: 'การกระทบยอดขาออก', m1Val: 'ครบวงจร 100%',
+          m2Label: 'ติดตามรถขนส่ง', m2Val: 'GPS เรียลไทม์',
+          value: 'ตรวจสอบได้ทุกขั้นตอนตั้งแต่ต้นทางจนถึงปลายทาง ปกป้องชื่อเสียงองค์กรและเพิ่มความมั่นใจในการชนะประมูลโครงการขนาดใหญ่'
         }
       }
     };
 
     const labelDefs = [
-      { idx: 0, pos: new THREE.Vector3(-10, 4.1, 2.2), zh: 'CP01 進場地磅', en: 'CP01 Inbound' },
-      { idx: 1, pos: new THREE.Vector3(-5, 4.3, -1.5), zh: 'CP02 廢棄物貯存', en: 'CP02 Storage' },
-      { idx: 2, pos: new THREE.Vector3(0, 6.4, 0), zh: 'CP03 爐火液位', en: 'CP03 Furnace' },
-      { idx: 3, pos: new THREE.Vector3(5, 4.5, -1.2), zh: 'CP04 再利用貯存', en: 'CP04 Recycled' },
-      { idx: 4, pos: new THREE.Vector3(10, 4.1, 2.2), zh: 'CP05 出場查核', en: 'CP05 Outbound' },
-      { idx: -1, pos: new THREE.Vector3(0, 9.7, -2), zh: 'FLEETIVITY 雲端核心', en: 'FLEETIVITY Cloud' }
+      { idx: 0, pos: new THREE.Vector3(-10, 4.1, 2.2), zh: 'CP01 進場地磅', en: 'CP01 Inbound', th: 'CP01 เครื่องชั่งขาเข้า' },
+      { idx: 1, pos: new THREE.Vector3(-5, 4.3, -1.5), zh: 'CP02 廢棄物貯存', en: 'CP02 Storage', th: 'CP02 จัดเก็บกาก' },
+      { idx: 2, pos: new THREE.Vector3(0, 6.4, 0), zh: 'CP03 爐火液位', en: 'CP03 Furnace', th: 'CP03 เตาเผาและระดับของเหลว' },
+      { idx: 3, pos: new THREE.Vector3(5, 4.5, -1.2), zh: 'CP04 再利用貯存', en: 'CP04 Recycled', th: 'CP04 วัสดุรีไซเคิล' },
+      { idx: 4, pos: new THREE.Vector3(10, 4.1, 2.2), zh: 'CP05 出場查核', en: 'CP05 Outbound', th: 'CP05 ตรวจสอบขาออก' },
+      { idx: -1, pos: new THREE.Vector3(0, 9.7, -2), zh: 'FLEETIVITY 雲端核心', en: 'FLEETIVITY Cloud', th: 'FLEETIVITY คลาวด์หลัก' }
     ];
 
     // ==========================================
@@ -671,7 +819,6 @@
       scene.add(beacon);
       stationBeacons.push(beacon);
 
-      // Invisible Raycaster Hitbox for effortless 3D clicking
       const hitGeo = new THREE.BoxGeometry(hitSize[0], hitSize[1], hitSize[2]);
       const hitMat = new THREE.MeshBasicMaterial({ visible: false });
       const hitbox = new THREE.Mesh(hitGeo, hitMat);
@@ -923,6 +1070,7 @@
     // ==========================================
     function renderHUD() {
       const info = stationInfo[String(activeStation)][currentLang];
+      const alertText = hudAlertI18n[currentLang];
       const m1LabelEl = document.getElementById('m1Label');
       const m1ValEl = document.getElementById('m1Val');
       const m2LabelEl = document.getElementById('m2Label');
@@ -937,23 +1085,21 @@
       if (isAnomaly) {
         card.classList.add('alert-glow');
         badge.className = 'shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500/25 text-red-300 border border-red-400/60 animate-pulse';
-        badge.textContent = currentLang === 'zh' ? 'CHECK 異常告警' : 'ALERT TRIGGERED';
+        badge.textContent = alertText.alertBadge;
 
-        document.getElementById('hudSummary').textContent = currentLang === 'zh'
-          ? '【勾稽規則攔截】偵測到 CP02（215A-V）貯存量瞬間掉零波動，且 CP04 轉換率低於基準值！系統已過濾設備雜訊並同步推播廠務端啟動 ACT 調查。'
-          : '[RULE ENGINE ALERT] Detected drop-to-zero telemetry spike at Bay 215A-V & CP04 conversion variance. Auto-filtered noise and dispatched PDCA ACT alert.';
+        document.getElementById('hudSummary').textContent = alertText.alertSummary;
 
-        m1LabelEl.textContent = currentLang === 'zh' ? '215A-V 訊號檢核' : 'Bay 215A-V Signal';
-        m1ValEl.textContent = currentLang === 'zh' ? '掉零雜訊已攔截' : 'Drop-Zero Filtered';
+        m1LabelEl.textContent = alertText.m1Label;
+        m1ValEl.textContent = alertText.m1Val;
         m1ValEl.className = 'text-sm sm:text-base font-extrabold text-amber-300 mt-0.5 truncate';
 
-        m2LabelEl.textContent = currentLang === 'zh' ? 'CP04 轉換率勾稽' : 'CP04 Yield Check';
-        m2ValEl.textContent = currentLang === 'zh' ? '偏差 -14.2% 待查' : '-14.2% Variance';
+        m2LabelEl.textContent = alertText.m2Label;
+        m2ValEl.textContent = alertText.m2Val;
         m2ValEl.className = 'text-sm sm:text-base font-extrabold text-red-400 mt-0.5 truncate';
       } else {
         card.classList.remove('alert-glow');
         badge.className = 'shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
-        badge.textContent = currentLang === 'zh' ? '勾稽正常' : 'SYNCED OK';
+        badge.textContent = alertText.okBadge;
 
         document.getElementById('hudSummary').textContent = info.summary;
         m1LabelEl.textContent = info.m1Label;
@@ -965,7 +1111,7 @@
         m2ValEl.className = 'text-sm sm:text-base font-extrabold text-emerald-400 mt-0.5 truncate';
       }
 
-      // Sync 3D label styles & text
+      // Sync 3D floating labels
       labelEls.forEach(({ def, el }) => {
         el.textContent = def[currentLang];
         const isAlertNode = isAnomaly && (def.idx === 1 || def.idx === 3);
@@ -1039,15 +1185,29 @@
       renderHUD();
     }
 
-    function toggleLang() {
-      currentLang = currentLang === 'zh' ? 'en' : 'zh';
-      document.getElementById('btnLang').textContent = currentLang === 'zh' ? 'EN' : '繁中';
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (i18nStatic[currentLang][key]) el.textContent = i18nStatic[currentLang][key];
+    function setLang(lang) {
+      if (!i18nStatic[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+
+      ['zh', 'en', 'th'].forEach((code) => {
+        const el = document.getElementById('lang-' + code);
+        if (el) el.classList.toggle('active', code === lang);
       });
-      if (isAutoTour) document.getElementById('btnAutoTour').querySelector('[data-i18n]').textContent = i18nStatic[currentLang].btnTourStop;
-      if (isAnomaly) document.getElementById('btnAnomaly').querySelector('span').textContent = i18nStatic[currentLang].btnAnomalyReset;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18nStatic[currentLang][key]) {
+          el.textContent = i18nStatic[currentLang][key];
+        }
+      });
+
+      if (isAutoTour) {
+        document.getElementById('btnAutoTour').querySelector('[data-i18n]').textContent = i18nStatic[currentLang].btnTourStop;
+      }
+      if (isAnomaly) {
+        document.getElementById('btnAnomaly').querySelector('span').textContent = i18nStatic[currentLang].btnAnomalyReset;
+      }
       renderHUD();
     }
 
@@ -1142,7 +1302,6 @@
         }
         const sx = (tempVec.x * 0.5 + 0.5) * w;
         const sy = (-tempVec.y * 0.5 + 0.5) * h;
-        // Hide labels that drift too close to top nav or bottom dock
         if (sy < 90 || sy > h - 85 || sx < 20 || sx > w - 20) {
           el.style.display = 'none';
         } else {
