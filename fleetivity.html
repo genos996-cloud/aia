@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEYWIN 奇雲國際 | Eco-Trace™ 3D 智慧廢棄物追蹤互動展示</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #050a14;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .glass-panel {
+      background: rgba(10, 19, 36, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(8, 15, 30, 0.92));
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .alert-glow {
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.35);
+      border-color: rgba(239, 68, 68, 0.65) !important;
+    }
+    .station-btn.active {
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.28), rgba(16, 185, 129, 0.22));
+      border-color: rgba(56, 189, 248, 0.8);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.25);
+    }
+    canvas {
+      display: block;
+      cursor: grab;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    .pulse-dot {
+      animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      70% { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Top Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-panel border-b border-sky-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-emerald-400 flex items-center justify-center font-black text-slate-950 text-sm tracking-tighter shadow-lg shadow-sky-500/20">
+          KW
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold tracking-wide text-white text-sm sm:text-base">KEYWIN 奇雲國際</span>
+            <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              Eco-Trace™ 3D Showcase
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block" data-i18n="navSub">FLEETIVITY 智慧雲端平台 × 事業廢棄物全流程 AIoT 解決方案</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btnAutoTour" onclick="toggleAutoTour()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-sky-500/30 transition flex items-center gap-1.5">
+          <span id="tourDot" class="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span data-i18n="btnTour">自動導覽</span>
+        </button>
+        <button id="btnAnomaly" onclick="toggleAnomaly()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-red-950/80 text-amber-300 border border-amber-500/30 transition">
+          <span data-i18n="btnAnomaly">模擬異常告警</span>
+        </button>
+        <button id="btnLang" onclick="toggleLang()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/30 transition">
+          EN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero 3D Interactive WebGL Stage -->
+  <section class="relative pt-16 min-h-screen flex flex-col">
+    <div class="relative flex-1 min-h-[640px] lg:min-h-[760px] w-full overflow-hidden">
+      <!-- 3D WebGL Canvas -->
+      <canvas id="webglCanvas" class="absolute inset-0 w-full h-full"></canvas>
+
+      <!-- Top-Left Brand Headline Overlay -->
+      <div class="relative z-10 pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 flex flex-col lg:flex-row justify-between items-start gap-4">
+        <div class="max-w-lg pointer-events-auto">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel text-xs font-medium text-sky-300 mb-3">
+            <span class="relative flex h-2 w-2">
+              <span class="pulse-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span data-i18n="heroBadge">B2B 互動式數位孿生｜拖曳旋轉・滾輪縮放・點擊站點導覽</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-black text-white leading-tight tracking-tight drop-shadow">
+            <span data-i18n="heroTitle1">讓廢棄物處理廠的每一公斤</span><br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400" data-i18n="heroTitle2">全程可視、自動勾稽、合規零斷鏈</span>
+          </h1>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md" data-i18n="heroDesc">
+            整合影像辨識、智慧地磅、車牌辨識與雲端規則引擎，打通「進場 → 貯存 → 處理 → 再利用 → 出場」五大查核點，協助企業一次滿足環保稽核、廠務降本與 ESG 減碳佐證。
+          </p>
+        </div>
+
+        <!-- Top-Right Live Telemetry HUD -->
+        <div id="hudCard" class="pointer-events-auto w-full lg:w-[370px] glass-panel rounded-2xl p-4 sm:p-5 transition-all duration-300 shadow-2xl">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-700/70">
+            <div>
+              <span id="hudTag" class="text-[11px] font-bold uppercase tracking-wider text-sky-400">PLANT OVERVIEW</span>
+              <h2 id="hudTitle" class="text-base sm:text-lg font-bold text-white mt-0.5">五項查核點全域監控總覽</h2>
+            </div>
+            <span id="hudStatusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              勾稽正常
+            </span>
+          </div>
+
+          <p id="hudSummary" class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            透過 FLEETIVITY 智慧雲端平台即時收斂五個高風險節點數據，將傳統人工過磅與事後抽查，升級為 24/7 自動化異常預警與 PDCA 持續改善機制。
+          </p>
+
+          <!-- Telemetry Metrics Grid -->
+          <div id="hudMetrics" class="grid grid-cols-2 gap-2.5 mt-4">
+            <div class="rounded-xl bg-slate-900/75 border border-slate-700/60 p-2.5">
+              <div class="text-[11px] text-slate-400" id="m1Label">即時總貯存量</div>
+              <div class="text-base font-extrabold text-white mt-0.5" id="m1Val">16,523 <span class="text-xs font-normal text-sky-400">kg</span></div>
+            </div>
+            <div class="rounded-xl bg-slate-900/75 border border-slate-700/60 p-2.5">
+              <div class="text-[11px] text-slate-400" id="m2Label">活躍儲位監測</div>
+              <div class="text-base font-extrabold text-emerald-400 mt-0.5" id="m2Val">215A / 216A-V</div>
+            </div>
+          </div>
+
+          <!-- Sales Value Highlight -->
+          <div class="mt-3.5 rounded-xl bg-sky-500/10 border border-sky-400/20 p-3">
+            <div class="text-[11px] font-bold text-sky-300 uppercase tracking-wider" data-i18n="salesValueLabel">對業主的商業價值</div>
+            <p id="hudValue" class="text-xs text-slate-200 mt-1 leading-relaxed">
+              告別清運與廠內帳目對不上的黑箱痛點，自動留存防竄改稽核軌跡，直接對接企業 ESG 減碳盤查與設備效能升級佐證。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Checkpoint Selector Dock -->
+      <div class="absolute bottom-4 inset-x-0 z-20 px-4">
+        <div class="max-w-6xl mx-auto glass-panel rounded-2xl p-2 sm:p-2.5 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+            <button onclick="focusStation(-1)" id="stBtn--1" class="station-btn active flex-1 min-w-[100px] px-3 py-2 rounded-xl border border-slate-700/70 text-left transition">
+              <div class="text-[10px] font-bold text-sky-400">00 / ALL</div>
+              <div class="text-xs font-bold truncate" data-i18n="stAll">全廠總覽</div>
+            </button>
+            <button onclick="focusStation(0)" id="stBtn-0" class="station-btn flex-1 min-w-[120px] px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
+              <div class="text-[10px] font-bold text-sky-400">CP 01</div>
+              <div class="text-xs font-bold truncate" data-i18n="st0">廢棄物進場</div>
+            </button>
+            <button onclick="focusStation(1)" id="stBtn-1" class="station-btn flex-1 min-w-[120px] px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
+              <div class="text-[10px] font-bold text-sky-400">CP 02</div>
+              <div class="text-xs font-bold truncate" data-i18n="st1">廢棄物貯存</div>
+            </button>
+            <button onclick="focusStation(2)" id="stBtn-2" class="station-btn flex-1 min-w-[120px] px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
+              <div class="text-[10px] font-bold text-amber-400">CP 03</div>
+              <div class="text-xs font-bold truncate" data-i18n="st2">廢棄物處理</div>
+            </button>
+            <button onclick="focusStation(3)" id="stBtn-3" class="station-btn flex-1 min-w-[120px] px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
+              <div class="text-[10px] font-bold text-emerald-400">CP 04</div>
+              <div class="text-xs font-bold truncate" data-i18n="st3">再利用產品貯存</div>
+            </button>
+            <button onclick="focusStation(4)" id="stBtn-4" class="station-btn flex-1 min-w-[120px] px-3 py-2 rounded-xl border border-slate-700/70 text-left transition text-slate-300 hover:bg-slate-800/80">
+              <div class="text-[10px] font-bold text-emerald-400">CP 05</div>
+              <div class="text-xs font-bold truncate" data-i18n="st4">再利用產品出場</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: B2B Executive Value Propositions -->
+  <section class="py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold tracking-widest uppercase text-sky-400" data-i18n="valEyebrow">WHY ECO-TRACE</span>
+      <h2 class="text-2xl sm:text-3xl font-black text-white mt-2" data-i18n="valTitle">為什麼處理廠與企業主選擇奇雲國際？</h2>
+      <p class="text-sm text-slate-400 mt-3" data-i18n="valSub">我們交付的不只是一台攝影機或一張報表，而是串聯現場硬體、雲端勾稽與合規決策的完整商轉系統。</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass-card rounded-2xl p-6 hover:border-sky-500/40 transition">
+        <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 font-black text-lg mb-4">01</div>
+        <h3 class="text-lg font-bold text-white" data-i18n="v1Title">跨設備整合，消除資料孤島</h3>
+        <p class="text-sm text-slate-400 mt-2.5 leading-relaxed" data-i18n="v1Desc">
+          單一平台串接車牌辨識、智慧地磅、液位／爐溫感測與 AI 影像辨識，無須客戶自行對接多間軟硬體廠商，一次補齊從車隊到廠內的最後一哩路。
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 hover:border-emerald-500/40 transition">
+        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-black text-lg mb-4">02</div>
+        <h3 class="text-lg font-bold text-white" data-i18n="v2Title">五關勾稽規則，主動防弊降本</h3>
+        <p class="text-sm text-slate-400 mt-2.5 leading-relaxed" data-i18n="v2Desc">
+          以自動化勾稽規則取代事後人工對帳：重量異常、違規混料、貯存超量或感測異常即時推播預警，大幅降低環保裁罰與非預期停機風險。
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 hover:border-amber-500/40 transition">
+        <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 font-black text-lg mb-4">03</div>
+        <h3 class="text-lg font-bold text-white" data-i18n="v3Title">ESG 永續與能效升級佐證鏈</h3>
+        <p class="text-sm text-slate-400 mt-2.5 leading-relaxed" data-i18n="v3Desc">
+          自動沉澱可追溯的進出場與再利用數據，直接支援企業 ESG 減碳永續申報、循環經濟流向證明，並可延伸對接節能管理與設備能效改善驗證。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Digital Transformation PDCA Closed Loop -->
+  <section class="py-16 px-4 sm:px-6 bg-slate-900/40 border-y border-slate-800/80">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-emerald-400">DIGITAL TRANSFORMATION PDCA</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-2" data-i18n="pdcaTitle">四階段導入方法論：讓系統真的跑出效益</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-md" data-i18n="pdcaSub">
+          從查核點盤點到異常閉環改善，確保每一座案場都能依自身製程節奏穩健落地。
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card rounded-2xl p-5 border-t-4 border-t-sky-500">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-black text-xs tracking-wider">PLAN</span>
+            <span class="text-slate-500 text-xs font-mono">STEP 01</span>
+          </div>
+          <h3 class="text-base font-bold text-white" data-i18n="pTitle">訂定廠內查核點作業</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="pDesc">盤點進料、儲位、製程與出料關鍵節點，對齊法規聯單與廠務管理 KPI。</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border-t-4 border-t-cyan-400">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-black text-xs tracking-wider">DO</span>
+            <span class="text-slate-500 text-xs font-mono">STEP 02</span>
+          </div>
+          <h3 class="text-base font-bold text-white" data-i18n="dTitle">設置適合 IoT 設備蒐集數據</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="dDesc">依案場環境配置車牌辨識、地磅、液位與 AI 影像辨識設備，穩定回傳雲端。</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border-t-4 border-t-amber-400">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-black text-xs tracking-wider">CHECK</span>
+            <span class="text-slate-500 text-xs font-mono">STEP 03</span>
+          </div>
+          <h3 class="text-base font-bold text-white" data-i18n="cTitle">設定勾稽規則發送異常警報</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="cDesc">自動比對跨站重量、聯單與儲位變化，過濾設備雜訊並即時發送精準告警。</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border-t-4 border-t-emerald-400">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-black text-xs tracking-wider">ACT</span>
+            <span class="text-slate-500 text-xs font-mono">STEP 04</span>
+          </div>
+          <h3 class="text-base font-bold text-white" data-i18n="aTitle">調查異常並改善</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="aDesc">調閱完整影像與數據證據鏈快速歸因，優化廠內作業流程並拉升查核達成率。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Target Verticals & Contact Footer -->
+  <section class="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="glass-card rounded-3xl p-6 sm:p-10 border border-sky-500/25 relative overflow-hidden">
+      <div class="grid lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-sky-400" data-i18n="secEyebrow">APPLICABLE SCENARIOS</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-2" data-i18n="secTitle">四大高合規場域，即刻預約場勘與 PoC 規劃</h2>
+          <p class="text-sm text-slate-300 mt-3 leading-relaxed" data-i18n="secDesc">
+            無論是公營焚化廠、事業廢棄物處理廠、醫療廢棄物或水處理廠，奇雲國際皆可依既有設備與管理流程提供客製化雲端整合方案。
+          </p>
+          <div class="flex flex-wrap gap-2 mt-5">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-semibold text-sky-300" data-i18n="tag1">公營焚化廠</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-semibold text-emerald-300" data-i18n="tag2">事業廢棄物處理廠</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-semibold text-cyan-300" data-i18n="tag3">醫療廢棄物追蹤</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-semibold text-amber-300" data-i18n="tag4">水處理與能效監控</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/75 rounded-2xl p-6 border border-slate-800">
+          <div class="text-sm font-bold text-white mb-1">奇雲國際股份有限公司 Keywin Information Inc.</div>
+          <div class="text-xs text-slate-400 space-y-1.5 mt-3">
+            <p>📍 台北市內湖區新湖一路 88 號 2 樓</p>
+            <p>📞 02-2791-2060（週一至週五 09:00 - 18:00）</p>
+            <p>🌐 https://www.fleetivity.com/wastemanagement</p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="https://www.fleetivity.com/wastemanagement" target="_blank" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-sky-500/20" data-i18n="ctaPrimary">
+              預約專屬方案顧問
+            </a>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'}); focusStation(0);" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm border border-slate-700 transition" data-i18n="ctaSecondary">
+              回到 3D 廠區互動
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>Interactive WebGL B2B Sales Concept Prototype for Keywin Eco-Trace™</div>
+      <div>Crafted by Genos Kuo｜Full-Stack AI System Architect</div>
+    </footer>
+  </section>
+
+  <script>
+    // ==========================================
+    // 1. Bilingual Content & Station Metadata
+    // ==========================================
+    let currentLang = 'zh';
+    let activeStation = -1;
+    let isAnomaly = false;
+    let isAutoTour = false;
+    let autoTourTimer = null;
+
+    const i18nStatic = {
+      zh: {
+        navSub: 'FLEETIVITY 智慧雲端平台 × 事業廢棄物全流程 AIoT 解決方案',
+        btnTour: '自動導覽',
+        btnTourStop: '停止導覽',
+        btnAnomaly: '模擬異常告警',
+        btnAnomalyReset: '解除異常模擬',
+        heroBadge: 'B2B 互動式數位孿生｜拖曳旋轉・滾輪縮放・點擊站點導覽',
+        heroTitle1: '讓廢棄物處理廠的每一公斤',
+        heroTitle2: '全程可視、自動勾稽、合規零斷鏈',
+        heroDesc: '整合影像辨識、智慧地磅、車牌辨識與雲端規則引擎，打通「進場 → 貯存 → 處理 → 再利用 → 出場」五大查核點，協助企業一次滿足環保稽核、廠務降本與 ESG 減碳佐證。',
+        salesValueLabel: '對業主的商業價值',
+        stAll: '全廠總覽',
+        st0: '廢棄物進場',
+        st1: '廢棄物貯存',
+        st2: '廢棄物處理',
+        st3: '再利用產品貯存',
+        st4: '再利用產品出場',
+        valEyebrow: 'WHY ECO-TRACE',
+        valTitle: '為什麼處理廠與企業主選擇奇雲國際？',
+        valSub: '我們交付的不只是一台攝影機或一張報表，而是串聯現場硬體、雲端勾稽與合規決策的完整商轉系統。',
+        v1Title: '跨設備整合，消除資料孤島',
+        v1Desc: '單一平台串接車牌辨識、智慧地磅、液位／爐溫感測與 AI 影像辨識，無須客戶自行對接多間軟硬體廠商，一次補齊從車隊到廠內的最後一哩路。',
+        v2Title: '五關勾稽規則，主動防弊降本',
+        v2Desc: '以自動化勾稽規則取代事後人工對帳：重量異常、違規混料、貯存超量或感測異常即時推播預警，大幅降低環保裁罰與非預期停機風險。',
+        v3Title: 'ESG 永續與能效升級佐證鏈',
+        v3Desc: '自動沉澱可追溯的進出場與再利用數據，直接支援企業 ESG 減碳永續申報、循環經濟流向證明，並可延伸對接節能管理與設備能效改善驗證。',
+        pdcaTitle: '四階段導入方法論：讓系統真的跑出效益',
+        pdcaSub: '從查核點盤點到異常閉環改善，確保每一座案場都能依自身製程節奏穩健落地。',
+        pTitle: '訂定廠內查核點作業',
+        pDesc: '盤點進料、儲位、製程與出料關鍵節點，對齊法規聯單與廠務管理 KPI。',
+        dTitle: '設置適合 IoT 設備蒐集數據',
+        dDesc: '依案場環境配置車牌辨識、地磅、液位與 AI 影像辨識設備，穩定回傳雲端。',
+        cTitle: '設定勾稽規則發送異常警報',
+        cDesc: '自動比對跨站重量、聯單與儲位變化，過濾設備雜訊並即時發送精準告警。',
+        aTitle: '調查異常並改善',
+        aDesc: '調閱完整影像與數據證據鏈快速歸因，優化廠內作業流程並拉升查核達成率。',
+        secEyebrow: 'APPLICABLE SCENARIOS',
+        secTitle: '四大高合規場域，即刻預約場勘與 PoC 規劃',
+        secDesc: '無論是公營焚化廠、事業廢棄物處理廠、醫療廢棄物或水處理廠，奇雲國際皆可依既有設備與管理流程提供客製化雲端整合方案。',
+        tag1: '公營焚化廠',
+        tag2: '事業廢棄物處理廠',
+        tag3: '醫療廢棄物追蹤',
+        tag4: '水處理與能效監控',
+        ctaPrimary: '預約專屬方案顧問',
+        ctaSecondary: '回到 3D 廠區互動'
+      },
+      en: {
+        navSub: 'FLEETIVITY Cloud Platform × End-to-End Waste Management AIoT',
+        btnTour: 'Auto Tour',
+        btnTourStop: 'Stop Tour',
+        btnAnomaly: 'Simulate Alert',
+        btnAnomalyReset: 'Clear Alert',
+        heroBadge: 'Interactive B2B Digital Twin | Drag to Orbit · Scroll to Zoom · Click Stations',
+        heroTitle1: 'Every Kilogram in Your Waste Plant,',
+        heroTitle2: 'Visible, Reconciled & Audit-Ready',
+        heroDesc: 'Unifying AI vision, smart weighbridges, LPR, and cloud reconciliation rules across all 5 plant checkpoints to accelerate ESG compliance and operational transparency.',
+        salesValueLabel: 'EXECUTIVE BUSINESS VALUE',
+        stAll: 'Plant Overview',
+        st0: '01 Inbound',
+        st1: '02 Waste Storage',
+        st2: '03 Processing',
+        st3: '04 Recycled Storage',
+        st4: '05 Outbound',
+        valEyebrow: 'WHY ECO-TRACE',
+        valTitle: 'Why Plant Operators Choose Keywin',
+        valSub: 'More than sensors or dashboards—we deliver a production-grade AIoT reconciliation backbone built for real industrial sites.',
+        v1Title: 'Unified Hardware-to-Cloud Integration',
+        v1Desc: 'Connect LPR cameras, weighbridges, level sensors, and edge AI on one cloud platform—eliminating fragmented multi-vendor silos.',
+        v2Title: 'Automated 5-Stage Reconciliation Rules',
+        v2Desc: 'Replace manual spreadsheet checks with real-time rule engines that flag weight mismatches, unauthorized dumping, and inventory drift instantly.',
+        v3Title: 'Audit-Ready ESG & Energy Evidence',
+        v3Desc: 'Generate tamper-resistant material flow logs for environmental audits, circular economy reporting, and energy-efficiency upgrade verification.',
+        pdcaTitle: '4-Step PDCA Deployment Methodology',
+        pdcaSub: 'From checkpoint definition to closed-loop anomaly resolution, engineered for measurable plant ROI.',
+        pTitle: 'Define Plant Checkpoints',
+        pDesc: 'Map inbound, storage, furnace, and outbound control points directly to compliance manifests.',
+        dTitle: 'Deploy Fit-for-Purpose IoT',
+        dDesc: 'Install LPR, weighbridge links, furnace/level telemetry, and AI vision tailored to harsh site conditions.',
+        cTitle: 'Reconcile & Trigger Smart Alerts',
+        cDesc: 'Filter sensor noise via cloud rules and dispatch instant alerts whenever cross-stage records diverge.',
+        aTitle: 'Investigate & Optimize',
+        aDesc: 'Trace root causes with synced video and weight logs to steadily elevate checkpoint compliance rates.',
+        secEyebrow: 'APPLICABLE SCENARIOS',
+        secTitle: 'Built for High-Compliance Industrial Sites',
+        secDesc: 'From public incinerators to industrial/medical waste and water treatment plants, Keywin tailors turnkey AIoT deployment.',
+        tag1: 'Public Incinerators',
+        tag2: 'Industrial Waste Plants',
+        tag3: 'Medical Waste Tracking',
+        tag4: 'Water & Energy Monitoring',
+        ctaPrimary: 'Book a Solution Briefing',
+        ctaSecondary: 'Back to 3D Plant'
+      }
+    };
+
+    const stationInfo = {
+      '-1': {
+        cam: { lookAt: [0, 1.5, 0], theta: 0.62, phi: 1.08, radius: 24 },
+        zh: {
+          tag: 'PLANT OVERVIEW｜全廠數位孿生',
+          title: '五項查核點全域監控總覽',
+          summary: '透過 FLEETIVITY 智慧雲端平台即時收斂五個高風險節點數據，將傳統人工過磅與事後抽查，升級為 24/7 自動化異常預警與 PDCA 持續改善機制。',
+          m1Label: '即時總貯存量', m1Val: '16,523 kg',
+          m2Label: '活躍監測儲位', m2Val: '215A / 216A-V',
+          value: '告別清運與廠內帳目對不上的黑箱痛點，自動留存防竄改稽核軌跡，直接對接企業 ESG 減碳盤查與設備效能升級佐證。'
+        },
+        en: {
+          tag: 'PLANT OVERVIEW | DIGITAL TWIN',
+          title: '5-Checkpoint End-to-End Monitoring',
+          summary: 'FLEETIVITY Cloud consolidates telemetry across all 5 critical checkpoints, transforming manual weigh-ins into 24/7 automated reconciliation and PDCA governance.',
+          m1Label: 'Total Live Storage', m1Val: '16,523 kg',
+          m2Label: 'Active Storage Bays', m2Val: '215A / 216A-V',
+          value: 'Eliminate blind spots between haulers and plant ledgers with tamper-proof audit trails ready for ESG reporting.'
+        }
+      },
+      '0': {
+        cam: { lookAt: [-10, 1.4, 2], theta: 0.45, phi: 1.12, radius: 11.5 },
+        zh: {
+          tag: 'CHECKPOINT 01｜車牌比對 × 聯單串接',
+          title: '廢棄物進場智能查核',
+          summary: '清運車輛進場即自動完成車牌辨識、地磅重量讀取與電子聯單即時比對，同步錄存進場影像，從源頭杜絕幽靈車次或超重夾帶。',
+          m1Label: '聯單自動核銷率', m1Val: '99.2%',
+          m2Label: '地磅即時過磅', m2Val: '14,280 kg',
+          value: '免除地磅室人工手抄與二次登打錯誤，車輛通行效率提升 40%，第一關就鎖死進料帳務真實性。'
+        },
+        en: {
+          tag: 'CHECKPOINT 01 | LPR × MANIFEST SYNC',
+          title: 'Automated Waste Inbound Gate',
+          summary: 'Automatically binds license plate recognition, smart weighbridge telemetry, and digital manifests upon arrival with synchronized visual evidence.',
+          m1Label: 'Manifest Match Rate', m1Val: '99.2%',
+          m2Label: 'Live Weighbridge', m2Val: '14,280 kg',
+          value: 'Eliminates manual logging errors, speeds up gate throughput by 40%, and locks in accurate intake records from minute one.'
+        }
+      },
+      '1': {
+        cam: { lookAt: [-5, 1.8, -1.5], theta: 0.55, phi: 1.05, radius: 11.5 },
+        zh: {
+          tag: 'CHECKPOINT 02｜自動盤點 × 即時告警',
+          title: '廢棄物貯存分區監控',
+          summary: '即時追蹤各儲位（如 104A-V、215A-V、216A-V）貯存量趨勢與堆置狀態，過濾感測器瞬間抖動，針對超量貯存或異常短少即時觸發告警。',
+          m1Label: '215A-V / 216A-V', m1Val: '14,561 / 1,962 kg',
+          m2Label: '自動盤點頻率', m2Val: '24/7 即時',
+          value: '解決傳統人工盤點盲區與法規貯存上限超標風險，管理層在手機與戰情室即可秒看全廠庫存水位。'
+        },
+        en: {
+          tag: 'CHECKPOINT 02 | AUTO INVENTORY × ALERTS',
+          title: 'Smart Waste Storage Monitoring',
+          summary: 'Tracks bay-level storage volumes (104A-V, 215A-V, 216A-V) in real time with noise filtering to catch overflow or unauthorized stock drops.',
+          m1Label: '215A-V / 216A-V', m1Val: '14,561 / 1,962 kg',
+          m2Label: 'Inventory Cadence', m2Val: '24/7 Real-time',
+          value: 'Prevents regulatory storage-limit violations and gives executives instant bay-by-bay visibility.'
+        }
+      },
+      '2': {
+        cam: { lookAt: [0, 2.5, 0], theta: 0.72, phi: 1.06, radius: 12 },
+        zh: {
+          tag: 'CHECKPOINT 03｜爐火 × 液位監測',
+          title: '廢棄物處理製程核心監控',
+          summary: '結合高溫爐火狀態、關鍵槽體液位感測與異常特徵預警，在設備效能衰退或製程偏移前提前示警，確保處理流程穩定合規。',
+          m1Label: '爐膛核心狀態', m1Val: '865°C 穩定',
+          m2Label: '液位安全區間', m2Val: '74.5% 正常',
+          value: '降低非預期停爐搶修成本，並可銜接製程能耗分析，為企業節能 1% 規範與設備更新補助建立連續數據佐證。'
+        },
+        en: {
+          tag: 'CHECKPOINT 03 | FURNACE × LEVEL TELEMETRY',
+          title: 'Core Treatment & Process Monitoring',
+          summary: 'Monitors furnace thermal profiles and tank liquid levels continuously to detect equipment drift before unscheduled downtime occurs.',
+          m1Label: 'Furnace Core', m1Val: '865°C Optimal',
+          m2Label: 'Tank Level', m2Val: '74.5% Safe',
+          value: 'Minimizes unplanned downtime while building continuous efficiency baselines for ESG & energy-upgrade subsidies.'
+        }
+      },
+      '3': {
+        cam: { lookAt: [5, 1.8, -1.2], theta: 0.85, phi: 1.05, radius: 11.5 },
+        zh: {
+          tag: 'CHECKPOINT 04｜智能記錄 × 異常追蹤',
+          title: '再利用產品貯存溯源',
+          summary: '針對處理後產出的再生料或 SRF 等再利用產品進行智能入庫記錄，自動與前端廢棄物進料量進行轉換率勾稽，防止後段帳務斷鏈。',
+          m1Label: '循環轉換勾稽', m1Val: '即時比對中',
+          m2Label: '異常追蹤狀態', m2Val: '零斷鏈',
+          value: '補齊最容易失真的後段產出紀錄，為企業循環經濟與碳足跡認證提供鐵證如山的物料流數據。'
+        },
+        en: {
+          tag: 'CHECKPOINT 04 | SMART LOGGING × TRACEABILITY',
+          title: 'Recycled Output Storage & Traceability',
+          summary: 'Logs recycled outputs (e.g., circular materials / SRF) automatically and reconciles conversion yields against inbound waste records.',
+          m1Label: 'Yield Reconciliation', m1Val: 'Synced',
+          m2Label: 'Traceability Chain', m2Val: 'Unbroken',
+          value: 'Closes downstream data gaps and delivers verifiable mass-balance proof for circular economy & carbon audits.'
+        }
+      },
+      '4': {
+        cam: { lookAt: [10, 1.4, 2], theta: 0.95, phi: 1.12, radius: 11.5 },
+        zh: {
+          tag: 'CHECKPOINT 05｜車牌比對 × 聯單比對',
+          title: '再利用產品出場閉環查核',
+          summary: '產品出廠再度執行車牌、重量與出場聯單三重勾稽，並無縫銜接 FLEETIVITY 雲端車隊管理追蹤去向，完成全生命週期閉環。',
+          m1Label: '出場聯單比對', m1Val: '100% 閉環',
+          m2Label: '車隊去向追蹤', m2Val: 'GPS 同步',
+          value: '從進廠到最終去化全程可查、可證、可稽核，徹底守護品牌商譽並協助業務快速贏得大型標案信任。'
+        },
+        en: {
+          tag: 'CHECKPOINT 05 | LPR × OUTBOUND MANIFEST',
+          title: 'Closed-Loop Outbound Verification',
+          summary: 'Performs triple-check LPR, weight, and manifest matching on departure, seamlessly handing off to FLEETIVITY cloud fleet tracking.',
+          m1Label: 'Outbound Match', m1Val: '100% Closed',
+          m2Label: 'Fleet Telemetry', m2Val: 'GPS Live',
+          value: 'Delivers cradle-to-destination accountability—protecting corporate reputation and winning enterprise tenders.'
+        }
+      }
+    };
+
+    // ==========================================
+    // 2. Three.js WebGL 3D Factory Scene Setup
+    // ==========================================
+    const canvas = document.getElementById('webglCanvas');
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x050a14, 0.022);
+
+    const camera = new THREE.PerspectiveCamera(42, canvas.clientWidth / canvas.clientHeight, 0.1, 150);
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0x88b2d8, 0.75);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xe0f2fe, 1.1);
+    dirLight.position.set(16, 26, 18);
+    scene.add(dirLight);
+
+    const rimLight = new THREE.DirectionalLight(0x10b981, 0.55);
+    rimLight.position.set(-18, 12, -14);
+    scene.add(rimLight);
+
+    const furnaceLight = new THREE.PointLight(0xf97316, 2.2, 12);
+    furnaceLight.position.set(0, 2.5, 0);
+    scene.add(furnaceLight);
+
+    // Industrial Tech Ground Grid & Base Plate
+    const grid = new THREE.GridHelper(52, 52, 0x0ea5e9, 0x0f1f38);
+    grid.position.y = 0;
+    scene.add(grid);
+
+    const groundPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(52, 52),
+      new THREE.MeshStandardMaterial({ color: 0x060d1b, roughness: 0.9, metalness: 0.2 })
+    );
+    groundPlane.rotation.x = -Math.PI / 2;
+    groundPlane.position.y = -0.02;
+    scene.add(groundPlane);
+
+    // Road & Conveyor Spine
+    const roadMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7, metalness: 0.3 });
+    const road = new THREE.Mesh(new THREE.BoxGeometry(28, 0.08, 2.6), roadMat);
+    road.position.set(0, 0.04, 2.2);
+    scene.add(road);
+
+    // Glowing data pipe connecting all 5 stations
+    const pipeCurvePoints = [
+      new THREE.Vector3(-10, 0.2, 2.2),
+      new THREE.Vector3(-5, 0.2, -1.2),
+      new THREE.Vector3(0, 0.2, 0),
+      new THREE.Vector3(5, 0.2, -1.2),
+      new THREE.Vector3(10, 0.2, 2.2)
+    ];
+    const pipeGeo = new THREE.BufferGeometry().setFromPoints(pipeCurvePoints);
+    const pipeLine = new THREE.Line(pipeGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7 }));
+    scene.add(pipeLine);
+
+    // Reusable Materials
+    const metalDark = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.75 });
+    const metalLight = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35, metalness: 0.65 });
+    const cyanGlow = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+    const emeraldGlow = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+    const amberGlow = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+
+    const stationBeacons = [];
+    const stationRings = [];
+
+    function addStationBeacon(x, y, z, hexColor) {
+      const ringGeo = new THREE.RingGeometry(1.6, 1.85, 32);
+      const ringMat = new THREE.MeshBasicMaterial({ color: hexColor, side: THREE.DoubleSide, transparent: true, opacity: 0.55 });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(x, 0.06, z);
+      scene.add(ring);
+      stationRings.push(ring);
+
+      const beaconGeo = new THREE.SphereGeometry(0.24, 16, 16);
+      const beaconMat = new THREE.MeshBasicMaterial({ color: hexColor });
+      const beacon = new THREE.Mesh(beaconGeo, beaconMat);
+      beacon.position.set(x, y, z);
+      beacon.userData = { baseColor: hexColor };
+      scene.add(beacon);
+      stationBeacons.push(beacon);
+    }
+
+    // --- Station 1: Inbound Gate & Weighbridge (-10, 0, 2.2) ---
+    const cp1Group = new THREE.Group();
+    cp1Group.position.set(-10, 0, 2.2);
+    const pad1 = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.16, 2.2), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3, metalness: 0.6 }));
+    pad1.position.y = 0.08;
+    cp1Group.add(pad1);
+    const pillar1L = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.8, 0.25), metalLight);
+    pillar1L.position.set(0, 1.4, -1.4);
+    const pillar1R = pillar1L.clone();
+    pillar1R.position.z = 1.4;
+    const arch1 = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.3, 3.2), metalLight);
+    arch1.position.set(0, 2.8, 0);
+    const scanBar1 = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.1, 2.6), cyanGlow);
+    scanBar1.position.set(0, 2.62, 0);
+    cp1Group.add(pillar1L, pillar1R, arch1, scanBar1);
+    scene.add(cp1Group);
+    addStationBeacon(-10, 3.6, 2.2, 0x38bdf8);
+
+    // --- Station 2: Waste Storage Bays (-5, 0, -1.5) ---
+    const cp2Group = new THREE.Group();
+    cp2Group.position.set(-5, 0, -1.5);
+    const bayBase = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.25, 3.4), metalDark);
+    bayBase.position.y = 0.12;
+    cp2Group.add(bayBase);
+    const bayHeights = [1.8, 2.7, 1.4];
+    const bayFillMeshes = [];
+    bayHeights.forEach((h, i) => {
+      const xPos = (i - 1) * 1.35;
+      const shell = new THREE.Mesh(
+        new THREE.BoxGeometry(1.1, 3.0, 2.4),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18, roughness: 0.2 })
+      );
+      shell.position.set(xPos, 1.65, 0);
+      const fill = new THREE.Mesh(
+        new THREE.BoxGeometry(0.92, h, 2.1),
+        new THREE.MeshStandardMaterial({ color: i === 1 ? 0x0ea5e9 : 0x0284c7, roughness: 0.4, metalness: 0.5 })
+      );
+      fill.position.set(xPos, 0.25 + h / 2, 0);
+      cp2Group.add(shell, fill);
+      bayFillMeshes.push(fill);
+    });
+    scene.add(cp2Group);
+    addStationBeacon(-5, 3.8, -1.5, 0x38bdf8);
+
+    // --- Station 3: Furnace & Liquid Level Monitoring (0, 0, 0) ---
+    const cp3Group = new THREE.Group();
+    cp3Group.position.set(0, 0, 0);
+    const furnaceBody = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.7, 3.6, 16), metalDark);
+    furnaceBody.position.y = 1.8;
+    const furnaceCore = new THREE.Mesh(new THREE.CylinderGeometry(1.48, 1.48, 0.85, 16), new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.85 }));
+    furnaceCore.position.y = 1.9;
+    const chimney = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.55, 2.2, 12), metalLight);
+    chimney.position.set(0, 4.4, 0);
+    // Liquid Level Column next to furnace
+    const tankGlass = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.55, 0.55, 2.6, 16),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.25 })
+    );
+    tankGlass.position.set(2.1, 1.35, 0.4);
+    const tankFluid = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.46, 0.46, 1.8, 16),
+      new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.5 })
+    );
+    tankFluid.position.set(2.1, 0.95, 0.4);
+    cp3Group.add(furnaceBody, furnaceCore, chimney, tankGlass, tankFluid);
+    scene.add(cp3Group);
+    addStationBeacon(0, 5.9, 0, 0xf59e0b);
+
+    // --- Station 4: Recycled Product Storage (5, 0, -1.2) ---
+    const cp4Group = new THREE.Group();
+    cp4Group.position.set(5, 0, -1.2);
+    const siloPos = [-1.1, 0, 1.1];
+    siloPos.forEach((sx) => {
+      const silo = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 2.9, 18), metalLight);
+      silo.position.set(sx, 1.45, 0);
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.54, 0.5, 18), new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.5 }));
+      cap.position.set(sx, 3.15, 0);
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.54, 0.14, 18), emeraldGlow);
+      band.position.set(sx, 2.2, 0);
+      cp4Group.add(silo, cap, band);
+    });
+    scene.add(cp4Group);
+    addStationBeacon(5, 4.0, -1.2, 0x10b981);
+
+    // --- Station 5: Outbound Gate & Fleetivity Tracking (10, 0, 2.2) ---
+    const cp5Group = cp1Group.clone();
+    cp5Group.position.set(10, 0, 2.2);
+    cp5Group.children[0].material = new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.3, metalness: 0.6 });
+    cp5Group.children[4].material = emeraldGlow;
+    scene.add(cp5Group);
+    addStationBeacon(10, 3.6, 2.2, 0x10b981);
+
+    // --- Stylized FLEETIVITY Cloud Core floating above plant ---
+    const cloudGroup = new THREE.Group();
+    cloudGroup.position.set(0, 8.2, -2);
+    const coreIco = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.05, 1),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.6 })
+    );
+    const innerCore = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.55, 0),
+      new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.85 })
+    );
+    cloudGroup.add(coreIco, innerCore);
+    scene.add(cloudGroup);
+
+    // --- Animated Trucks (Inbound & Outbound) ---
+    function createTruck(accentColor) {
+      const g = new THREE.Group();
+      const cargo = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.85, 0.9), new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.5 }));
+      cargo.position.set(-0.25, 0.58, 0);
+      const cab = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.7, 0.86), new THREE.MeshStandardMaterial({ color: accentColor, metalness: 0.4 }));
+      cab.position.set(0.95, 0.5, 0);
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.1, 0.92), new THREE.MeshBasicMaterial({ color: accentColor }));
+      stripe.position.set(-0.25, 0.72, 0);
+      g.add(cargo, cab, stripe);
+      return g;
+    }
+    const truckIn = createTruck(0x38bdf8);
+    truckIn.position.set(-12.5, 0.1, 2.2);
+    scene.add(truckIn);
+
+    const truckOut = createTruck(0x10b981);
+    truckOut.position.set(9.5, 0.1, 2.2);
+    scene.add(truckOut);
+
+    // --- Rising Cloud Telemetry Particles ---
+    const particleCount = 120;
+    const pPositions = new Float32Array(particleCount * 3);
+    const pSeeds = [];
+    for (let i = 0; i < particleCount; i++) {
+      const stIdx = i % 5;
+      const origin = pipeCurvePoints[stIdx];
+      pPositions[i * 3] = origin.x + (Math.random() - 0.5) * 1.4;
+      pPositions[i * 3 + 1] = Math.random() * 8;
+      pPositions[i * 3 + 2] = origin.z + (Math.random() - 0.5) * 1.4;
+      pSeeds.push({ stIdx, speed: 0.02 + Math.random() * 0.035 });
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+    const pMat = new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.18, transparent: true, opacity: 0.8 });
+    const particles = new THREE.Points(pGeo, pMat);
+    scene.add(particles);
+
+    // ==========================================
+    // 3. Smooth Camera Orbit & Interaction
+    // ==========================================
+    const camState = {
+      lookAt: new THREE.Vector3(0, 1.5, 0),
+      targetLookAt: new THREE.Vector3(0, 1.5, 0),
+      theta: 0.62, targetTheta: 0.62,
+      phi: 1.08, targetPhi: 1.08,
+      radius: 24, targetRadius: 24
+    };
+
+    let isDragging = false;
+    let prevX = 0, prevY = 0;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      prevX = e.clientX;
+      prevY = e.clientY;
+    });
+    window.addEventListener('pointerup', () => { isDragging = false; });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - prevX;
+      const dy = e.clientY - prevY;
+      prevX = e.clientX;
+      prevY = e.clientY;
+      camState.targetTheta -= dx * 0.0065;
+      camState.targetPhi = Math.max(0.35, Math.min(1.42, camState.targetPhi - dy * 0.0065));
+    });
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      camState.targetRadius = Math.max(8.5, Math.min(36, camState.targetRadius + e.deltaY * 0.014));
+    }, { passive: false });
+
+    window.addEventListener('resize', () => {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    });
+
+    // ==========================================
+    // 4. UI Controls & State Updates
+    // ==========================================
+    function renderHUD() {
+      const info = stationInfo[String(activeStation)][currentLang];
+      document.getElementById('hudTag').textContent = info.tag;
+      document.getElementById('hudTitle').textContent = info.title;
+      document.getElementById('hudSummary').textContent = info.summary;
+      document.getElementById('m1Label').textContent = info.m1Label;
+      document.getElementById('m1Val').textContent = info.m1Val;
+      document.getElementById('m2Label').textContent = info.m2Label;
+      document.getElementById('m2Val').textContent = info.m2Val;
+      document.getElementById('hudValue').textContent = info.value;
+
+      const badge = document.getElementById('hudStatusBadge');
+      const card = document.getElementById('hudCard');
+      if (isAnomaly) {
+        card.classList.add('alert-glow');
+        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500/25 text-red-300 border border-red-400/50 animate-pulse';
+        badge.textContent = currentLang === 'zh' ? 'CHECK 異常告警' : 'ALERT TRIGGERED';
+        document.getElementById('hudSummary').textContent = currentLang === 'zh'
+          ? '【勾稽規則攔截】偵測到查核點 2（215A-V）貯存量瞬間掉零波動，且查核點 4 轉換率低於基準值！系統已過濾雜訊並同步推播廠務端啟動 ACT 調查。'
+          : '[RULE ENGINE ALERT] Detected sudden drop-to-zero telemetry spike at Bay 215A-V & downstream conversion variance. Auto-notifying plant ops for PDCA ACT resolution.';
+      } else {
+        card.classList.remove('alert-glow');
+        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+        badge.textContent = currentLang === 'zh' ? '勾稽正常' : 'SYNCED OK';
+      }
+    }
+
+    function focusStation(idx) {
+      activeStation = idx;
+      const cfg = stationInfo[String(idx)].cam;
+      camState.targetLookAt.set(cfg.lookAt[0], cfg.lookAt[1], cfg.lookAt[2]);
+      camState.targetTheta = cfg.theta;
+      camState.targetPhi = cfg.phi;
+      camState.targetRadius = cfg.radius;
+
+      document.querySelectorAll('.station-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById('stBtn-' + idx);
+      if (activeBtn) activeBtn.classList.add('active');
+      renderHUD();
+    }
+
+    function toggleAnomaly() {
+      isAnomaly = !isAnomaly;
+      const btn = document.getElementById('btnAnomaly');
+      if (isAnomaly) {
+        btn.classList.add('bg-red-600/30', 'text-red-200', 'border-red-400');
+        btn.querySelector('span').textContent = i18nStatic[currentLang].btnAnomalyReset;
+        focusStation(1);
+      } else {
+        btn.classList.remove('bg-red-600/30', 'text-red-200', 'border-red-400');
+        btn.querySelector('span').textContent = i18nStatic[currentLang].btnAnomaly;
+      }
+      renderHUD();
+    }
+
+    function toggleAutoTour() {
+      isAutoTour = !isAutoTour;
+      const btn = document.getElementById('btnAutoTour');
+      const dot = document.getElementById('tourDot');
+      if (isAutoTour) {
+        dot.classList.add('bg-emerald-400', 'animate-ping');
+        btn.querySelector('[data-i18n]').textContent = i18nStatic[currentLang].btnTourStop;
+        let step = activeStation < 0 ? 0 : activeStation;
+        focusStation(step);
+        autoTourTimer = setInterval(() => {
+          step = (step + 1) > 4 ? -1 : step + 1;
+          focusStation(step);
+        }, 4200);
+      } else {
+        clearInterval(autoTourTimer);
+        dot.classList.remove('bg-emerald-400', 'animate-ping');
+        btn.querySelector('[data-i18n]').textContent = i18nStatic[currentLang].btnTour;
+      }
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      document.getElementById('btnLang').textContent = currentLang === 'zh' ? 'EN' : '繁中';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18nStatic[currentLang][key]) el.textContent = i18nStatic[currentLang][key];
+      });
+      if (isAutoTour) document.getElementById('btnAutoTour').querySelector('[data-i18n]').textContent = i18nStatic[currentLang].btnTourStop;
+      if (isAnomaly) document.getElementById('btnAnomaly').querySelector('span').textContent = i18nStatic[currentLang].btnAnomalyReset;
+      renderHUD();
+    }
+
+    // ==========================================
+    // 5. Render Loop
+    // ==========================================
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      // Gentle idle rotation when overview & not dragging
+      if (!isDragging && activeStation === -1 && !isAutoTour) {
+        camState.targetTheta += 0.0012;
+      }
+
+      // Smooth Camera Lerp
+      camState.lookAt.lerp(camState.targetLookAt, 0.06);
+      camState.theta += (camState.targetTheta - camState.theta) * 0.06;
+      camState.phi += (camState.targetPhi - camState.phi) * 0.06;
+      camState.radius += (camState.targetRadius - camState.radius) * 0.06;
+
+      camera.position.x = camState.lookAt.x + camState.radius * Math.sin(camState.phi) * Math.sin(camState.theta);
+      camera.position.y = camState.lookAt.y + camState.radius * Math.cos(camState.phi);
+      camera.position.z = camState.lookAt.z + camState.radius * Math.sin(camState.phi) * Math.cos(camState.theta);
+      camera.lookAt(camState.lookAt);
+
+      // Cloud Core Rotation
+      cloudGroup.rotation.y = t * 0.45;
+      innerCore.rotation.x = t * 0.8;
+      cloudGroup.position.y = 8.2 + Math.sin(t * 1.5) * 0.22;
+
+      // Furnace flicker & liquid level subtle pulse
+      furnaceLight.intensity = isAnomaly ? (2.5 + Math.sin(t * 14) * 1.5) : (2.0 + Math.sin(t * 5) * 0.35);
+      tankFluid.scale.y = 1 + Math.sin(t * 1.8) * 0.08;
+
+      // Truck subtle movement along gate paths
+      truckIn.position.x = -13.2 + ((t * 0.9) % 5.8);
+      truckOut.position.x = 8.2 + ((t * 0.9) % 5.8);
+
+      // Station Beacons & Rings Feedback
+      stationBeacons.forEach((b, i) => {
+        const isAlertStation = isAnomaly && (i === 1 || i === 3);
+        if (isAlertStation) {
+          b.material.color.setHex(Math.sin(t * 12) > 0 ? 0xef4444 : 0xfca5a5);
+          stationRings[i].material.color.setHex(0xef4444);
+          const s = 1 + Math.sin(t * 10) * 0.18;
+          stationRings[i].scale.set(s, s, 1);
+        } else {
+          b.material.color.setHex(b.userData.baseColor);
+          stationRings[i].material.color.setHex(b.userData.baseColor);
+          const s = activeStation === i ? 1.2 + Math.sin(t * 4) * 0.12 : 1.0;
+          stationRings[i].scale.set(s, s, 1);
+        }
+        b.position.y += Math.sin(t * 3 + i) * 0.0025;
+      });
+
+      // Rising Data Particles toward FLEETIVITY Cloud
+      const posArr = pGeo.attributes.position.array;
+      for (let i = 0; i < particleCount; i++) {
+        const seed = pSeeds[i];
+        const orig = pipeCurvePoints[seed.stIdx];
+        posArr[i * 3 + 1] += seed.speed;
+        // Pull gently toward cloud center (0, 8.2, -2) as particle rises
+        const ratio = Math.min(1, posArr[i * 3 + 1] / 8.2);
+        posArr[i * 3] = orig.x * (1 - ratio * 0.85);
+        posArr[i * 3 + 2] = orig.z * (1 - ratio * 0.85) + (-2 * ratio * 0.85);
+        if (posArr[i * 3 + 1] > 8.2) {
+          posArr[i * 3 + 1] = 0.3;
+        }
+      }
+      pGeo.attributes.position.needsUpdate = true;
+      pMat.color.setHex(isAnomaly ? 0xf87171 : 0x7dd3fc);
+
+      renderer.render(scene, camera);
+    }
+
+    renderHUD();
+    animate();
+  </script>
+</body>
+</html>
