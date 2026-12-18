@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭奕正 (Genos Kuo) | AI 系統架構師</title>
+
+    <!-- Google Fonts: Inter, Noto Sans TC, JetBrains Mono, Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '"Noto Sans TC"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        tiffany: {
+                            50: '#F8FCFC',
+                            100: '#F2FAFA',
+                            light: '#81D8D0',
+                            DEFAULT: '#0ABAB5',
+                            deep: '#089995',
+                        },
+                        obsidian: '#0F172A',
+                        slatecopy: '#52606D',
+                        slatemuted: '#829AB1',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==========================================================================
+           Tiffany & Co. Gallery + Apple Editorial Minimalism
+           ========================================================================== */
+        :root {
+            --bg-canvas: #FFFFFF;
+            --bg-tint: #F8FCFC;
+            --tiffany-ribbon: #81D8D0;
+            --tiffany-accent: #0ABAB5;
+            --ink-obsidian: #0F172A;
+            --ink-slate: #52606D;
+            --ink-muted: #829AB1;
+            --hairline: rgba(15, 23, 42, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            font-feature-settings: "tnum" on, "lnum" on;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--ink-slate);
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            font-size: 17px;
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Signature 4px Tiffany Blue Ribbon pinned at viewport top */
+        .tiffany-ribbon {
+            height: 4px;
+            background-color: var(--tiffany-ribbon);
+        }
+
+        /* Editorial Hairline Card */
+        .gallery-card {
+            background-color: #FFFFFF;
+            border: 1px solid var(--hairline);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gallery-card:hover {
+            border-color: rgba(129, 216, 208, 0.9);
+            box-shadow: 0 20px 44px -26px rgba(15, 23, 42, 0.09);
+            transform: translateY(-2px);
+        }
+
+        /* Flagship Showcase Surface */
+        .showcase-surface {
+            background-color: var(--bg-tint);
+            border: 1px solid rgba(129, 216, 208, 0.45);
+        }
+
+        /* Primary Obsidian CTA Button */
+        .btn-obsidian {
+            background-color: var(--ink-obsidian);
+            color: #FFFFFF;
+            transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+        .btn-obsidian:hover {
+            background-color: var(--tiffany-accent);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px -10px rgba(10, 186, 181, 0.45);
+        }
+
+        /* 3D WebGL Stage (Seamless White Canvas) */
+        #crystal-stage {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            touch-action: pan-y;
+        }
+        @media (min-width: 640px) {
+            #crystal-stage {
+                height: 440px;
+            }
+        }
+        #crystal-stage canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            cursor: grab;
+        }
+        #crystal-stage canvas:active {
+            cursor: grabbing;
+        }
+
+        /* Minimalist Museum-Label Floating Identity Nodes */
+        .node-pill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            padding: 5px 12px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            color: var(--ink-slate);
+            font-size: 12.5px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .node-pill .node-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 9999px;
+            background-color: var(--tiffany-accent);
+            flex-shrink: 0;
+        }
+        .node-pill:hover {
+            border-color: rgba(10, 186, 181, 0.7);
+            color: var(--ink-obsidian);
+            background: rgba(255, 255, 255, 0.96);
+        }
+        .node-pill.active {
+            border-color: var(--tiffany-accent);
+            color: var(--ink-obsidian);
+            font-weight: 600;
+            background: #FFFFFF;
+            box-shadow: 0 6px 18px -8px rgba(10, 186, 181, 0.35);
+        }
+
+        /* Quiet Editorial Caption Fade */
+        #node-caption-wrap {
+            transition: opacity 0.22s ease;
+        }
+
+        /* Restrained Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Quiet Floating Copy Toast */
+        #copy-toast {
+            transform: translate(-50%, 16px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #copy-toast.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-tiffany-light/25 selection:text-obsidian">
+
+    <!-- Signature 4px Tiffany Blue Top Ribbon -->
+    <div class="tiffany-ribbon w-full fixed top-0 left-0 z-50"></div>
+
+    <!-- ==========================================================================
+         Minimalist Sticky Header (Strictly 3 Clean Links on Right)
+         ========================================================================== -->
+    <header class="sticky top-[4px] z-40 bg-white/90 backdrop-blur-md border-b border-[rgba(15,23,42,0.08)]">
+        <div class="max-w-6xl mx-auto px-6 sm:px-10 h-16 sm:h-[72px] flex items-center justify-between">
+            <!-- Left: Clean Wordmark + Tiny 6px Tiffany Dot -->
+            <a href="#top" class="inline-flex items-center gap-2.5 group">
+                <span class="w-[6px] h-[6px] rounded-full bg-tiffany inline-block transition-transform duration-300 group-hover:scale-125"></span>
+                <span class="text-base sm:text-[17px] font-bold tracking-wider text-obsidian">郭奕正</span>
+                <span class="hidden sm:inline-block font-mono text-xs font-medium tracking-[0.22em] text-slatemuted uppercase ml-1">
+                    GENOS KUO
+                </span>
+            </a>
+
+            <!-- Right: STRICTLY 3 Clean Anchor Links -->
+            <nav aria-label="主要導覽" class="flex items-center gap-6 sm:gap-10 text-sm sm:text-[15px] font-medium text-slatecopy">
+                <a href="#philosophy" class="hover:text-obsidian transition-colors">核心理念</a>
+                <a href="#specs" class="hover:text-obsidian transition-colors">AI 實戰規格</a>
+                <a href="#showcase" class="hover:text-obsidian transition-colors">商轉與經歷</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         Main Editorial Gallery Content
+         ========================================================================== -->
+    <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-6 sm:px-10 pt-14 pb-24 sm:pt-20 sm:pb-32 space-y-28 sm:space-y-36">
+
+        <!-- ======================================================================
+             HERO SECTION
+             ====================================================================== -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+            <!-- Left Column: Editorial Copy -->
+            <div class="lg:col-span-6 space-y-7 order-2 lg:order-1">
+                <div class="space-y-3">
+                    <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
+                        AI SYSTEMS ARCHITECT · FULL-STACK
+                    </p>
+                    <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-obsidian leading-[1.28] tracking-tight">
+                        把複雜的企業痛點，直接做成跑得動的商業系統。
+                    </h1>
+                </div>
+
+                <p class="text-[17.5px] leading-[1.85] text-slatecopy font-normal">
+                    結合<span class="font-semibold text-obsidian">國家級專案治理經驗</span>與<span class="font-semibold text-obsidian">全端獨立開發能力</span>。不寫空泛簡報、不依賴龐大外包團隊——從商業流程拆解、AI 精準導入到資安合規上線，一人打通企業數位轉型的最後一哩路。
+                </p>
+
+                <!-- Strictly ONE Primary CTA Button -->
+                <div class="pt-3">
+                    <a href="https://genos-career.netlify.app/" target="_blank" rel="noopener noreferrer"
+                       class="btn-obsidian inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-[15.5px] font-medium tracking-wide">
+                        <span>專案計劃執行管理經歷</span>
+                        <span class="font-mono text-sm">↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Column: Seamless 3D Tiffany Möbius Strip + 6 Floating Identity Nodes -->
+            <div class="lg:col-span-6 order-1 lg:order-2 flex flex-col items-center">
+                <div id="crystal-stage" class="w-full flex items-center justify-center">
+                    <!-- 3D-Projected Minimalist Identity Labels -->
+                    <div id="nodes-overlay" class="absolute inset-0 pointer-events-none"></div>
+
+                    <!-- Graceful Fallback if WebGL unavailable -->
+                    <div id="webgl-fallback" class="hidden flex-col items-center justify-center text-center p-10">
+                        <div class="w-12 h-12 rounded-full border border-tiffany-light flex items-center justify-center mb-3">
+                            <span class="w-2 h-2 rounded-full bg-tiffany"></span>
+                        </div>
+                        <p class="font-mono text-xs tracking-[0.2em] text-slatemuted uppercase">AI Systems Architecture</p>
+                    </div>
+                </div>
+
+                <!-- Quiet Editorial Caption Line -->
+                <div class="w-full max-w-md text-center space-y-2 mt-2">
+                    <div id="node-caption-wrap" class="min-h-[52px] flex flex-col items-center justify-center">
+                        <p class="text-[14.5px] leading-relaxed text-slatecopy">
+                            <span id="caption-title" class="font-semibold text-obsidian">AI 精準路由</span>
+                            <span class="mx-1.5 text-tiffany-light">—</span>
+                            <span id="caption-desc">確定性程式處理常規，LLM 專注高價值決策判斷。</span>
+                        </p>
+                    </div>
+                    <p class="text-xs tracking-[0.12em] text-slatemuted">
+                        拖曳旋轉莫比烏斯環 · 點擊節點檢視架構視角
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 01: 核心理念 (#philosophy) — Polished Executive Copy
+             ====================================================================== -->
+        <section id="philosophy" class="scroll-mt-24 space-y-12 reveal">
+            <div class="space-y-3 pb-7 border-b border-[rgba(15,23,42,0.08)]">
+                <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
+                    01 / CORE PHILOSOPHY · 核心理念
+                </p>
+                <h2 class="text-2xl sm:text-4xl font-bold text-obsidian tracking-tight leading-snug">
+                    科技需求，始終來自於人。
+                </h2>
+                <p class="text-[17px] text-slatecopy">
+                    給為營運成果負責的決策者——技術的價值不在炫技，而在團隊願意天天用、組織真正降本增效。
+                </p>
+            </div>
+
+            <!-- 3-Column Minimalist Editorial Pillars -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+
+                <!-- Pillar 01 -->
+                <article class="gallery-card rounded-xl p-8 flex flex-col justify-between gap-6 border-t-2 border-t-tiffany-light">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs font-medium tracking-[0.18em] text-tiffany uppercase">01 / HUMAN-CENTRIC AI</span>
+                        </div>
+                        <h3 class="text-lg sm:text-[19px] font-bold text-obsidian leading-relaxed">
+                            人機協作：客製化打造企業真正想用的商轉系統
+                        </h3>
+                        <p class="text-[16px] leading-[1.85] text-slatecopy">
+                            拒絕難以維運的展示玩具。從一線團隊的真實作業出發，透過 AI 人機協作打造<span class="font-semibold text-obsidian">讓人想主動使用、實質縮短工時、持續放大營運效率</span>的客製化商業系統——因為一切科技需求，始終來自於人。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Pillar 02 -->
+                <article class="gallery-card rounded-xl p-8 flex flex-col justify-between gap-6 border-t-2 border-t-tiffany-light">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs font-medium tracking-[0.18em] text-tiffany uppercase">02 / RELENTLESS SOLVING</span>
+                        </div>
+                        <h3 class="text-lg sm:text-[19px] font-bold text-obsidian leading-relaxed">
+                            以終為始：只要問題還存在，就極盡 AI 所能找出答案
+                        </h3>
+                        <p class="text-[16px] leading-[1.85] text-slatecopy">
+                            不受限於傳統工具與舊流程框架。面對企業營運卡關、跨部門內耗與效率黑洞，持續以系統架構思維拆解並驗證解法，極盡 AI 與工程所能，<span class="font-semibold text-obsidian">讓問題真正減少存在。</span>
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Pillar 03 (Strict Order: 1st 做完, 2nd 做對, 3rd 做好) -->
+                <article class="gallery-card rounded-xl p-8 flex flex-col justify-between gap-6 border-t-2 border-t-tiffany-light">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs font-medium tracking-[0.18em] text-tiffany uppercase">03 / DELIVERY DISCIPLINE</span>
+                        </div>
+                        <h3 class="text-lg sm:text-[19px] font-bold text-obsidian leading-relaxed">
+                            交付紀律：先做完、再做對、更要做好
+                        </h3>
+                        <p class="text-[16px] leading-[1.85] text-slatecopy">
+                            務實控管專案落地節奏——<span class="font-semibold text-obsidian">第一步「做完」</span>確保系統如期上線跑起來；<span class="font-semibold text-obsidian">第二步「做對」</span>以真實營運數據校準商業邏輯與合規邊界；<span class="font-semibold text-obsidian">第三步「做好」</span>持續打磨體驗與效能。三步到位，才算真正交付。
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 02: 企業 AI 實戰交付規格 (#specs) — NEW DEDICATED MATRIX
+             ====================================================================== -->
+        <section id="specs" class="scroll-mt-24 space-y-12 reveal">
+            <div class="space-y-4 pb-7 border-b border-[rgba(15,23,42,0.08)]">
+                <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
+                    02 / CAPABILITY SPECIFICATIONS · 企業 AI 實戰交付規格
+                </p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
+                    我能用 AI 為企業直接交付什麼？
+                </h2>
+                <p class="text-[17px] text-slatecopy">
+                    涵蓋從營運中台、會員營收、API 智慧代理到數據決策的完整落地清單——讓用人主管一眼對焦痛點與解法。
+                </p>
+
+                <!-- Boutique Live-Demo Verification Pill -->
+                <div class="pt-2">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-tiffany-50 border border-tiffany-light/60 text-sm text-obsidian">
+                        <span class="w-[6px] h-[6px] rounded-full bg-tiffany shrink-0"></span>
+                        <span>以下列舉之各項規格，皆已有實際商轉開發系統，歡迎面試現場直接實機演示。</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2-Column × 3-Row Boutique Spec Matrix -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+
+                <!-- SPEC-01 -->
+                <article class="gallery-card rounded-xl p-8 flex flex-col justify-between gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">SPEC-01</span>
+                            <span class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-obsidian tracking-tight">
+                            ERP 企業資源與營運中台
+                        </h3>
+                        <p class="text-[16px] leading-[1.8] text-slatecopy">
+                            <span class="font-semibold text-obsidian">解決痛點：</span>表單散落、排班計薪易出錯、跨部門進銷存不同步。
+                        </p>
+                    </div>
+                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-sm leading-relaxed text-slatemuted">
+                        變形工時排班與出勤結算 · 請購與財務核銷 · 庫存與物流追蹤 · 單一入口權限中樞 (System Hub)
+                    </p>
+                </article>
+
+                <!-- SPEC-02 -->
+                <article class="gallery-card rounded-xl p-8 flex flex-col justify-between gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">SPEC-02</span>
+                            <span class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-obsidian tracking-tight">
+                            CRM 會員訂閱與營收自動化
+                        </h3>
+                        <p class="text-[16px] leading-[1.8] text-slatecopy">
+                            <span class="font-semibold text-obsidian">解決痛點：</span>客戶名單零散、人工對帳開通耗時、行銷轉換無法追蹤。
+                        </p>
+                    </div>
+                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-sm leading-relaxed text-slatemuted">
+                        線上訂閱結帳與自動開通 · 權限白名單控管 · 廣告歸因追蹤 · 後台快速審核與隱私遮蔽通知信流
+                    </p>
+                </article>
+
+                <!-- SPEC-03 -->
+                <article class="gallery-card rounded-xl p-8 flex flex-col justify-between gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">SPEC-03</span>
+                            <span class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-obsidian tracking-tight">
+                            REST API 代理與智慧客服機器人
+                        </h3>
+                        <p class="text-[16px] leading-[1.8] text-slatecopy">
+                            <span class="font-semibold text-obsidian">解決痛點：</span>重複諮詢耗盡客服人力、外部平台與內部資料斷鏈。
+                        </p>
+                    </div>
+                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-sm leading-relaxed text-slatemuted">
+                        LINE Messaging API 深度串接 · AI 智慧客服與規則分流代理 (Agent) · 全自動工單建立 · 管理員即時異常推播
+                    </p>
+                </article>
+
+                <!-- SPEC-04 -->
+                <article class="gallery-card rounded-xl p-8 flex flex-col justify-between gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">SPEC-04</span>
+                            <span class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-obsidian tracking-tight">
+                            垂直領域 AI 應用與知識引擎
+                        </h3>
+                        <p class="text-[16px] leading-[1.8] text-slatecopy">
+                            <span class="font-semibold text-obsidian">解決痛點：</span>通用 AI 幻覺高、無法貼合企業專屬標準與穩定輸出要求。
+                        </p>
+                    </div>
+                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-sm leading-relaxed text-slatemuted">
+                        確定性程式 × LLM 混合路由 · 專屬領域智能解析／檢索系統 · 語音轉文字自動紀錄 · 企業級可控工作流
+                    </p>
+                </article>
+
+                <!-- SPEC-05 -->
+                <article class="gallery-card rounded-xl p-8 flex flex-col justify-between gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">SPEC-05</span>
+                            <span class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-obsidian tracking-tight">
+                            BI 決策儀表板與數據自動化
+                        </h3>
+                        <p class="text-[16px] leading-[1.8] text-slatecopy">
+                            <span class="font-semibold text-obsidian">解決痛點：</span>報表仰賴人工彙整慢半拍、管理層缺乏即時營運與風險視角。
+                        </p>
+                    </div>
+                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-sm leading-relaxed text-slatemuted">
+                        Python 自動化 ETL 資料管線 · Power BI 與網頁即時戰情室 · 計量風險預警模型 · 跨據點異常監控通報
+                    </p>
+                </article>
+
+                <!-- SPEC-06 -->
+                <article class="gallery-card rounded-xl p-8 flex flex-col justify-between gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">SPEC-06</span>
+                            <span class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-obsidian tracking-tight">
+                            企業微應用與資安合規治理
+                        </h3>
+                        <p class="text-[16px] leading-[1.8] text-slatecopy">
+                            <span class="font-semibold text-obsidian">解決痛點：</span>外購系統昂貴綁死、內部作業工具缺乏權限與稽核保護。
+                        </p>
+                    </div>
+                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-sm leading-relaxed text-slatemuted">
+                        零外洩瀏覽器端 PDF／文件處理工具 · RBAC 分級權限 · 個資遮蔽 (Masking) · Audit Log 數位足跡與域名信件認證
+                    </p>
+                </article>
+
+            </div>
+
+            <!-- Subtle Summary Bar inside #specs -->
+            <div class="showcase-surface rounded-xl px-7 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p class="text-[15.5px] leading-relaxed text-slatecopy">
+                    不需花時間逐一翻閱大量作品——以上所有項目均為實際開發並已商轉運作之系統模組，可直接依貴司痛點現場實機演示。
+                </p>
+                <span class="font-mono text-xs font-medium tracking-[0.14em] text-tiffany-deep uppercase shrink-0">
+                    PRODUCTION-VERIFIED · LIVE DEMO READY
+                </span>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 03: 全端架構實力 (#architecture)
+             ====================================================================== -->
+        <section id="architecture" class="scroll-mt-24 space-y-12 reveal">
+            <div class="space-y-3 pb-7 border-b border-[rgba(15,23,42,0.08)]">
+                <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
+                    03 / FULL-STACK ARCHITECTURE · 全端系統架構能耐
+                </p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
+                    從底層邏輯到商轉上線，四階段完整交付
+                </h2>
+                <p class="text-[17px] text-slatecopy">
+                    從流程拆解到資安上線，兼具企業痛點解法與底層系統深度。
+                </p>
+            </div>
+
+            <!-- Spacious 2x2 Editorial Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+
+                <!-- Card 01 -->
+                <article class="gallery-card rounded-xl p-8 sm:p-9 flex flex-col justify-between gap-7">
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <span class="font-mono text-sm font-medium text-tiffany">01</span>
+                            <h3 class="text-xl font-bold text-obsidian tracking-tight">流程拆解與 AI 路由</h3>
+                        </div>
+                        <p class="text-[16.5px] leading-[1.8] text-slatecopy">
+                            <span class="font-semibold text-obsidian">拒當無效燒錢的 AI 玩具。</span>常規作業交給確定性程式確保 100% 準確，AI 僅精準介入高價值判斷，大幅壓低營運與 API 成本。
+                        </p>
+                    </div>
+                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] font-mono text-xs tracking-wide text-slatemuted">
+                        規則路由 · LLM 協作 · 系統架構
+                    </p>
+                </article>
+
+                <!-- Card 02 -->
+                <article class="gallery-card rounded-xl p-8 sm:p-9 flex flex-col justify-between gap-7">
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <span class="font-mono text-sm font-medium text-tiffany">02</span>
+                            <h3 class="text-xl font-bold text-obsidian tracking-tight">輕量介面與決策視覺</h3>
+                        </div>
+                        <p class="text-[16.5px] leading-[1.8] text-slatecopy">
+                            <span class="font-semibold text-obsidian">終結「系統買了沒人愛用」的阻力。</span>零學習門檻、手機與電腦秒開的極簡介面，將雜亂數據轉化為管理層一眼看懂的決策畫面。
+                        </p>
+                    </div>
+                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] font-mono text-xs tracking-wide text-slatemuted">
+                        Vanilla JS · SPA / RWD · BI 視覺化
+                    </p>
+                </article>
+
+                <!-- Card 03 -->
+                <article class="gallery-card rounded-xl p-8 sm:p-9 flex flex-col justify-between gap-7">
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <span class="font-mono text-sm font-medium text-tiffany">03</span>
+                            <h3 class="text-xl font-bold text-obsidian tracking-tight">資料中台與自動串接</h3>
+                        </div>
+                        <p class="text-[16.5px] leading-[1.8] text-slatecopy">
+                            <span class="font-semibold text-obsidian">消滅跨部門人工貼表與資料孤島。</span>整合關聯式資料庫、LINE 互動與雲端自動化推播，讓企業核心流程 24 小時穩定自轉。
+                        </p>
+                    </div>
+                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] font-mono text-xs tracking-wide text-slatemuted">
+                        PostgreSQL · Supabase · Deno Edge · LINE API
+                    </p>
+                </article>
+
+                <!-- Card 04 -->
+                <article class="gallery-card rounded-xl p-8 sm:p-9 flex flex-col justify-between gap-7">
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <span class="font-mono text-sm font-medium text-tiffany">04</span>
+                            <h3 class="text-xl font-bold text-obsidian tracking-tight">企業權限與資安治理</h3>
+                        </div>
+                        <p class="text-[16.5px] leading-[1.8] text-slatecopy">
+                            <span class="font-semibold text-obsidian">速度與合規不再二選一。</span>從底層即納入分級權限控管、個資遮蔽與完整數位足跡，讓系統直接符合企業內控與稽核標準。
+                        </p>
+                    </div>
+                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] font-mono text-xs tracking-wide text-slatemuted">
+                        RBAC 權限 · OAuth 2.0 · 個資遮蔽 · Audit Log
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 04: 代表商轉實績 (#showcase) — SINGLE REPRESENTATIVE WORK
+             ====================================================================== -->
+        <section id="showcase" class="scroll-mt-24 space-y-12 reveal">
+            <div class="space-y-3 pb-7 border-b border-[rgba(15,23,42,0.08)]">
+                <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
+                    04 / COMMERCIAL CASE STUDY · 代表商轉實績
+                </p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
+                    代表商轉實績
+                </h2>
+                <p class="text-[17px] text-slatecopy">
+                    不靠 Demo 簡報說故事——直接檢驗已上線營運的真實商業系統。
+                </p>
+            </div>
+
+            <!-- Grand Boutique Showcase Card -->
+            <article class="showcase-surface rounded-2xl p-8 sm:p-11 lg:p-14 space-y-10">
+                <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
+                    <div class="space-y-5 max-w-3xl">
+                        <div class="inline-flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-tiffany"></span>
+                            <span class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany-deep uppercase">
+                                COMMERCIAL AI EDTECH SAAS · LIVE IN PRODUCTION
+                            </span>
+                        </div>
+
+                        <h3 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
+                            國中社會科智能解題系統
+                        </h3>
+
+                        <p class="text-[17px] leading-[1.85] text-slatecopy">
+                            獨立完成從 0 到 1 的產品架構、前端體驗與後端中台建置，已正式對外商轉並承載真實學生與家長流量。系統整合<span class="font-semibold text-obsidian"> AI 課綱解析引擎、自動化會員開通與權限控管、以及後台營運審核流</span>，將傳統高度依賴人力的教學與行政作業，轉化為可規模複製的自動化營收系統。
+                        </p>
+                    </div>
+
+                    <div class="shrink-0 lg:pt-8">
+                        <a href="https://ios-chiusociety.vercel.app/" target="_blank" rel="noopener noreferrer"
+                           class="btn-obsidian inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-[15.5px] font-medium tracking-wide w-full sm:w-auto">
+                            <span>前往體驗線上系統</span>
+                            <span class="font-mono text-sm">↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3-Column Architectural Specs Strip with Hairline Vertical Dividers -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 pt-8 border-t border-[rgba(15,23,42,0.08)]">
+                    <div class="md:pr-8 space-y-1">
+                        <p class="font-mono text-xs tracking-wider text-slatemuted uppercase">交付範圍</p>
+                        <p class="text-[16px] font-semibold text-obsidian">0 → 1 獨立全端建置</p>
+                    </div>
+                    <div class="md:px-8 md:border-l border-[rgba(15,23,42,0.08)] space-y-1">
+                        <p class="font-mono text-xs tracking-wider text-slatemuted uppercase">營運狀態</p>
+                        <p class="text-[16px] font-semibold text-obsidian">正式商轉・真實流量承載</p>
+                    </div>
+                    <div class="md:pl-8 md:border-l border-[rgba(15,23,42,0.08)] space-y-1">
+                        <p class="font-mono text-xs tracking-wider text-slatemuted uppercase">核心架構</p>
+                        <p class="text-[16px] font-semibold text-obsidian">AI 課綱解析 × 自動化權限審核流</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 05: 專案資歷與聯絡 (#credentials)
+             ====================================================================== -->
+        <section id="credentials" class="scroll-mt-24 space-y-12 reveal">
+            <div class="space-y-3 pb-7 border-b border-[rgba(15,23,42,0.08)]">
+                <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
+                    05 / CREDENTIALS &amp; CONTACT · 專案經歷與聯絡
+                </p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
+                    專案資歷與聯絡
+                </h2>
+            </div>
+
+            <!-- 3-Column Equal-Height Boutique Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+
+                <!-- Card 1: 專案計劃執行管理經歷 -->
+                <a href="https://genos-career.netlify.app/" target="_blank" rel="noopener noreferrer"
+                   class="gallery-card rounded-xl p-8 flex flex-col justify-between gap-8 group">
+                    <div class="space-y-4">
+                        <p class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">
+                            PROJECT GOVERNANCE ↗
+                        </p>
+                        <h3 class="text-xl font-bold text-obsidian tracking-tight group-hover:text-tiffany-deep transition-colors">
+                            專案計劃執行管理經歷
+                        </h3>
+                        <p class="text-[16px] leading-[1.8] text-slatecopy">
+                            完整收錄跨部門專案治理、系統導入實績與專業證照，驗證從需求對焦到如期交付的執行紀錄。
+                        </p>
+                    </div>
+                    <p class="font-mono text-xs text-slatemuted group-hover:text-obsidian transition-colors">
+                        genos-career.netlify.app
+                    </p>
+                </a>
+
+                <!-- Card 2: 國家級專案實績 -->
+                <a href="https://ea01.moeaea.gov.tw/a0101/01/publication/picture-book" target="_blank" rel="noopener noreferrer"
+                   class="gallery-card rounded-xl p-8 flex flex-col justify-between gap-8 group">
+                    <div class="space-y-4">
+                        <p class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">
+                            NATIONAL PROJECT ↗
+                        </p>
+                        <h3 class="text-xl font-bold text-obsidian tracking-tight group-hover:text-tiffany-deep transition-colors">
+                            國家級專案實績
+                        </h3>
+                        <p class="text-[16px] leading-[1.8] text-slatecopy">
+                            曾任經濟部能源署專案副召集人暨執行監製，具備公部門跨單位協調、預算控管與大型專案落地經驗。
+                        </p>
+                    </div>
+                    <p class="font-mono text-xs text-slatemuted group-hover:text-obsidian transition-colors">
+                        ea01.moeaea.gov.tw
+                    </p>
+                </a>
+
+                <!-- Card 3: 聯絡資訊 -->
+                <div class="gallery-card rounded-xl p-8 flex flex-col justify-between gap-7">
+                    <div class="space-y-3">
+                        <p class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">
+                            DIRECT CONTACT
+                        </p>
+                        <h3 class="text-xl font-bold text-obsidian tracking-tight">
+                            聯絡資訊
+                        </h3>
+                        <p class="text-[15px] leading-relaxed text-slatecopy">
+                            經濟部標準局氫能戰略計劃副管理師<br>
+                            <span class="text-sm text-slatemuted">（過往國家級計畫執行經歷）</span>
+                        </p>
+                    </div>
+
+                    <div class="space-y-2.5 pt-4 border-t border-[rgba(15,23,42,0.06)]">
+                        <!-- Click-to-Copy Email -->
+                        <button type="button"
+                                onclick="copyText('edward996@gmail.com')"
+                                class="w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-tiffany-50 border border-[rgba(15,23,42,0.06)] hover:border-tiffany-light transition-colors group text-left">
+                            <span class="font-mono text-[14px] text-obsidian truncate">edward996@gmail.com</span>
+                            <svg class="w-4 h-4 text-slatemuted group-hover:text-tiffany shrink-0 transition-colors" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+
+                        <!-- Click-to-Copy Phone -->
+                        <button type="button"
+                                onclick="copyText('0926-815-145')"
+                                class="w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-tiffany-50 border border-[rgba(15,23,42,0.06)] hover:border-tiffany-light transition-colors group text-left">
+                            <span class="font-mono text-[14px] text-obsidian tabular-nums">0926-815-145</span>
+                            <svg class="w-4 h-4 text-slatemuted group-hover:text-tiffany shrink-0 transition-colors" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================================
+         Quiet Minimalist Footer
+         ========================================================================== -->
+    <footer class="border-t border-[rgba(15,23,42,0.08)] py-8 bg-white">
+        <div class="max-w-6xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+            <p class="font-mono text-slatemuted tracking-wider">
+                © 2026 GENOS Kuo. All Rights Reserved.
+            </p>
+            <p class="text-slatecopy font-normal tracking-wide text-center sm:text-right">
+                國立高雄科技大學 金融資訊碩士 ／ 應用數學系學士
+            </p>
+        </div>
+    </footer>
+
+    <!-- Quiet Floating Toast Notification -->
+    <div id="copy-toast"
+         role="status"
+         aria-live="polite"
+         class="fixed bottom-7 left-1/2 z-50 px-5 py-2.5 rounded-full bg-obsidian text-white shadow-lg flex items-center gap-2 text-xs font-medium tracking-widest">
+        <span class="w-1.5 h-1.5 rounded-full bg-tiffany-light"></span>
+        <span>已複製至剪貼簿</span>
+    </div>
+
+    <!-- ==========================================================================
+         Scripts: Clipboard Copy, Scroll Reveal, & Three.js Möbius Strip (Manual Only)
+         ========================================================================== -->
+    <script>
+        /* --------------------------------------------------------------------------
+           1. Clipboard Copy with Quiet Toast Feedback (iFrame-safe)
+           -------------------------------------------------------------------------- */
+        let toastTimer = null;
+
+        function copyText(value) {
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = value;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast();
+            } catch (err) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(value).then(showToast).catch(() => {});
+                }
+            }
+        }
+
+        function showToast() {
+            const toast = document.getElementById('copy-toast');
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        /* --------------------------------------------------------------------------
+           2. Restrained IntersectionObserver Scroll Reveal
+           -------------------------------------------------------------------------- */
+        function initScrollReveal() {
+            const elements = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) {
+                elements.forEach(el => el.classList.add('visible'));
+                return;
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            elements.forEach(el => observer.observe(el));
+        }
+
+        /* --------------------------------------------------------------------------
+           3. Three.js Bright Studio Parametric Möbius Strip + 6 Identity Nodes
+              (Stable Manual Interaction — Zero Autoplay)
+           -------------------------------------------------------------------------- */
+        function initMobiusStrip() {
+            const container = document.getElementById('crystal-stage');
+            const overlay = document.getElementById('nodes-overlay');
+            const fallback = document.getElementById('webgl-fallback');
+
+            if (!container || typeof THREE === 'undefined') {
+                if (fallback) {
+                    fallback.classList.remove('hidden');
+                    fallback.classList.add('flex');
+                }
+                return;
+            }
+
+            let renderer;
+            try {
+                renderer = new THREE.WebGLRenderer({
+                    antialias: true,
+                    alpha: true,
+                    powerPreference: 'high-performance'
+                });
+            } catch (e) {
+                if (fallback) {
+                    fallback.classList.remove('hidden');
+                    fallback.classList.add('flex');
+                }
+                return;
+            }
+
+            let width = container.clientWidth || 420;
+            let height = container.clientHeight || 420;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+            camera.position.set(0, 0, 7.8);
+
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(width, height);
+            container.insertBefore(renderer.domElement, overlay);
+
+            // Bright Studio Gallery Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.92);
+            scene.add(ambientLight);
+
+            const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe2f5f3, 0.65);
+            scene.add(hemiLight);
+
+            const keyLight = new THREE.DirectionalLight(0xffffff, 0.95);
+            keyLight.position.set(5, 7, 6);
+            scene.add(keyLight);
+
+            const tiffanyRimLight = new THREE.PointLight(0x81D8D0, 1.4, 24);
+            tiffanyRimLight.position.set(-4.5, -3.5, 4.5);
+            scene.add(tiffanyRimLight);
+
+            // Root Pivot Group (Drag & Gentle Auto-Spin)
+            const pivotGroup = new THREE.Group();
+            pivotGroup.rotation.x = 0.52;
+            pivotGroup.rotation.y = -0.35;
+            scene.add(pivotGroup);
+
+            // Sculptural Möbius Group (Elastic Click Pulse)
+            const mobiusGroup = new THREE.Group();
+            pivotGroup.add(mobiusGroup);
+
+            // Parametric Möbius Function: u in [0, 2*PI], v in [-w, w]
+            const R = 1.65;
+            const halfW = 0.52;
+
+            function mobiusPoint(u, v, target) {
+                const halfU = u * 0.5;
+                const r = R + v * Math.cos(halfU);
+                target.set(
+                    r * Math.cos(u),
+                    r * Math.sin(u),
+                    v * Math.sin(halfU)
+                );
+                return target;
+            }
+
+            // 1) High-Resolution Custom BufferGeometry Möbius Surface
+            const uSegments = 160;
+            const vSegments = 24;
+            const positions = [];
+            const indices = [];
+            const tmp = new THREE.Vector3();
+
+            for (let iu = 0; iu <= uSegments; iu++) {
+                const u = (iu / uSegments) * Math.PI * 2;
+                for (let iv = 0; iv <= vSegments; iv++) {
+                    const v = ((iv / vSegments) * 2 - 1) * halfW;
+                    mobiusPoint(u, v, tmp);
+                    positions.push(tmp.x, tmp.y, tmp.z);
+                }
+            }
+
+            const stride = vSegments + 1;
+            for (let iu = 0; iu < uSegments; iu++) {
+                for (let iv = 0; iv < vSegments; iv++) {
+                    const a = iu * stride + iv;
+                    const b = (iu + 1) * stride + iv;
+                    const c = (iu + 1) * stride + (iv + 1);
+                    const d = iu * stride + (iv + 1);
+                    indices.push(a, b, d);
+                    indices.push(b, c, d);
+                }
+            }
+
+            const mobiusGeo = new THREE.BufferGeometry();
+            mobiusGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+            mobiusGeo.setIndex(indices);
+            mobiusGeo.computeVertexNormals();
+
+            const mobiusMat = new THREE.MeshPhysicalMaterial({
+                color: 0x81D8D0,
+                emissive: 0x0ABAB5,
+                emissiveIntensity: 0.08,
+                metalness: 0.14,
+                roughness: 0.18,
+                clearcoat: 0.85,
+                clearcoatRoughness: 0.1,
+                transparent: true,
+                opacity: 0.78,
+                side: THREE.DoubleSide
+            });
+            const mobiusMesh = new THREE.Mesh(mobiusGeo, mobiusMat);
+            mobiusGroup.add(mobiusMesh);
+
+            // 2) Ultra-Fine Mathematical Isoparametric Grid Lines (along u and v)
+            const isoMatU = new THREE.LineBasicMaterial({
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.42
+            });
+            const isoVValues = [-0.26, 0, 0.26];
+            isoVValues.forEach((vVal) => {
+                const pts = [];
+                const steps = 160;
+                for (let i = 0; i <= steps; i++) {
+                    const u = (i / steps) * Math.PI * 2;
+                    pts.push(mobiusPoint(u, vVal, new THREE.Vector3()));
+                }
+                const geo = new THREE.BufferGeometry().setFromPoints(pts);
+                mobiusGroup.add(new THREE.Line(geo, isoMatU));
+            });
+
+            const isoMatV = new THREE.LineBasicMaterial({
+                color: 0x0ABAB5,
+                transparent: true,
+                opacity: 0.26
+            });
+            const vLineCount = 32;
+            for (let i = 0; i < vLineCount; i++) {
+                const u = (i / vLineCount) * Math.PI * 2;
+                const pts = [];
+                for (let j = 0; j <= 10; j++) {
+                    const v = ((j / 10) * 2 - 1) * halfW;
+                    pts.push(mobiusPoint(u, v, new THREE.Vector3()));
+                }
+                const geo = new THREE.BufferGeometry().setFromPoints(pts);
+                mobiusGroup.add(new THREE.Line(geo, isoMatV));
+            }
+
+            // 3) Continuous Single-Boundary Edge Line (0 -> 4*PI seamlessly)
+            const edgePts = [];
+            const edgeSteps = 280;
+            for (let i = 0; i <= edgeSteps; i++) {
+                const t = (i / edgeSteps) * Math.PI * 4;
+                edgePts.push(mobiusPoint(t, halfW, new THREE.Vector3()));
+            }
+            const edgeGeo = new THREE.BufferGeometry().setFromPoints(edgePts);
+            const edgeMat = new THREE.LineBasicMaterial({
+                color: 0x0ABAB5,
+                transparent: true,
+                opacity: 0.72
+            });
+            mobiusGroup.add(new THREE.Line(edgeGeo, edgeMat));
+
+            // 4) 2 Luminous Tiffany-White Pearls Gliding Continuously Along the 4*PI Loop
+            const pearlGeo = new THREE.SphereGeometry(0.068, 18, 18);
+            const pearlMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const haloGeo = new THREE.SphereGeometry(0.135, 18, 18);
+            const haloMat = new THREE.MeshBasicMaterial({
+                color: 0x81D8D0,
+                transparent: true,
+                opacity: 0.35
+            });
+
+            function createPearl(phaseOffset, vTrack) {
+                const group = new THREE.Group();
+                group.add(new THREE.Mesh(pearlGeo, pearlMat));
+                group.add(new THREE.Mesh(haloGeo, haloMat));
+                group.userData = { phaseOffset, vTrack };
+                mobiusGroup.add(group);
+                return group;
+            }
+
+            const pearls = [
+                createPearl(0, 0.28),
+                createPearl(Math.PI * 2, 0.28)
+            ];
+
+            // 5) 6 Minimalist Floating 3D-Projected Identity Nodes
+            const identityFacets = [
+                {
+                    label: 'AI 精準路由',
+                    desc: '確定性程式處理常規，LLM 專注高價值決策判斷。',
+                    pos: new THREE.Vector3(2.35, 1.05, 0.85)
+                },
+                {
+                    label: '全端架構',
+                    desc: '從前端體驗到資料庫中台，單兵貫通 0-to-1 系統建置。',
+                    pos: new THREE.Vector3(-2.35, 1.15, -0.75)
+                },
+                {
+                    label: '專案治理',
+                    desc: '具備公部門與跨單位實戰控場力，確保需求如期落地。',
+                    pos: new THREE.Vector3(0.45, 2.22, -0.92)
+                },
+                {
+                    label: '商業落地',
+                    desc: '不作概念玩具，專注打造承載真實流量的營收產品。',
+                    pos: new THREE.Vector3(-0.55, -2.18, 1.02)
+                },
+                {
+                    label: '資安合規',
+                    desc: '底層內建 RBAC 權限控管、個資遮蔽與稽核軌跡。',
+                    pos: new THREE.Vector3(2.15, -1.15, -1.02)
+                },
+                {
+                    label: '數據決策',
+                    desc: '結合數學計量與 BI 視覺化，讓管理層一眼看懂全局。',
+                    pos: new THREE.Vector3(-2.22, -0.92, 1.12)
+                }
+            ];
+
+            const captionWrap = document.getElementById('node-caption-wrap');
+            const captionTitle = document.getElementById('caption-title');
+            const captionDesc = document.getElementById('caption-desc');
+
+            let activeIdx = 0;
+
+            // Elastic Harmonic Pulse State
+            let stripScale = 1;
+            let stripVel = 0;
+
+            const anchorGeo = new THREE.SphereGeometry(0.042, 12, 12);
+            const anchorMat = new THREE.MeshBasicMaterial({ color: 0x0ABAB5, transparent: true, opacity: 0.72 });
+
+            const nodeObjects = identityFacets.map((facet, idx) => {
+                const dot = new THREE.Mesh(anchorGeo, anchorMat);
+                dot.position.copy(facet.pos);
+                pivotGroup.add(dot);
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'node-pill pointer-events-auto' + (idx === 0 ? ' active' : '');
+                btn.innerHTML = `<span class="node-dot"></span><span>${facet.label}</span>`;
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    selectFacet(idx);
+                });
+                overlay.appendChild(btn);
+
+                return { facet, dot, btn, worldPos: new THREE.Vector3() };
+            });
+
+            function selectFacet(idx) {
+                activeIdx = idx;
+                stripVel = 0.068;
+
+                nodeObjects.forEach((n, i) => {
+                    n.btn.classList.toggle('active', i === activeIdx);
+                });
+
+                if (captionWrap && captionTitle && captionDesc) {
+                    captionWrap.style.opacity = '0.25';
+                    setTimeout(() => {
+                        captionTitle.textContent = identityFacets[activeIdx].label;
+                        captionDesc.textContent = identityFacets[activeIdx].desc;
+                        captionWrap.style.opacity = '1';
+                    }, 120);
+                }
+            }
+
+            // Initialize first caption
+            if (captionTitle && captionDesc) {
+                captionTitle.textContent = identityFacets[0].label;
+                captionDesc.textContent = identityFacets[0].desc;
+            }
+
+            // Drag Rotation with Silky Inertia & Click Detection
+            let isDragging = false;
+            let dragDistance = 0;
+            let prevX = 0;
+            let prevY = 0;
+            let velX = 0.0026;
+            let velY = 0;
+            let hoverX = 0;
+            let hoverY = 0;
+
+            const canvas = renderer.domElement;
+
+            canvas.addEventListener('pointerdown', (e) => {
+                isDragging = true;
+                dragDistance = 0;
+                prevX = e.clientX;
+                prevY = e.clientY;
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                const rect = container.getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0) {
+                    hoverX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.16;
+                    hoverY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.16;
+                }
+
+                if (!isDragging) return;
+                const dx = e.clientX - prevX;
+                const dy = e.clientY - prevY;
+                dragDistance += Math.abs(dx) + Math.abs(dy);
+
+                velX = dx * 0.0065;
+                velY = dy * 0.0065;
+                pivotGroup.rotation.y += velX;
+                pivotGroup.rotation.x += velY;
+
+                prevX = e.clientX;
+                prevY = e.clientY;
+            });
+
+            window.addEventListener('pointerup', () => {
+                if (isDragging && dragDistance < 6) {
+                    selectFacet((activeIdx + 1) % identityFacets.length);
+                }
+                isDragging = false;
+            });
+
+            // Responsive Resize Handler
+            window.addEventListener('resize', () => {
+                width = container.clientWidth;
+                height = container.clientHeight;
+                if (width === 0 || height === 0) return;
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+                renderer.setSize(width, height);
+            });
+
+            // Animation Loop
+            const clock = new THREE.Clock();
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const t = clock.getElapsedTime();
+
+                // Gentle vertical levitation
+                pivotGroup.position.y = Math.sin(t * 1.25) * 0.07;
+
+                // Inertia damping + smooth auto-spin
+                if (!isDragging) {
+                    pivotGroup.rotation.y += velX;
+                    pivotGroup.rotation.x += velY;
+                    velX += (0.0025 - velX) * 0.04;
+                    velY *= 0.92;
+                }
+
+                // Subtle hover tilt
+                mobiusGroup.rotation.y += (hoverX - mobiusGroup.rotation.y) * 0.045;
+                mobiusGroup.rotation.x += (hoverY - mobiusGroup.rotation.x) * 0.045;
+
+                // Elastic Harmonic Pulse
+                stripVel += (1 - stripScale) * 0.13;
+                stripVel *= 0.80;
+                stripScale += stripVel;
+                mobiusGroup.scale.setScalar(stripScale);
+
+                // Animate 2 Luminous Pearls along the continuous 4*PI Möbius path
+                pearls.forEach((pearl) => {
+                    const paramT = (t * 0.55 + pearl.userData.phaseOffset) % (Math.PI * 4);
+                    mobiusPoint(paramT, pearl.userData.vTrack, pearl.position);
+                });
+
+                pivotGroup.updateMatrixWorld(true);
+
+                // Project 6 3D Identity Nodes to 2D Screen Coordinates with Depth Scale & Opacity
+                const padX = 58;
+                const padY = 22;
+
+                nodeObjects.forEach((item) => {
+                    item.dot.getWorldPosition(item.worldPos);
+                    const zDepth = item.worldPos.z;
+
+                    const projected = item.worldPos.clone().project(camera);
+                    let x = (projected.x * 0.5 + 0.5) * width;
+                    let y = (-projected.y * 0.5 + 0.5) * height;
+
+                    x = Math.max(padX, Math.min(width - padX, x));
+                    y = Math.max(padY, Math.min(height - padY, y));
+
+                    const depthNorm = Math.max(0, Math.min(1, (zDepth + 2.8) / 5.6));
+                    const scale = 0.84 + depthNorm * 0.22;
+                    const opacity = 0.45 + depthNorm * 0.55;
+                    const zIndex = Math.round(10 + depthNorm * 30);
+
+                    item.btn.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+                    item.btn.style.opacity = opacity.toFixed(3);
+                    item.btn.style.zIndex = zIndex;
+                });
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+        }
+
+        window.onload = function() {
+            initScrollReveal();
+            initMobiusStrip();
+        };
+    </script>
+</body>
+</html>
