@@ -1,647 +1,1262 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>公隆集團 AI 平台導入與三層決策成本架構模型｜資訊中心專案規劃 — 郭奕正</title>
-  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>邱小民社會｜2027 寒假＋下學期 國中社會科完整學習計畫</title>
+  <meta name="description" content="課本都看懂了，為什麼考試時 B 跟 C 看起來都對？國七、國八、國九三階段學習法搭配 AI 小白老師全程陪讀，12/28 早鳥截止。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #1e3a8a;
-      --primary-accent: #2563eb;
-      --secondary: #0f172a;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text: #1e293b;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --badge-bg: #e0e7ff;
-      --badge-text: #3730a3;
-      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
-      --danger: #dc2626;
-      --warning: #d97706;
-      --emerald: #10b981;
+      --burgundy: #6A0B24;
+      --burgundy-dark: #470516;
+      --burgundy-soft: #FDF2F4;
+      --gold: #F5CE57;
+      --gold-deep: #A67912;
+      --gold-soft: #FFF9E6;
+      --paper: #FAF8F5;
+      --surface: #FFFFFF;
+      --ink: #1F181A;
+      --ink-secondary: #5A4D50;
+      --border: rgba(106, 11, 36, 0.10);
+      --line-green: #06C755;
+      --line-green-dark: #05A847;
+      --shadow-sm: 0 4px 16px rgba(45, 10, 20, 0.06);
+      --shadow-md: 0 14px 36px rgba(45, 10, 20, 0.10);
+      --shadow-lg: 0 24px 60px rgba(45, 10, 20, 0.16);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --max-w: 1080px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 36px 24px;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.75;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(245, 206, 87, 0.12), transparent 36%),
+        radial-gradient(circle at 100% 15%, rgba(106, 11, 36, 0.06), transparent 40%),
+        var(--paper);
+      padding-bottom: 104px;
+      overflow-x: hidden;
     }
 
-    .wrapper {
-      max-width: 1040px;
-      margin: 0 auto;
+    .tabular {
+      font-variant-numeric: tabular-nums;
     }
 
-    /* 頂部機構橫幅與主題 */
-    .hero-section {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .foundation-tag {
-      display: inline-block;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 6px 16px;
-      border-radius: 9999px;
-      margin-bottom: 12px;
-      letter-spacing: 0.03em;
-    }
-    h1 {
-      font-size: 2.1rem;
-      color: var(--secondary);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-    .hero-desc {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 840px;
-      margin: 0 auto 24px auto;
-    }
-
-    /* 架構對照圖容器（點擊放大） */
-    .diagram-container {
-      width: 100%;
-      background: #ffffff;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
-      margin-bottom: 32px;
-      border: 1px solid var(--border);
-      cursor: zoom-in;
-      position: relative;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .diagram-container:hover {
-      box-shadow: 0 14px 30px -4px rgba(0, 0, 0, 0.12);
-    }
-    .diagram-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: contain;
-      transition: transform 0.25s ease;
-    }
-    .diagram-container:hover .diagram-img {
-      transform: scale(1.005);
-    }
-
-    /* 圖片全螢幕燈箱：點擊任意處立即縮小退出 */
-    .lightbox-modal {
-      display: none;
+    /* 閱讀進度條 */
+    .progress-bar {
       position: fixed;
-      z-index: 99999;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(8px);
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-      cursor: zoom-out;
-      animation: fadeInLightbox 0.2s ease-out forwards;
-    }
-    .lightbox-modal.active {
-      display: flex;
-    }
-    .lightbox-content {
-      max-width: 95vw;
-      max-height: 92vh;
-      border-radius: 12px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-      object-fit: contain;
-      cursor: zoom-out;
-      animation: zoomInImage 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--burgundy));
+      z-index: 1000;
+      transition: width 0.08s linear;
     }
 
-    @keyframes fadeInLightbox {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @keyframes zoomInImage {
-      from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    /* 企業核心思考情境盒 */
-    .scenario-box {
-      background: #ffffff;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      padding: 24px 32px;
-      margin-bottom: 32px;
-      box-shadow: var(--shadow-sm);
-    }
-    .scenario-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--secondary);
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .scenario-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-    .scenario-item {
-      background: #f8fafc;
-      border-left: 4px solid var(--primary-accent);
-      padding: 14px 18px;
-      border-radius: 0 10px 10px 0;
-      font-size: 0.95rem;
-      color: #334155;
-    }
-    .scenario-item strong {
-      color: #0f172a;
-      display: block;
-      margin-bottom: 6px;
-      font-size: 1rem;
+    /* 頂部毛玻璃導覽列 */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(250, 248, 245, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
 
-    /* 快捷鍵提示標籤 */
-    .shortcut-indicator {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      font-size: 0.85rem;
-      color: #64748b;
-    }
-    .kbd-badge {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-bottom: 2px solid #94a3b8;
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-weight: 700;
-      color: #1e293b;
-      font-size: 0.8rem;
-    }
-
-    /* 三大層次切換按鈕列 */
-    .stepper-nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .step-btn {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 12px;
-      cursor: pointer;
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: all 0.25s ease;
-      box-shadow: var(--shadow-sm);
-      outline: none;
-      text-align: left;
+      gap: 12px;
     }
-    .step-btn:hover {
-      border-color: #93c5fd;
-      transform: translateY(-2px);
-    }
-    .step-btn.active {
-      background: #ffffff;
-      border: 2px solid var(--primary-accent);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
-    }
-    
-    .btn-left {
+
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-    .btn-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: #f1f5f9;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      text-decoration: none;
+      color: var(--burgundy);
       flex-shrink: 0;
-      transition: all 0.2s ease;
-    }
-    .step-btn.active .btn-num {
-      background: var(--primary);
-      color: #ffffff;
-    }
-    .btn-text {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #334155;
-    }
-    .step-btn.active .btn-text {
-      color: var(--primary-accent);
-    }
-    .btn-arrow {
-      color: #94a3b8;
-      font-weight: bold;
-      font-size: 1rem;
-      margin-left: 4px;
-    }
-    .step-btn.active .btn-arrow {
-      color: var(--primary-accent);
     }
 
-    /* 單一呈現卡片 (主展示區) */
-    .content-area {
-      min-height: 360px;
-      margin-bottom: 32px;
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(106, 11, 36, 0.25);
     }
-    .stage-card {
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover,
+    .nav-pill.active {
+      background: var(--burgundy);
+      color: #FFF;
+    }
+
+    .nav-cta {
       display: none;
-      background: var(--card-bg);
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      padding: 36px 36px 32px 36px;
-      box-shadow: var(--shadow-md);
-      animation: fadeIn 0.25s ease-out;
+      text-decoration: none;
+      background: var(--line-green);
+      color: #FFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(6, 199, 85, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .stage-card.active {
+    .nav-cta:hover {
+      background: var(--line-green-dark);
+      transform: translateY(-1px);
+    }
+
+    /* 首屏導言區 */
+    .hero-banner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 36px 20px 20px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--burgundy);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(106, 11, 36, 0.2);
+    }
+
+    .hero-eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(26px, 5vw, 44px);
+      font-weight: 900;
+      line-height: 1.32;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      max-width: 780px;
+      margin: 0 auto 14px;
+    }
+
+    .hero-title span {
+      color: var(--burgundy);
+      background: linear-gradient(transparent 62%, rgba(245, 206, 87, 0.55) 62%);
+      padding: 0 4px;
+    }
+
+    .hero-lead {
+      font-size: clamp(15px, 2.2vw, 18px);
+      color: var(--ink-secondary);
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+
+    .countdown-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+      background: var(--surface);
+      border: 1px solid rgba(166, 121, 18, 0.28);
+      padding: 12px 22px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .countdown-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--burgundy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .countdown-timer {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .cd-box {
+      background: var(--burgundy-soft);
+      color: var(--burgundy);
+      padding: 3px 8px;
+      border-radius: 8px;
+      min-width: 34px;
+      text-align: center;
+    }
+
+    /* 主內容故事章節 */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 16px 18px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      scroll-margin-top: 76px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chapter.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--gold-deep);
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 206, 87, 0.55);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .chapter-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(22px, 3.6vw, 30px);
+      font-weight: 900;
+      line-height: 1.38;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .chapter-title em {
+      font-style: normal;
+      color: var(--burgundy);
+    }
+
+    .chapter-desc {
+      font-size: 15.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    .chapter-desc strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* 家長重點清單 */
+    .point-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .point-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--paper);
+      padding: 11px 14px;
+      border-radius: 12px;
+      border-left: 3px solid var(--burgundy);
+    }
+
+    .point-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .parent-quote {
+      background: linear-gradient(135deg, var(--burgundy-soft), #FFF);
+      border: 1px solid rgba(106, 11, 36, 0.14);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 14.5px;
+      color: var(--burgundy-dark);
+      position: relative;
+    }
+
+    .parent-quote::before {
+      content: "“";
+      font-family: 'Noto Serif TC', serif;
+      font-size: 40px;
+      line-height: 1;
+      color: rgba(106, 11, 36, 0.18);
+      position: absolute;
+      top: 6px;
+      left: 12px;
+    }
+
+    .parent-quote p {
+      padding-left: 20px;
+      font-weight: 500;
+    }
+
+    /* 圖片展示框（可點擊放大） */
+    .poster-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--burgundy-dark);
+      box-shadow: var(--shadow-lg);
+      cursor: zoom-in;
+      border: 2px solid rgba(245, 206, 87, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .poster-frame:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 28px 66px rgba(71, 5, 22, 0.22);
+    }
+
+    .poster-frame img {
       display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .poster-frame:hover img {
+      transform: scale(1.015);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(20, 8, 12, 0.72);
+      backdrop-filter: blur(8px);
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .img-fallback {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      color: var(--gold);
+      background: linear-gradient(145deg, var(--burgundy), var(--burgundy-dark));
+    }
+
+    /* 第 4 關：年級方案互動切換卡片 */
+    .grade-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--paper);
+      padding: 6px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .grade-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .grade-tab.active {
+      background: var(--burgundy);
+      color: var(--gold);
+      box-shadow: 0 4px 12px rgba(106, 11, 36, 0.25);
+    }
+
+    .plan-card {
+      background: linear-gradient(180deg, #FFFDF7, #FFFFFF);
+      border: 1.5px solid rgba(166, 121, 18, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .plan-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .plan-name {
+      font-weight: 900;
+      font-size: 17px;
+      color: var(--burgundy);
+    }
+
+    .plan-date {
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--burgundy-soft);
+      color: var(--burgundy);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0 8px;
+    }
+
+    .price-orig {
+      text-decoration: line-through;
+      color: #9A8C90;
+      font-size: 14px;
+    }
+
+    .price-early {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--burgundy);
+      line-height: 1.1;
+    }
+
+    .price-line-deal {
+      display: inline-block;
+      background: #E9FAEF;
+      color: #058C3B;
+      border: 1px solid rgba(6, 199, 85, 0.3);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      margin-top: 4px;
+    }
+
+    .bonus-pill {
+      margin-top: 12px;
+      background: linear-gradient(90deg, var(--burgundy), #891232);
+      color: var(--gold);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    /* 結尾轉換區 */
+    .final-cta-box {
+      background: linear-gradient(145deg, var(--burgundy), var(--burgundy-dark));
+      color: #FFF;
+      border-radius: var(--radius-lg);
+      padding: 36px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 10%, rgba(245, 206, 87, 0.2), transparent 50%);
+      pointer-events: none;
+    }
+
+    .final-cta-box h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 900;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .final-cta-box h2 span {
+      color: var(--gold);
+    }
+
+    .final-cta-box p {
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 560px;
+      margin: 0 auto 24px;
+      font-size: 15.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-line-lg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--line-green);
+      color: #FFF;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 14px 28px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(6, 199, 85, 0.36);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn-line-lg:hover {
+      background: var(--line-green-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-copy-id {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(245, 206, 87, 0.7);
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-copy-id:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* 底部懸浮轉換列 */
+    .sticky-dock {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 950;
+      max-width: 760px;
+      margin: 0 auto;
+      background: rgba(31, 24, 26, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 206, 87, 0.35);
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .dock-info {
+      color: #FFF;
+      line-height: 1.3;
+    }
+
+    .dock-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .dock-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .dock-btn {
+      flex-shrink: 0;
+      background: var(--line-green);
+      color: #FFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 10px 18px;
+      border-radius: 12px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(6, 199, 85, 0.32);
+    }
+
+    /* 圖片全螢幕燈箱 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(15, 6, 9, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
-    .card-header {
+    .lightbox-img {
+      max-width: min(94vw, 820px);
+      max-height: 80vh;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      object-fit: contain;
+    }
+
+    .lightbox-bar {
+      margin-top: 16px;
       display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .main-step-number {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 1.35rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
-    }
-    .card-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--secondary);
-    }
-
-    .purpose-box {
-      background: #eff6ff;
-      border-left: 4px solid var(--primary-accent);
-      border-radius: 0 8px 8px 0;
-      padding: 14px 20px;
-      margin-bottom: 24px;
-      font-size: 1rem;
-      color: #1e40af;
-      font-weight: 600;
-      line-height: 1.6;
-    }
-    .step-list {
-      list-style: none;
-      margin-bottom: 24px;
-    }
-    .step-list li {
-      position: relative;
-      padding-left: 26px;
-      font-size: 0.98rem;
-      color: #334155;
-      margin-bottom: 14px;
-      line-height: 1.65;
-    }
-    .step-list li::before {
-      content: "•";
-      position: absolute;
-      left: 6px;
-      color: var(--primary-accent);
-      font-weight: bold;
-      font-size: 1.4rem;
-      line-height: 1.2;
-    }
-    .step-list li strong {
-      color: #0f172a;
-    }
-
-    /* 紅線檢驗盒 */
-    .redline-alert {
-      background: #fef2f2;
-      border-left: 4px solid var(--danger);
-      padding: 12px 18px;
-      border-radius: 0 8px 8px 0;
-      margin-bottom: 20px;
-      font-size: 0.92rem;
-      color: #991b1b;
-      line-height: 1.5;
-    }
-
-    .card-footer-tip {
-      font-size: 0.92rem;
-      color: #64748b;
-      border-top: 1px dashed var(--border);
-      padding-top: 18px;
-      background: #fafafa;
-      margin: 0 -36px -32px -36px;
-      padding-left: 36px;
-      padding-right: 36px;
-      padding-bottom: 22px;
-      border-radius: 0 0 16px 16px;
-      line-height: 1.6;
-    }
-
-    /* 底部獨立串聯通道 */
-    .action-footer {
-      text-align: center;
-      padding: 16px 0 24px 0;
-    }
-    .btn-link-course {
-      display: inline-flex;
       align-items: center;
       gap: 12px;
-      background: #ffffff;
-      color: var(--primary);
-      font-size: 1rem;
-      font-weight: 700;
-      padding: 14px 28px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      text-decoration: none;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.25s ease;
-    }
-    .btn-link-course:hover {
-      background: #f8fafc;
-      border-color: var(--primary-accent);
-      color: var(--primary-accent);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-    .btn-link-course .link-arrow {
-      color: var(--primary-accent);
-      font-weight: bold;
-      transition: transform 0.2s ease;
-    }
-    .btn-link-course:hover .link-arrow {
-      transform: translateX(4px);
     }
 
-    @media (max-width: 900px) {
-      .stepper-nav { grid-template-columns: 1fr; }
-      body { padding: 20px 12px; }
-      h1 { font-size: 1.7rem; }
-      .stage-card { padding: 24px; }
-      .card-footer-tip { margin: 0 -24px -24px -24px; padding-left: 24px; padding-right: 24px; }
-      .btn-link-course { width: 100%; justify-content: center; }
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .lb-counter {
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* 複製成功提示 Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--ink);
+      color: var(--gold);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 2100;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      padding: 12px 18px 28px;
+    }
+
+    /* 桌面版雙欄雜誌排版 */
+    @media (min-width: 860px) {
+      .nav-cta { display: inline-flex; }
+
+      .chapter {
+        grid-template-columns: 1.05fr 1fr;
+        padding: 36px 38px;
+        gap: 42px;
+      }
+
+      /* 偶數章節左右交替，閱讀更有節奏感 */
+      .chapter.reverse .chapter-media {
+        order: -1;
+      }
+
+      .hero-banner {
+        padding: 52px 24px 28px;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="progress-bar" id="progressBar"></div>
 
-<div class="wrapper">
+  <!-- 頂部導覽列 -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-badge">邱</div>
+        <div class="brand-text">
+          <span class="brand-title">邱小民社會</span>
+          <span class="brand-sub">2027 寒假＋下學期</span>
+        </div>
+      </a>
 
-  <!-- 頂部公隆集團橫幅與主題 -->
-  <div class="hero-section">
-    <span class="foundation-tag">公隆實業股份有限公司｜資訊中心 AI 平台導入與架構實務</span>
-    <h1>公隆集團 AI 平台導入與三層決策成本架構模型</h1>
-    <p class="hero-desc">
-      外銷實業集團導入 AI 的最大致命誤區，就是把大模型當作萬能解藥。本架構為 Kelly Workspace、Healthcare 與 SmartX 核心事業確立「認知與算力邊界」的 3 大任務分工，精確劃分確定性邏輯、機率性規律與人類最終裁量，把系統成本與風控鎖死在架構底層。
+      <nav class="nav-links" aria-label="章節導覽">
+        <a href="#step1" class="nav-pill active">01 痛點真相</a>
+        <a href="#step2" class="nav-pill">02 三階學習法</a>
+        <a href="#step3" class="nav-pill">03 逆轉見證</a>
+        <a href="#step4" class="nav-pill">04 課程方案</a>
+        <a href="#step5" class="nav-pill">05 安心保障</a>
+      </nav>
+
+      <a href="https://line.me/R/ti/p/@chiusociety" target="_blank" rel="noopener" class="nav-cta">
+        加 LINE 領早鳥優惠
+      </a>
+    </div>
+  </header>
+
+  <!-- 給國中家長的 60 秒核心導言 -->
+  <section class="hero-banner" id="top">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      <span>給國七・國八・國九家長的一封關鍵提案</span>
+    </div>
+    <h1 class="hero-title">
+      孩子不是不夠努力，<br />是社會科早就<span>不能只靠死背</span>了
+    </h1>
+    <p class="hero-lead">
+      往下滑動只需 1 分鐘，帶您一次看懂：為什麼孩子課本讀熟卻常選錯答案、如何用三階段方法把分數穩穩拉起來，以及 2027 寒假＋下學期完整規劃。
     </p>
-  </div>
 
-  <!-- 架構對照圖：點擊即可放大 -->
-  <div class="diagram-container" onclick="openLightbox('5.jpeg')" title="點擊放大檢視架構圖">
-    <img src="5.jpeg" alt="公隆集團三種判斷模式混合決策全景圖：以最低成本、極限速度與零幻覺穩定度為準則" class="diagram-img">
-  </div>
-
-  <!-- 企業思考情境盒：深度貼合公隆集團核心三大業務與外銷實務 -->
-  <div class="scenario-box">
-    <div class="scenario-title">
-      💡 <strong>公隆集團跨單位推進 AI 落地前的三項成本與架構核心自問：</strong>
-    </div>
-    <div class="scenario-grid">
-      <div class="scenario-item">
-        <strong>一、這件事需要「算力」還是「演算法」？</strong>
-        凡是有固定數學公式、ERP 訂單狀態機、ODM 規格料號（BOM 表）或特用家具報價毛利計算，硬套 LLM 就是浪費 Token 與增加隨機幻覺風險。
-      </div>
-      <div class="scenario-item">
-        <strong>二、輸出的隨機性會不會搞垮主資料庫？</strong>
-        大模型處理歐美客戶多國詢價與非結構化合約規格時，必須強制通過結構化契約（JSON Schema）收斂，未經驗證絕不允許直接寫入集團核心 CRM / ERP。
-      </div>
-      <div class="scenario-item">
-        <strong>三、出事了誰來承擔商業與法律責任？</strong>
-        涉及醫療推車/醫療支臂安規認證、海外經銷定價、模具開模簽核與海外產能調度等不可逆重大決策，AI 僅輔助情境推導，最終簽核責任永遠屬於實體人類主管。
+    <div class="countdown-strip">
+      <span class="countdown-label">⏳ 12/28 早鳥優惠倒數</span>
+      <div class="countdown-timer tabular" id="countdown">
+        <span class="cd-box" id="cd-d">--</span>天
+        <span class="cd-box" id="cd-h">--</span>時
+        <span class="cd-box" id="cd-m">--</span>分
+        <span class="cd-box" id="cd-s">--</span>秒
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 快捷鍵提示標籤 -->
-  <div class="shortcut-indicator">
-    <span>切換層次：點選導航或鍵盤</span>
-    <span class="kbd-badge">←</span>
-    <span class="kbd-badge">→</span>
-    <span>鍵；放大後點擊螢幕任意處或按</span>
-    <span class="kbd-badge">ESC</span>
-    <span>縮小還原</span>
-  </div>
+  <main>
+    <!-- Chapter 1: 1.png -->
+    <article class="chapter" id="step1">
+      <div class="chapter-copy">
+        <span class="chapter-badge">PART 01｜家長最常忽略的失分真相</span>
+        <h2 class="chapter-title">
+          課本明明都背熟了，<br />為什麼考試總是<em>「B 跟 C 看起來都對」</em>？
+        </h2>
+        <p class="chapter-desc">
+          很多爸爸媽媽看著孩子考前熬夜畫重點、背年份、背地名，成績單發下來卻還是卡在 70、80 分上不去，心裡既心疼又著急。
+        </p>
+        <p class="chapter-desc">
+          其實，108 課綱後的段考與會考全是<strong>長文情境題與跨科整合</strong>——只背單點知識，進考場立刻掉進誘答陷阱。與其讓孩子盲目苦讀耗損信心，不如直接跟著經驗最豐富的<strong>邱小民、劉白、思宇三位名師</strong>，把「看懂題目背後邏輯」的真本事學回家。
+        </p>
+        <div class="parent-quote">
+          <p>「選對引路的人，比多寫十本參考書更重要。把方向調對，孩子的努力才不會白費。」</p>
+        </div>
+      </div>
+      <div class="chapter-media">
+        <div class="poster-frame" data-index="0">
+          <img src="1.png" alt="課本都看懂了，為什麼考試時B跟C看起來都對？劉白老師、邱小民老師、思宇老師" loading="eager" />
+          <span class="zoom-hint">🔍 點擊放大看圖</span>
+        </div>
+      </div>
+    </article>
 
-  <!-- 三大層次導航列 -->
-  <div class="stepper-nav" role="tablist">
-    <button class="step-btn active" onclick="switchStage(1)" id="btn-stage-1">
-      <div class="btn-left">
-        <span class="btn-num">1</span>
-        <span class="btn-text">確定性規則層</span>
+    <!-- Chapter 2: 2.png -->
+    <article class="chapter reverse" id="step2">
+      <div class="chapter-copy">
+        <span class="chapter-badge">PART 02｜把厚重課本變薄的獨家系統</span>
+        <h2 class="chapter-title">
+          三階段紮實讀通，<br />連<em>半夜卡題</em>都有 AI 小白老師陪著解
+        </h2>
+        <p class="chapter-desc">
+          家長下班已經很累了，最怕晚上九點孩子拿著考卷問社會題，自己早就忘光光、想幫也幫不上忙。我們把最有效的學習路徑直接做成一套孩子能獨立執行的系統：
+        </p>
+        <ul class="point-list">
+          <li>
+            <span class="point-icon">1</span>
+            <span><strong>心智圖搭骨架：</strong>彩色視覺化整理，一頁看懂整章脈絡，不再像無頭蒼蠅死背文字。</span>
+          </li>
+          <li>
+            <span class="point-icon">2</span>
+            <span><strong>懶人包配口訣：</strong>精選高頻圖表與獨家聯想口訣，幫大腦建立長期記憶，考前翻五分鐘就能複習完。</span>
+          </li>
+          <li>
+            <span class="point-icon">3</span>
+            <span><strong>全國段考題＋AI 小白老師：</strong>寫題目卡關時<strong>手機一拍直接發問</strong>，隨時獲得詳解引導，問題不過夜，親子少吵架。</span>
+          </li>
+        </ul>
       </div>
-      <span class="btn-arrow">➔</span>
-    </button>
-    <button class="step-btn" onclick="switchStage(2)" id="btn-stage-2">
-      <div class="btn-left">
-        <span class="btn-num">2</span>
-        <span class="btn-text">機率性規律層</span>
+      <div class="chapter-media">
+        <div class="poster-frame" data-index="1">
+          <img src="2.png" alt="社會科三階段學習法：心智圖、懶人包、題本與AI小白老師全程學習輔助" loading="lazy" />
+          <span class="zoom-hint">🔍 點擊放大看細節</span>
+        </div>
       </div>
-      <span class="btn-arrow">➔</span>
-    </button>
-    <button class="step-btn" onclick="switchStage(3)" id="btn-stage-3">
-      <div class="btn-left">
-        <span class="btn-num">3</span>
-        <span class="btn-text">混沌意志層</span>
-      </div>
-      <span class="btn-arrow">✓</span>
-    </button>
-  </div>
+    </article>
 
-  <!-- 單一呈現卡片 (主展示區) -->
-  <div class="content-area">
+    <!-- Chapter 3: 3.png -->
+    <article class="chapter" id="step3">
+      <div class="chapter-copy">
+        <span class="chapter-badge">PART 03｜學員親筆手寫見證</span>
+        <h2 class="chapter-title">
+          從二模 B++ 衝到<em>會考 A++</em>：<br />改變的不只是分數，更是孩子的眼神
+        </h2>
+        <p class="chapter-desc">
+          不少家長會擔心：「我家小孩比較害羞、平常不愛發問，上線上直播課會不會跟不上？」這封來自學長姐的親筆信，正是給您最安心的答案。
+        </p>
+        <p class="chapter-desc">
+          當歷史、地理、公民三科透過邏輯思維不停穿插對應，孩子會第一次發現<strong>「原來社會科這麼好懂！」</strong>。從原本害怕上課，到自信踏進會考考場拿下最高等級 <strong>A++</strong>，這份靠自己贏回來的成就感，會連帶點燃其他科目的學習動力。
+        </p>
+        <div class="parent-quote">
+          <p>「讓原本害怕直播的孩子，笑著對爸媽說：『這題老師上課提過，我會！』」</p>
+        </div>
+      </div>
+      <div class="chapter-media">
+        <div class="poster-frame" data-index="2">
+          <img src="3.png" alt="學員真實見證：二模B++到會考A++手寫心得" loading="lazy" />
+          <span class="zoom-hint">🔍 點擊放大讀手寫信</span>
+        </div>
+      </div>
+    </article>
 
-    <!-- 第一層 -->
-    <div class="stage-card active" id="card-stage-1">
-      <div class="card-header">
-        <div class="main-step-number">1</div>
-        <div class="card-title">第一層：確定性規則層（Deterministic Code）</div>
+    <!-- Chapter 4: 4.png -->
+    <article class="chapter reverse" id="step4">
+      <div class="chapter-copy">
+        <span class="chapter-badge">PART 04｜2027 寒假＋下學期完整計畫</span>
+        <h2 class="chapter-title">
+          寒假是拉開差距的黃金期，<br />依孩子年級<em>精準選班</em>
+        </h2>
+        <p class="chapter-desc">
+          點選下方切換您孩子的年級，立刻看懂課程時數、完整教材與最划算的 <strong>LINE 官方轉帳專屬價</strong>：
+        </p>
+
+        <!-- 互動年級切換器 -->
+        <div class="grade-tabs" role="tablist">
+          <button class="grade-tab active" data-plan="g78" role="tab" aria-selected="true">國七・國八 段考班</button>
+          <button class="grade-tab" data-plan="g9" role="tab" aria-selected="false">國九 會考衝刺班</button>
+        </div>
+
+        <div class="plan-card" id="planCard">
+          <!-- 內容由 JS 動態渲染 -->
+        </div>
       </div>
-      <div class="purpose-box">
-        核心定位：狀態明確、邏輯封閉、有唯一標準答案的業務邏輯。追求毫秒級響應、近乎零算力成本、百分之百可重現。
+      <div class="chapter-media">
+        <div class="poster-frame" data-index="3">
+          <img src="4.png" alt="2027寒假+下學期國中社會科完整學習計畫與早鳥優惠價格" loading="lazy" />
+          <span class="zoom-hint">🔍 點擊放大看方案</span>
+        </div>
       </div>
-      <ul class="step-list">
-        <li><strong>適用領域本質：</strong> Kelly Workspace 產品規格料號校驗、海外基地（台灣/大陸/越南）生產排程狀態機切換、ERP 庫存扣減、aka-ilife 電商金流運算與資料表結構校驗。</li>
-        <li><strong>工程實現手段：</strong> 純程式碼實現（Python, TypeScript, SQL, 有限狀態機 FSM），構建全系統的高速主執行通道（Fast-Path Pipeline）。</li>
-        <li><strong>交付檢驗指標：</strong> 端對端延遲 &lt; 5ms，調用成本為 $0，零隨機幻覺。全鏈路單元測試覆蓋率需達 100%。</li>
-      </ul>
-      <div class="redline-alert">
-        <strong>嚴格紅線：</strong> 嚴禁拿大語言模型處理基礎數值精算、外銷報價公式與死板字串替換。凡有確定性演算法者，模型絕對不得介入。
+    </article>
+
+    <!-- Chapter 5: 5.png -->
+    <article class="chapter" id="step5">
+      <div class="chapter-copy">
+        <span class="chapter-badge">PART 05｜零後顧之憂的四重承諾</span>
+        <h2 class="chapter-title">
+          爸爸媽媽最擔心的 4 件事，<br />我們全都<em>提前幫您想好了</em>
+        </h2>
+        <p class="chapter-desc">
+          不用煩惱版本不合、不用擔心學校社團或補習撞期、更不用怕花錢只看一次就忘記。我們提供最完整的學習後盾：
+        </p>
+        <ul class="point-list">
+          <li>
+            <span class="point-icon">✓</span>
+            <span><strong>各版本皆適用：</strong>無論學校使用康軒、翰林、南一，核心考點全部涵蓋。</span>
+          </li>
+          <li>
+            <span class="point-icon">✓</span>
+            <span><strong>影片效期整整 1 年：</strong>段考前、模擬考前、忘記觀念隨時回來重看複習。</span>
+          </li>
+          <li>
+            <span class="point-icon">✓</span>
+            <span><strong>直播皆有完整回放：</strong>臨時生病、補習撞期或家庭出遊，隔天照樣輕鬆補課。</span>
+          </li>
+          <li>
+            <span class="point-icon">✓</span>
+            <span><strong>精美紙本教材寄送到府：</strong>12/28 起陸續寄出，免去家長自己印講義的麻煩。</span>
+          </li>
+        </ul>
       </div>
-      <div class="card-footer-tip">
-        本層交付成果：高內聚的確定性邏輯模組，為公隆集團核心營運系統提供最堅固、可預期且零成本的運行骨幹。
+      <div class="chapter-media">
+        <div class="poster-frame" data-index="4">
+          <img src="5.png" alt="安心購課放心學習：各版本皆適用、影片效期1年、直播皆有回放、紙本教材寄送與官方LINE QR Code" loading="lazy" />
+          <span class="zoom-hint">🔍 點擊放大掃描 QR Code</span>
+        </div>
       </div>
+    </article>
+
+    <!-- 結尾強轉換 CTA 卡片 -->
+    <section class="final-cta-box">
+      <h2>把握 <span>12/28 早鳥截止</span>，<br />免費把「寒訓課程＋AI 小白老師」一起帶回家</h2>
+      <p>
+        現在加入官方 LINE 詢問課程或預約報名，透過 LINE 官方轉帳再享額外折扣（最高現省超過 $3,000），讓孩子這個寒假就能穩穩超前部署！
+      </p>
+      <div class="cta-btn-group">
+        <a href="https://line.me/R/ti/p/@chiusociety" target="_blank" rel="noopener" class="btn-line-lg">
+          💬 立即加入官方 LINE 了解報名
+        </a>
+        <button type="button" class="btn-copy-id" id="copyLineBtn">
+          📋 複製 LINE ID：@chiusociety
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    邱小民社會｜教了你都會 ・ 2027 寒假＋下學期 國七・國八・國九專屬學習計畫
+  </footer>
+
+  <!-- 底部懸浮轉換列 -->
+  <div class="sticky-dock" role="region" aria-label="快速報名導覽">
+    <div class="dock-info">
+      <div class="dock-title">🔥 12/28 早鳥截止｜加贈寒訓＋AI 小白老師</div>
+      <div class="dock-sub">官方 LINE 轉帳最優惠・ID：@chiusociety</div>
     </div>
-
-    <!-- 第二層 -->
-    <div class="stage-card" id="card-stage-2">
-      <div class="card-header">
-        <div class="main-step-number">2</div>
-        <div class="card-title">第二層：機率性規律層（Probabilistic Engine / API）</div>
-      </div>
-      <div class="purpose-box">
-        核心定位：處理有跡可循但無固定死公式的場景。以嚴密的結構化契約將模糊語意收斂為系統可消費的確定資料。
-      </div>
-      <ul class="step-list">
-        <li><strong>適用領域本質：</strong> 歐美澳客戶非結構化詢價郵件意圖分類、Kelly Healthcare 醫療法規與文獻語意檢索、SmartX 智慧物聯網日誌異常模式探勘、跨語言技術文件自動初譯。</li>
-        <li><strong>工程實現手段：</strong> 串接前沿 LLM 與多模態模型，透過 MCP 協議封裝工具，嚴格實施 Few-shot 範例與 JSON Schema 強制型別校驗。</li>
-        <li><strong>交付檢驗指標：</strong> 7×24 高可用服務，以結構化輸出全面消弭隨機發散，每一筆模型調用的 Token 消耗具備精確度量與成本邊界。</li>
-      </ul>
-      <div class="redline-alert">
-        <strong>嚴格紅線：</strong> 模型端輸出永遠視為「未受信任之外部輸入（Untrusted Input）」，未經後端 Schema 驗證前，絕不允許直接寫入核心 CRM / ERP 資料庫。
-      </div>
-      <div class="card-footer-tip">
-        本層交付成果：標準化的語意處理慢軌管線（Slow-Path Pipeline），實現智慧理解與集團主庫安全邊界的物理隔離。
-      </div>
-    </div>
-
-    <!-- 第三層 -->
-    <div class="stage-card" id="card-stage-3">
-      <div class="card-header">
-        <div class="main-step-number">3</div>
-        <div class="card-title">第三層：混沌意志層（Human Governance & Judgment）</div>
-      </div>
-      <div class="purpose-box">
-        核心定位：海外戰略定價、醫療安規簽核、供應商重組、海外工廠產能重大調度等不存在標準演算法的關鍵領域。
-      </div>
-      <ul class="step-list">
-        <li><strong>適用領域本質：</strong> 面對充滿衝突與不確定性的外銷經營情境，演算法無法定義何為「絕對正確」，必須依賴實體人類主管的商業直覺與責任承擔。</li>
-        <li><strong>工程實現手段：</strong> 導入半人馬（Centaur）架構，在系統關鍵交易節點設計不可跳過的 Human-in-the-loop 斷點與雙向授權閘道。</li>
-        <li><strong>交付檢驗指標：</strong> 系統負責窮舉與推導多套情境的邊際衝擊與成本試算，最終裁量權與商業責任牢牢鎖定在各事業部負責人手中。</li>
-      </ul>
-      <div class="redline-alert">
-        <strong>嚴格紅線：</strong> 涉及巨額採購劃撥、海外專利合約重大簽署或不可逆系統清算，絕對禁止授予 AI 自主代理（Autonomous Agent）最終執行權限。
-      </div>
-      <div class="card-footer-tip">
-        本層交付成果：事業部主管與 AI 系統的協同簽核通道，明確劃定技術推導與商業法律決策的最終責任邊界。
-      </div>
-    </div>
-
-  </div>
-
-  <!-- 底部獨立串聯通道 -->
-  <div class="action-footer">
-    <a href="t.html" class="btn-link-course">
-      <span>📐 進入下一單元：公隆集團智慧供應鏈與 CRM/ERP 整合實務</span>
-      <span class="link-arrow">→</span>
+    <a href="https://line.me/R/ti/p/@chiusociety" target="_blank" rel="noopener" class="dock-btn">
+      加 LINE 諮詢
     </a>
   </div>
 
-</div>
+  <!-- 圖片全螢幕燈箱 -->
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+    <img src="" alt="放大檢視海報" class="lightbox-img" id="lbImg" />
+    <div class="lightbox-bar">
+      <button type="button" class="lb-btn" id="lbPrev">← 上一張</button>
+      <span class="lb-counter tabular" id="lbCounter">1 / 5</span>
+      <button type="button" class="lb-btn" id="lbNext">下一張 →</button>
+      <button type="button" class="lb-btn" id="lbClose">✕ 關閉</button>
+    </div>
+  </div>
 
-<!-- 全螢幕燈箱：無叉叉，點擊螢幕任意處立即縮小 -->
-<div id="imageLightbox" class="lightbox-modal" onclick="forceCloseLightbox()" title="點擊任意處立即縮小">
-  <img id="lightboxImg" class="lightbox-content" src="" alt="架構圖高解析度放大檢視">
-</div>
+  <div class="toast" id="toast">已複製 @chiusociety，請直接貼上 LINE 加入好友！</div>
 
-<script>
-  let currentStage = 1;
-  const totalStages = 3;
+  <script>
+    // 1. 圖片清單與找不到檔案時的友善提示
+    const images = ['1.png', '2.png', '3.png', '4.png', '5.png'];
+    document.querySelectorAll('.poster-frame img').forEach((img, idx) => {
+      img.addEventListener('error', () => {
+        const frame = img.parentElement;
+        frame.innerHTML = `
+          <div class="img-fallback">
+            <strong style="font-size:20px;margin-bottom:8px;">尚未偵測到 ${images[idx]}</strong>
+            <span style="font-size:14px;opacity:0.88;">請將第 ${idx + 1} 張圖片命名為 <b>${images[idx]}</b> 並與本網頁放在同一個資料夾</span>
+          </div>`;
+      });
+    });
 
-  function updateUI() {
-    for (let i = 1; i <= totalStages; i++) {
-      document.getElementById(`btn-stage-${i}`).classList.remove('active');
-      document.getElementById(`card-stage-${i}`).classList.remove('active');
-    }
-    document.getElementById(`btn-stage-${currentStage}`).classList.add('active');
-    document.getElementById(`card-stage-${currentStage}`).classList.add('active');
-  }
+    // 2. 頂部閱讀進度條 & 章節高亮
+    const progressBar = document.getElementById('progressBar');
+    const navPills = document.querySelectorAll('.nav-pill');
+    const chapters = document.querySelectorAll('.chapter');
 
-  function switchStage(stageNum) {
-    if (stageNum < 1 || stageNum > totalStages) return;
-    currentStage = stageNum;
-    updateUI();
-  }
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = percent + '%';
+    }, { passive: true });
 
-  function navigateStage(direction) {
-    const nextStage = currentStage + direction;
-    if (nextStage >= 1 && nextStage <= totalStages) {
-      currentStage = nextStage;
-      updateUI();
-    }
-  }
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          const id = entry.target.getAttribute('id');
+          navPills.forEach(pill => {
+            pill.classList.toggle('active', pill.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { threshold: 0.22 });
 
-  function openLightbox(src) {
-    const modal = document.getElementById('imageLightbox');
-    const img = document.getElementById('lightboxImg');
-    img.src = src;
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
+    chapters.forEach(ch => revealObserver.observe(ch));
 
-  function forceCloseLightbox() {
-    const modal = document.getElementById('imageLightbox');
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  window.addEventListener('keydown', (e) => {
-    const modal = document.getElementById('imageLightbox');
-    const isLightboxOpen = modal.classList.contains('active');
-
-    if (e.key === 'Escape' && isLightboxOpen) {
-      forceCloseLightbox();
-      return;
-    }
-
-    if (!isLightboxOpen) {
-      if (e.key === 'ArrowRight') {
-        navigateStage(1);
-      } else if (e.key === 'ArrowLeft') {
-        navigateStage(-1);
+    // 3. 12/28 早鳥即時倒數計時（台北時間 2026/12/28 23:59:59）
+    const deadline = new Date('2026-12-28T23:59:59+08:00').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = deadline - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '<span class="cd-box">早鳥優惠最後洽詢中</span>';
+        return;
       }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cd-d').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
     }
-  });
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
 
-  updateUI();
-</script>
+    // 4. 年級方案互動切換資料
+    const plans = {
+      g78: {
+        name: '國七・國八 全學期段考進度班',
+        date: '1/21 正式開課',
+        hours: '36 小時（錄播＋直播）',
+        items: '心智圖 ＋ 懶人包 ＋ 全國段考題本',
+        orig: '$10,200',
+        early: '$7,800',
+        lineDeal: '$7,410',
+        save: 'LINE 官方轉帳最高現省 $2,790'
+      },
+      g9: {
+        name: '國九 會考 100 天衝刺班',
+        date: '1/24 正式開課',
+        hours: '50 小時（錄播＋直播）',
+        items: '總複習寶典 ＋ 模考 12 回 ＋ 九下進度',
+        orig: '$12,500',
+        early: '$9,900',
+        lineDeal: '$9,405',
+        save: 'LINE 官方轉帳最高現省 $3,095'
+      }
+    };
 
+    const planCard = document.getElementById('planCard');
+    function renderPlan(key) {
+      const p = plans[key];
+      planCard.innerHTML = `
+        <div class="plan-head">
+          <div class="plan-name">${p.name}</div>
+          <span class="plan-date">${p.date}</span>
+        </div>
+        <div style="font-size:14.5px;color:var(--ink-secondary);margin-bottom:4px;">
+          📌 <strong>${p.hours}</strong><br />
+          📚 隨課附贈：${p.items}
+        </div>
+        <div class="plan-price-row tabular">
+          <span class="price-orig">原價 ${p.orig}</span>
+          <span class="price-early">早鳥 ${p.early}</span>
+        </div>
+        <div class="price-line-deal tabular">
+          ✨ LINE 官方轉帳特惠 <strong>${p.lineDeal}</strong>（${p.save}）
+        </div>
+        <div class="bonus-pill">
+          🎁 12/28 前報名加碼贈送：寒訓課程 ＋ AI 小白老師
+        </div>
+      `;
+    }
+    renderPlan('g78');
+
+    document.querySelectorAll('.grade-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.grade-tab').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderPlan(btn.dataset.plan);
+      });
+    });
+
+    // 5. 圖片全螢幕燈箱瀏覽（手機電腦皆可自由切換五張圖）
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCounter = document.getElementById('lbCounter');
+    let currentIndex = 0;
+
+    function openLightbox(idx) {
+      currentIndex = (idx + images.length) % images.length;
+      lbImg.src = images[currentIndex];
+      lbCounter.textContent = `${currentIndex + 1} / ${images.length}`;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.poster-frame').forEach(frame => {
+      frame.addEventListener('click', () => openLightbox(Number(frame.dataset.index)));
+    });
+
+    document.getElementById('lbPrev').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openLightbox(currentIndex - 1);
+    });
+    document.getElementById('lbNext').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openLightbox(currentIndex + 1);
+    });
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(currentIndex - 1);
+      if (e.key === 'ArrowRight') openLightbox(currentIndex + 1);
+    });
+
+    // 6. 一鍵複製官方 LINE ID
+    const toast = document.getElementById('toast');
+    document.getElementById('copyLineBtn').addEventListener('click', async () => {
+      const idText = '@chiusociety';
+      try {
+        await navigator.clipboard.writeText(idText);
+      } catch {
+        const temp = document.createElement('input');
+        temp.value = idText;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    });
+  </script>
 </body>
 </html>
