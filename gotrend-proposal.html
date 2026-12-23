@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>高創科技 AI 轉型與流程重塑顧問規劃書｜產銷人發財資全景藍圖 — 郭奕正</title>
+  <title>高創科技 AI 轉型與流程規劃書｜產銷人發財資藍圖 — 郭奕正</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,12 +44,16 @@
       -moz-osx-font-smoothing: grayscale;
       background-color: #F1F5F9;
       color: #0F172A;
-      font-size: 1.25rem; /* 20px Base for Executive / Projector Readability */
-      line-height: 1.75;
-      letter-spacing: 0.015em;
+      font-size: 1.25rem;
+      line-height: 1.72;
+      letter-spacing: 0.012em;
     }
-    h1, h2, h3, h4 {
+    h1, h2, h3, h4, h5 {
       letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    p, li {
+      text-wrap: pretty;
     }
 
     /* Ambient Cursor Aura on Main Viewport */
@@ -158,7 +162,7 @@
   <div class="lg:hidden bg-brand-navy text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-800 shrink-0 z-30">
     <div>
       <div class="text-xs font-mono text-sky-400 tracking-wider">GOTREND TECHNOLOGY｜高創科技</div>
-      <div class="text-lg font-semibold">產銷人發財資 AI 導入顧問規劃書</div>
+      <div class="text-lg font-semibold">產銷人發財資 AI 導入規劃書</div>
     </div>
     <button onclick="toggleSidebar()" class="px-4 py-2 rounded-lg bg-slate-800 text-sm font-medium border border-slate-700">
       章節導覽 ☰
@@ -184,7 +188,7 @@
       </div>
       <h1 class="text-2xl font-semibold text-white tracking-tight leading-snug mb-4">
         企業 AI 轉型顧問規劃書
-        <span class="block text-base font-normal text-sky-300 mt-1">產・銷・人・發・財・資 × 技術落地總結</span>
+        <span class="block text-base font-normal text-sky-300 mt-1">產・銷・人・發・財・資 × 技術總結</span>
       </h1>
 
       <!-- Author Badge -->
@@ -194,7 +198,7 @@
       </div>
     </div>
 
-    <!-- 8-Chapter Thesis Navigation List -->
+    <!-- 8-Chapter Navigation List -->
     <nav id="navList" class="flex-1 overflow-y-auto py-3 space-y-0.5">
       <!-- Populated by JS -->
     </nav>
@@ -212,10 +216,10 @@
         </span>
         <div>
           <h2 id="pageTitle" class="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
-            第一部分｜總覽：戰略摘要與核心結論
+            第一部分｜總覽：摘要與核心結論
           </h2>
           <p id="pageSubtitle" class="text-base font-normal text-slate-600 mt-0.5">
-            從高創現行組織配置出發，建構「只省事、不省人」且可持續放大的企業 AI 營運底座
+            依高創現行編制，建構「只省事、不省人」且可放大的企業 AI 營運底座
           </p>
         </div>
       </div>
@@ -251,64 +255,64 @@
         badge: 'PART 01',
         navTitle: '總覽｜摘要與核心結論',
         navSub: '三階段演進・三層分工・8崗位盤點',
-        title: '第一部分｜總覽：戰略摘要與核心結論',
-        subtitle: '從高創現行組織配置出發，建構「只省事、不省人」且可持續放大的企業 AI 營運底座'
+        title: '第一部分｜總覽：摘要與核心結論',
+        subtitle: '依高創現行編制，建構「只省事、不省人」且可放大的企業 AI 營運底座'
       },
       {
         code: '02',
         badge: 'PART 02',
         navTitle: '【產】生產製造與品質治理',
         navSub: '跨廠異常履歷・試產量產・QCDS',
-        title: '第二部分｜【產】生產製造與品質治理藍圖',
-        subtitle: '串聯中和總部、廣州天誠與廣西德川廠區之品質經驗沉澱，在零停線前提下強化良率追溯與客訴反應'
+        title: '第二部分｜【產】生產製造與品質治理',
+        subtitle: '串聯總部、廣州與廣西廠區品質經驗，零停線強化良率追溯與客訴反應'
       },
       {
         code: '03',
         badge: 'PART 03',
         navTitle: '【銷】業務通路與採購體驗',
         navSub: '5層業務減負・抗缺工代理・視覺型錄',
-        title: '第三部分｜【銷】業務開發、全球通路與採購前 UI/UX 藍圖',
-        subtitle: '打通從業務助理至全球業務主管的資訊斷點，並以現代化視覺型錄與選型體驗全面提升成交轉換'
+        title: '第三部分｜【銷】業務通路與採購前 UI/UX',
+        subtitle: '打通五層業務資訊斷點，以現代視覺型錄與選型體驗提升成交率'
       },
       {
         code: '04',
         badge: 'PART 04',
         navTitle: '【人】組織賦能與全員內訓',
         navSub: '0→1 部門內訓・確認覆核・留才磁吸',
-        title: '第四部分｜【人】全員原地升級、客製化內訓與留才藍圖',
-        subtitle: '破除單點導入孤島，透過串接既有習慣的部門客製內訓，在現行薪資結構下建立抗流動與高留任體質'
+        title: '第四部分｜【人】全員升級、客製內訓與留才',
+        subtitle: '破除單點孤島，以銜接習慣的部門內訓建立抗流動與高留任體質'
       },
       {
         code: '05',
         badge: 'PART 05',
         navTitle: '【發】研發創新與技術資產',
         navSub: '磁性×電源雙軌・知識庫・智財護欄',
-        title: '第五部分｜【發】雙軌研發協同與確定性技術知識底座',
-        subtitle: '釋放磁性元件與電源研發工程師之非核心文書工時，以嚴謹資安護欄守護核心磁路與電源設計資產'
+        title: '第五部分｜【發】雙軌研發與技術知識底座',
+        subtitle: '卸下磁性與電源研發文書負荷，以企業資安護欄守護核心設計資產'
       },
       {
         code: '06',
         badge: 'PART 06',
         navTitle: '【財】財務損益與成本防線',
         navSub: 'BOM成本波動・庫存現金流・全球P&L',
-        title: '第六部分｜【財】財務治理、BOM 成本預警與損益決策藍圖',
-        subtitle: '消除重複對帳與人工彙表負荷，結合鼎新 ERP 資料建構毛利防線與高階 P&L 決策儀表板'
+        title: '第六部分｜【財】財務治理與 BOM 成本預警',
+        subtitle: '減少重複對帳負荷，結合鼎新 ERP 建立毛利防線與 P&L 決策看板'
       },
       {
         code: '07',
         badge: 'PART 07',
         navTitle: '【資】資訊治理與架構落地',
         navSub: '鼎新外掛整合・權責邊界・推進路線',
-        title: '第七部分｜【資】資訊安全治理、IT 協同邊界與推進路線圖',
-        subtitle: '確立 AI 專案經理與系統開發團隊的清晰分工，以低入侵外掛架構與預算控管機制確保長期可控落地'
+        title: '第七部分｜【資】資訊治理、IT 協同與路線圖',
+        subtitle: '釐清 AI PM 與 IT 權責邊界，以低入侵外掛架構與預算上限穩健落地'
       },
       {
         code: '08',
         badge: 'PART 08',
         navTitle: '技術總結｜Gemini Minis',
         navSub: '7×24 執行者・人工終審・明年商轉',
-        title: '第八部分｜技術落地總結：Gemini Minis 企業級 7×24 數位助理架構',
-        subtitle: 'AI 專責高效率執行、同仁把關絕對正確性——以企業資安隔離與明年商轉藍圖，消滅冗餘工時並提升產出品質'
+        title: '第八部分｜技術總結：Gemini Minis 助理架構',
+        subtitle: 'AI 高效執行、同仁確認絕對正確性——企業隔離並預計明年全球商轉'
       }
     ];
 
@@ -412,50 +416,50 @@
         {
           role: '業務助理',
           dim: '銷・人',
-          agentTask: '規格與常規價格初查、鼎新 ERP 既有表單彙整、新客戶建檔、規格書調閱、定期銷售報表初稿',
+          agentTask: '規格與價格初查、鼎新 ERP 表單彙整、新客戶建檔、規格書調閱、定期銷售報表初稿',
           humanTask: '客戶關係維繫、出口異常把關、實體送樣協調、跨部門彈性支援'
         },
         {
           role: '內勤業務專員',
           dim: '銷',
-          agentTask: '標準報價單初稿生成、產品規格快速檢索、新品規格摘要整理、銷售文件分類歸檔',
-          humanTask: '電話即時協商、出貨急單調度、客製價格與交期彈性判斷'
+          agentTask: '標準報價單初稿、產品規格檢索、新品規格摘要、銷售文件歸檔',
+          humanTask: '電話即時協商、出貨急單調度、客製價格與交期判斷'
         },
         {
           role: '國內業務專員',
           dim: '銷・財',
-          agentTask: '拜訪前客戶與產業情資彙整、視覺化產品提案包組裝、應收帳款到期追蹤提醒',
-          humanTask: '實地拜訪客戶與經銷商、開拓新案、商務談判與成交收款'
+          agentTask: '拜訪前客戶情資彙整、視覺提案包組裝、應收帳款到期提醒',
+          humanTask: '實地拜訪客戶與經銷商、開拓新案、商務談判與收款'
         },
         {
           role: '全球業務管理主管',
           dim: '銷・財',
-          agentTask: '跨區銷售／庫存／P&L 報表自動整併、海外競品與原物料動態週報、CRM 異常預警',
-          humanTask: '制定全球通路與定價策略、跨國重點談判、向總經理提出經營決策建議'
+          agentTask: '跨區銷售／庫存／P&L 報表整併、競品與原料週報、CRM 異常預警',
+          humanTask: '全球通路與定價策略、跨國重點談判、向總經理提報經營建議'
         },
         {
           role: 'FAE 工程師',
           dim: '銷・發・產',
-          agentTask: '歷史不良品案例比對、技術手冊與應用指南初稿、規格書替代型號檢索',
-          humanTask: '客戶端實地除錯、推動關鍵 Design-in、複雜客訴定責與專業技術溝通'
+          agentTask: '歷史不良案例比對、技術手冊與應用指南初稿、替代型號檢索',
+          humanTask: '客戶端實地除錯、推動關鍵 Design-in、客訴定責與技術溝通'
         },
         {
           role: '磁性元件研發',
           dim: '發・產・財',
-          agentTask: '高頻大電流與新材料文獻追蹤、實驗數據格式化初篩、BOM 材料變動對照、研發知識庫維護',
-          humanTask: '磁路創新設計、電磁模擬判讀、核心材料定案、跨廠試產與量產驗證'
+          agentTask: '高頻大電流與新材料文獻追蹤、實驗數據整理、BOM 成本對照、知識庫維護',
+          humanTask: '磁路創新設計、電磁模擬判讀、核心材料定案、跨廠試產量產驗證'
         },
         {
           role: '電源研發工程師',
           dim: '發',
-          agentTask: '電源 IC 規格對照整理、安規條文檢索、電路板測試結果報告初稿化',
-          humanTask: '核心電壓與升降壓線路設計、PCB 實測除錯、安規驗證最終拍板'
+          agentTask: '電源 IC 規格對照、安規條文檢索、電路板測試報告初稿',
+          humanTask: '核心電壓與升降壓設計、PCB 實測除錯、安規驗證拍板'
         },
         {
           role: '系統開發工程師',
           dim: '資',
-          agentTask: '輔助程式編寫與測試腳本、ERP／BI／SQL 異常日誌初篩、技術與操作文件整理',
-          humanTask: 'BPM／APP 核心維護、鼎新與資料庫權限管理、資安架構與主機穩定維運'
+          agentTask: '程式與測試腳本輔助、ERP／BI／SQL 異常日誌初篩、技術文件整理',
+          humanTask: 'BPM／APP 核心維護、鼎新與資料庫權限管理、主機資安維運'
         }
       ];
 
@@ -464,42 +468,40 @@
         <div class="bg-gradient-to-r from-brand-navy via-slate-900 to-brand-blue text-white rounded-2xl p-7 sm:p-8 shadow-lg border border-slate-700/80 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="px-3 py-1 text-xs font-mono font-semibold uppercase tracking-widest bg-sky-500/20 text-sky-300 border border-sky-400/40 rounded">
-              EXECUTIVE ABSTRACT &amp; CONCLUSION｜摘要結合核心結論
+              EXECUTIVE ABSTRACT &amp; CONCLUSION｜摘要與核心結論
             </span>
             <span class="text-sm font-mono text-emerald-300">對齊高創文化：敬天愛人・QCDS・每天進一步</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug">
-            企業導入 AI 真正的成敗，不在採購了多少軟體，而在能否將「單點工具」轉化為「全員日常集體能力」。
+            企業導入 AI 的成敗，不在採購多少軟體，而在能否轉化為「全員日常集體能力」。
           </h3>
           <p class="text-xl font-normal text-slate-100 leading-relaxed">
-            盤點高創科技現行組織布局與業務升級方向——從中和總部研發與制度化全球業務體系（CRM／P&amp;L），到廣州天誠與廣西德川自動化製造基地，產品線更已跨越單一元件邁向高頻、大電流（&gt;100A／VR14）與車用電源系統方案——本規劃書之核心結論：<strong class="font-semibold text-sky-300 underline decoration-sky-400 underline-offset-4">高創需要的並非獨立於各部門之外的單點文案人員，而是一套「先清除歷史行政冗餘、再客製專屬內部系統、最終重塑外部客戶採購前 UI/UX」的三階段架構治理藍圖，並由企業級數位助理技術提供長期穩定支撐。</strong>
+            盤點高創科技現行組織與升級方向——從中和總部研發與全球業務體系（CRM／P&amp;L），到廣州天誠與廣西德川自動化廠區，產品更已邁向高頻、大電流（&gt;100A／VR14）與車用電源方案——本規劃書結論明確：<strong class="font-semibold text-sky-300 underline decoration-sky-400 underline-offset-4">高創需要的並非單點文案人員，而是一套「先除歷史行政冗餘、再建專屬內部系統、終極升級採購前 UI/UX」的三階段架構，並以企業級數位助理穩定落地。</strong>
           </p>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             <div class="bg-slate-900/75 border border-slate-700/80 rounded-xl p-4">
               <div class="text-xs font-mono text-sky-400 mb-1">CORE PRINCIPLE 01</div>
               <div class="text-lg font-semibold text-white">只省事，不省人</div>
-              <div class="text-base text-slate-300 mt-1">不以縮編為前提、不引發組織對立；卸下重複行政負荷後，同步改善高流動與無效加班問題。</div>
+              <div class="text-base text-slate-300 mt-1">不縮編、不引發對立；卸下重複行政後，同步改善高流動與無效加班。</div>
             </div>
             <div class="bg-slate-900/75 border border-slate-700/80 rounded-xl p-4">
               <div class="text-xs font-mono text-teal-400 mb-1">CORE PRINCIPLE 02</div>
               <div class="text-lg font-semibold text-white">由「執行」轉為「確認覆核」</div>
-              <div class="text-base text-slate-300 mt-1">將標準化、重複性、可驗證任務移交數位代理，完整保留資深同仁專業經驗與最終品質把關權。</div>
+              <div class="text-base text-slate-300 mt-1">標準化、重複性、可驗證任務交給數位代理，保留資深同仁經驗與把關權。</div>
             </div>
             <div class="bg-slate-900/75 border border-slate-700/80 rounded-xl p-4">
               <div class="text-xs font-mono text-emerald-400 mb-1">CORE PRINCIPLE 03</div>
               <div class="text-lg font-semibold text-white">同薪資下強化招募優勢</div>
-              <div class="text-base text-slate-300 mt-1">減少繁瑣文書與非必要加班，直接提升高創在現行薪資結構下的應徵吸引力與長期留任率。</div>
+              <div class="text-base text-slate-300 mt-1">減少繁瑣文書與加班，在既有薪資結構下提升應徵吸引力與長期留任。</div>
             </div>
           </div>
         </div>
 
         <!-- SECTION 2: THREE-PHASE VALUE EVOLUTION -->
         <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-            <div>
-              <span class="section-pill bg-blue-100 text-brand-blue">ZONE 01｜THREE-STAGE STRATEGY</span>
-              <h3 class="text-2xl font-semibold text-slate-900 mt-1">三階段價值演進藍圖：流程精實減負、專屬系統深化、外部體驗升級</h3>
-            </div>
+          <div class="px-1">
+            <span class="section-pill bg-blue-100 text-brand-blue">ZONE 01｜THREE-STAGE STRATEGY</span>
+            <h3 class="text-2xl font-semibold text-slate-900 mt-1">三階段演進藍圖：流程減負、系統深化、外部體驗升級</h3>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 interactive-grid">
@@ -509,13 +511,13 @@
                   <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-blue-100 text-brand-blue rounded">第一階段｜優先導入</span>
                   <span class="text-sm font-mono font-semibold text-slate-500">流程精實・消除冗餘</span>
                 </div>
-                <h4 class="text-2xl font-semibold text-slate-900 mb-3">清除六大部門重複性行政作業</h4>
+                <h4 class="text-2xl font-semibold text-slate-900 mb-3">清除六部門重複行政作業</h4>
                 <p class="text-lg font-normal text-slate-700 leading-relaxed">
-                  優先盤點產、銷、人、發、財、資各部門中重複性、低效率、無產值，以及因歷史沿革遺留之冗餘行政文件。導入企業級數位助理承接標準作業，並透過<strong class="font-semibold text-slate-900">部門客製化 0→1 內訓</strong>讓同仁平穩移交、原地升級。
+                  優先盤點產、銷、人、發、財、資中重複、無產值與歷史遺留的行政文件；導入數位助理承接標準作業，搭配<strong class="font-semibold text-slate-900">部門 0→1 客製內訓</strong>讓同仁平穩移交、原地升級。
                 </p>
               </div>
               <div class="mt-5 pt-4 border-t border-slate-200 text-base font-semibold text-brand-blue">
-                經營成果：釋放核心工時、降低人員流動斷鏈風險
+                成果：釋放核心工時、降低流動斷鏈
               </div>
             </div>
 
@@ -525,29 +527,29 @@
                   <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-teal-100 text-teal-900 rounded">第二階段｜深化處理</span>
                   <span class="text-sm font-mono font-semibold text-slate-500">系統深化・專屬開發</span>
                 </div>
-                <h4 class="text-2xl font-semibold text-slate-900 mb-3">獨立建置貼合現場之客製化系統</h4>
+                <h4 class="text-2xl font-semibold text-slate-900 mb-3">建置現場專屬客製系統</h4>
                 <p class="text-lg font-normal text-slate-700 leading-relaxed">
-                  在梳理清核心痛點後，針對既有傳統系統（如鼎新 ERP）涵蓋不足或操作繁複之現場缺口，規劃並獨立開發<strong class="font-semibold text-slate-900">契合高創實務流程的輕量客製化操作系統</strong>（如選型報價支援、跨廠異常履歷、毛利預警看板），不受限於套裝軟體框架。
+                  針對既有系統（如鼎新 ERP）涵蓋不足或操作繁瑣的現場缺口，開發<strong class="font-semibold text-slate-900">貼合高創流程的輕量客製系統</strong>（選型報價、跨廠品質履歷、毛利預警看板），不遷就套裝框架。
                 </p>
               </div>
               <div class="mt-5 pt-4 border-t border-slate-200 text-base font-semibold text-brand-teal">
-                經營成果：以精實成本建立高契合度之內部數位營運底座
+                成果：精實成本建立專屬數位底座
               </div>
             </div>
 
             <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-slate-900 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-3">
-                  <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-slate-200 text-slate-800 rounded">第三階段｜全面外拓</span>
+                  <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-slate-200 text-slate-800 rounded">第三階段｜對外延伸</span>
                   <span class="text-sm font-mono font-semibold text-slate-500">體驗升級・商務轉換</span>
                 </div>
-                <h4 class="text-2xl font-semibold text-slate-900 mb-3">重塑外部客戶採購前 UI/UX 體驗</h4>
+                <h4 class="text-2xl font-semibold text-slate-900 mb-3">升級客戶採購前 UI/UX</h4>
                 <p class="text-lg font-normal text-slate-700 leading-relaxed">
-                  將內部沉澱完成之「確定性產品知識庫」對外延伸，建構現代化、視覺化且結構清晰的數位型錄與選型體驗，使全球客戶於<strong class="font-semibold text-slate-900">完成採購前即能直觀掌握高創元件的精密優勢</strong>。資訊越清晰，成交機率越高。
+                  將內部沉澱的「確定性產品知識庫」向外延伸，打造現代視覺型錄與選型介面，讓全球客戶於<strong class="font-semibold text-slate-900">採購前即直觀看見高創元件優勢</strong>；資訊越清晰，成交機率越高。
                 </p>
               </div>
               <div class="mt-5 pt-4 border-t border-slate-200 text-base font-semibold text-slate-900">
-                經營成果：將製造技術優勢直接轉化為詢價與成交轉換率
+                成果：技術優勢轉化為詢價與成交
               </div>
             </div>
           </div>
@@ -557,32 +559,32 @@
         <div class="space-y-4">
           <div class="px-1">
             <span class="section-pill bg-teal-100 text-teal-900">ZONE 02｜OPERATING ARCHITECTURE</span>
-            <h3 class="text-2xl font-semibold text-slate-900 mt-1">三層分工治理模型 × 全員 0→1 客製內訓核心機制</h3>
+            <h3 class="text-2xl font-semibold text-slate-900 mt-1">三層分工模型 × 全員 0→1 客製內訓機制</h3>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 interactive-grid">
             <div class="lg:col-span-7 interactive-card rounded-2xl p-6 space-y-4">
-              <h4 class="text-xl font-semibold text-slate-900 border-b border-slate-200 pb-3">公司運作三層分工架構（確立邊界、確保資訊正確性）</h4>
+              <h4 class="text-xl font-semibold text-slate-900 border-b border-slate-200 pb-3">三層分工架構（確立邊界、確保正確性）</h4>
               <div class="space-y-4">
                 <div class="flex items-start gap-3.5">
                   <span class="px-2.5 py-1 bg-brand-navy text-white font-mono text-sm font-semibold rounded mt-0.5 shrink-0">L1</span>
                   <div>
-                    <strong class="text-lg font-semibold text-brand-blue">確定性資產層（單一真實來源）：</strong>
-                    <span class="text-lg text-slate-700">優先建立受控管之「產品規格知識庫」與「現代化視覺型錄」，對內加速業務訓練與知識傳承，對外提供清晰的產品展示載體，確保 AI 輸出皆有所本、不產生規格偏差。</span>
+                    <strong class="text-lg font-semibold text-brand-blue">確定性資產層（單一來源）：</strong>
+                    <span class="text-lg text-slate-700">先建立受控管之「產品知識庫」與「現代視覺型錄」，對內加速訓練傳承，對外清楚展示規格，確保 AI 輸出有所本、零規格偏差。</span>
                   </div>
                 </div>
                 <div class="flex items-start gap-3.5">
                   <span class="px-2.5 py-1 bg-brand-blue text-white font-mono text-sm font-semibold rounded mt-0.5 shrink-0">L2</span>
                   <div>
-                    <strong class="text-lg font-semibold text-brand-blue">AI 數位代理協作層（抗流動營運底盤）：</strong>
-                    <span class="text-lg text-slate-700">針對全公司現有職位逐項拆解，凡屬「標準化、重複性、可驗證性」之任務交由 7×24 數位代理承接。人員在位時大幅減輕負荷，遇人員異動或招募空窗期時仍可穩定維持基礎運作。</span>
+                    <strong class="text-lg font-semibold text-brand-blue">數位代理協作層（抗流動底盤）：</strong>
+                    <span class="text-lg text-slate-700">盤點現有職位，將「標準化、重複性、可驗證」任務交給 7×24 數位代理。人員在位時減壓，遇異動或空窗期仍能穩住基礎營運。</span>
                   </div>
                 </div>
                 <div class="flex items-start gap-3.5">
                   <span class="px-2.5 py-1 bg-brand-teal text-white font-mono text-sm font-semibold rounded mt-0.5 shrink-0">L3</span>
                   <div>
-                    <strong class="text-lg font-semibold text-brand-teal">人類高價值專注層（非人不可之專業判斷）：</strong>
-                    <span class="text-lg text-slate-700">將客戶信任維繫、商務談判、磁路與電源研發創新、現場除錯與最終簽核完整保留予同仁，使人力資源集中投入於最具不可替代性的核心價值活動。</span>
+                    <strong class="text-lg font-semibold text-brand-teal">人類專注層（非人不可）：</strong>
+                    <span class="text-lg text-slate-700">客戶維繫、商務談判、磁路與電源創新、現場除錯與最終簽核全數保留予同仁，讓薪資預算集中於不可替代的核心價值。</span>
                   </div>
                 </div>
               </div>
@@ -590,17 +592,17 @@
 
             <div class="lg:col-span-5 interactive-card teal-accent rounded-2xl p-6 bg-teal-50/40 flex flex-col justify-between">
               <div>
-                <span class="px-2.5 py-0.5 text-xs font-mono font-semibold bg-brand-teal text-white rounded">CRITICAL MECHANISM｜導入成敗關鍵</span>
-                <h4 class="text-xl font-semibold text-slate-900 mt-3 mb-3">為何須由專職 AI PM 推動「0→1 部門客製內訓」？</h4>
+                <span class="px-2.5 py-0.5 text-xs font-mono font-semibold bg-brand-teal text-white rounded">CRITICAL MECHANISM｜導入關鍵</span>
+                <h4 class="text-xl font-semibold text-slate-900 mt-3 mb-3">為何須由專職 PM 推動 0→1 內訓？</h4>
                 <p class="text-lg text-slate-700 leading-relaxed mb-3">
-                  新技術無法脫離組織運作自行產生效益。若僅配置一位專責人員而各部門同仁仍沿用過往作業習慣，技術導入將止步於局部孤島。
+                  新技術不會自行產生效益。若僅聘一位 AI 人員而各部門仍沿用舊習，導入只會淪為局部孤島。
                 </p>
                 <p class="text-lg text-slate-700 leading-relaxed">
-                  本職位最關鍵之執行節點，在於<strong class="font-semibold text-slate-900">深入六大部門、銜接同仁既有作業習慣</strong>，設計專屬人機協作企業內訓，陪伴每位同仁完成「0→1 移交標準業務、角色轉為確認覆核」。<strong class="font-semibold text-brand-teal">組織覆蓋範圍越廣、日常使用頻率越高，整體營運效能提升越為顯著。</strong>
+                  關鍵在於<strong class="font-semibold text-slate-900">銜接各部門既有習慣</strong>設計專屬內訓，陪伴同仁完成「0→1 移交重複任務、轉為確認覆核」。<strong class="font-semibold text-brand-teal">覆蓋越廣、使用越高頻，整體效能放大越明顯。</strong>
                 </p>
               </div>
               <div class="mt-4 pt-3 border-t border-teal-200 text-sm font-mono font-semibold text-teal-900">
-                效益邏輯：組織實質效能 ＝ 部門覆蓋率 × 日常高頻穩定應用
+                效益公式：部門覆蓋率 × 日常高頻穩定應用
               </div>
             </div>
           </div>
@@ -611,9 +613,9 @@
           <div class="flex flex-wrap items-center justify-between gap-2 px-1">
             <div>
               <span class="section-pill bg-slate-200 text-slate-800">ZONE 03｜8-ROLE ORGANIZATION AUDIT</span>
-              <h3 class="text-2xl font-semibold text-slate-900 mt-1">高創現行 8 項職位「人機分工」全景盤點</h3>
+              <h3 class="text-2xl font-semibold text-slate-900 mt-1">高創現行 8 項職位「人機分工」盤點</h3>
             </div>
-            <span class="text-sm font-mono text-slate-500">依據高創公開組織職缺逐項對齊（除本 AI PM 統籌職位外）</span>
+            <span class="text-sm font-mono text-slate-500">依高創公開職缺逐項對齊（除本 AI PM 統籌位外）</span>
           </div>
 
           <div class="bg-white border-2 border-slate-200 rounded-2xl overflow-hidden shadow-sm">
@@ -624,7 +626,7 @@
                     <th class="py-4 px-5 font-semibold w-48">現行職位</th>
                     <th class="py-4 px-4 font-semibold w-28 text-center">對應維度</th>
                     <th class="py-4 px-5 font-semibold">AI 數位代理承接（標準化・重複性・可驗證）</th>
-                    <th class="py-4 px-5 font-semibold">同仁專注保留（確認覆核・非人不可高價值）</th>
+                    <th class="py-4 px-5 font-semibold">同仁專注保留（確認覆核・非人不可）</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-200 text-base">
@@ -653,11 +655,11 @@
             <span class="text-xs font-mono text-slate-400">保守口徑估算・實質指標待入職基線校正</span>
           </div>
           <p class="text-xl text-slate-200 leading-relaxed">
-            以高創約 200 人組織規模為基準，首階段聚焦業務、內勤、FAE、研發、品保與財會約 <strong class="text-white font-semibold">15～25 位核心窗口</strong>；即便透過數位代理承接與部門內訓，每人每週僅保守釋放 <strong class="text-sky-300 font-semibold">2～4 小時</strong>重複行政與資料彙整工時，全公司每月即可騰出 <strong class="text-emerald-300 font-semibold">約 120～400 小時高價值產能</strong>（相當於 0.7～2.3 位全職專業人力產出），尚未計入<strong class="text-white font-semibold">縮短報價回覆週期、降低人員流動交接斷層、強化研發資安防護與提升採購前 UI/UX 成交轉換率</strong>等長期複利價值。
+            以高創約 200 人規模為基準，首階段聚焦業務、內勤、FAE、研發、品保與財會約 <strong class="text-white font-semibold">15～25 位核心窗口</strong>；每人每週僅保守釋放 <strong class="text-sky-300 font-semibold">2～4 小時</strong>重複工時，全公司每月即可騰出 <strong class="text-emerald-300 font-semibold">約 120～400 小時高價值產能</strong>（相當於 0.7～2.3 位全職專業人力），尚未計入<strong class="text-white font-semibold">縮短報價週期、降低流動斷層、強化資安與提升採購前 UI/UX 轉換率</strong>等複利價值。
           </p>
           <div class="pt-3 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-3 text-base text-slate-300">
-            <span>第二至七章依序詳述【產、銷、人、發、財、資】分區規劃，第八章呈現 Gemini Minis 技術落地與人工終審品質保障機制。</span>
-            <span class="font-mono text-sky-300">請點選「下一章」進入第二部分 →</span>
+            <span>第二至七章詳述【產、銷、人、發、財、資】分區規劃，第八章呈現 Gemini Minis 技術落地與人工終審保障。</span>
+            <span class="font-mono text-sky-300">點選「下一章」進入第二部分 →</span>
           </div>
         </div>
       `;
@@ -677,10 +679,10 @@
             <span class="text-sm font-mono text-emerald-300">中和總部研發品保 × 廣州天誠 × 廣西德川自動化廠</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-2">
-            核心主張：不干預產線底層控制（零停線風險），優先將跨廠區品質異常與試產經驗沉澱為可檢索資產。
+            核心主張：不干預產線控制（零停線風險），先將跨廠品質異常與試產經驗沉澱為可檢索資產。
           </h3>
           <p class="text-xl text-slate-200 leading-relaxed">
-            對接高創「QCDS 優良供應商」核心理念，消弭試產轉量產之資訊斷層與品質異常彙整耗時，讓資深製造與品保經驗穩定留存於公司制度之中。
+            對接高創「QCDS 優良供應商」理念，消弭試產轉量產斷層與異常彙整耗時，讓資深製造與品保經驗留存於制度。
           </p>
         </div>
 
@@ -688,51 +690,51 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 interactive-grid">
           <div class="interactive-card rounded-2xl p-7">
             <span class="section-pill bg-blue-100 text-brand-blue mb-3">ZONE 01｜要做什麼（範疇與現況痛點）</span>
-            <h4 class="text-2xl font-semibold text-slate-900 mb-4">精簡跨廠品質文書負荷，建置異常履歷閉環</h4>
+            <h4 class="text-2xl font-semibold text-slate-900 mb-4">精簡跨廠品質文書，建置異常履歷</h4>
             <ul class="space-y-3.5 text-lg text-slate-700">
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">1.</span>
-                <span><strong class="font-semibold text-slate-900">品質異常與客訴文件減負：</strong>整合散落於電子郵件、PDF、試算表與 FAE 回報中之不良品分析紀錄，由數位代理自動分類並比對歷史案例，快速產出品質異常與改善分析報告初稿。</span>
+                <span><strong class="font-semibold text-slate-900">品質異常與客訴文書減負：</strong>整合信件、PDF、試算表與 FAE 不良品紀錄，由代理自動歸類比對歷史案例，快速產出異常改善初稿。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">2.</span>
-                <span><strong class="font-semibold text-slate-900">試產至量產（NPI）交接標準化：</strong>銜接磁性元件研發與製造基地（廣州天誠、廣西德川）之製程關鍵參數與良率注意事項，減少跨廠溝通落差與重複製表作業。</span>
+                <span><strong class="font-semibold text-slate-900">試產至量產（NPI）交接標準化：</strong>銜接研發與廣州天誠、廣西德川之製程參數與良率重點，減少跨廠溝通落差與重複製表。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">3.</span>
-                <span><strong class="font-semibold text-slate-900">例行生產與良率週月報自動整併：</strong>將重複性數據清洗與異常波動摘要交由標準化代理產出，使生管與品保主管能迅速聚焦異常根因。</span>
+                <span><strong class="font-semibold text-slate-900">生產與良率週月報自動整併：</strong>重複性數據清洗與異常波動摘要交由代理產出，生管與品保主管直接聚焦根因。</span>
               </li>
             </ul>
           </div>
 
           <div class="interactive-card teal-accent rounded-2xl p-7">
             <span class="section-pill bg-teal-100 text-teal-900 mb-3">ZONE 02｜為何要做（經營管理價值）</span>
-            <h4 class="text-2xl font-semibold text-slate-900 mb-4">車用與高階電源領域，品質反應時效直接影響續單率</h4>
+            <h4 class="text-2xl font-semibold text-slate-900 mb-4">高階應用市場，品質時效決定續單</h4>
             <ul class="space-y-3.5 text-lg text-slate-700">
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">1.</span>
-                <span><strong class="font-semibold text-slate-900">高階應用市場對品質追溯要求嚴格：</strong>高創切入車用電子、伺服器大電流（&gt;100A／VR14）與工控領域，客戶對異常追溯深度與回覆時效要求極高，回應越精準迅速越能鞏固大客戶信賴。</span>
+                <span><strong class="font-semibold text-slate-900">高階應用追溯要求嚴格：</strong>切入車用電子、伺服器大電流（&gt;100A／VR14）與工控後，客戶對追溯深度與回覆時效要求極高，回應越快越能穩住大客戶。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">2.</span>
-                <span><strong class="font-semibold text-slate-900">防範跨廠經驗隨人員異動流失：</strong>過往異常排除經驗多分散於資深人員個人紀錄或舊檔資料夾；若缺乏結構化留存，同類試產或製程異常容易重複發生，進而影響良率與毛利表現。</span>
+                <span><strong class="font-semibold text-slate-900">防範跨廠經驗隨異動流失：</strong>異常排除經驗若僅存於個人電腦，人員異動時同類不良極易重演，直接侵蝕良率與毛利。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">3.</span>
-                <span><strong class="font-semibold text-slate-900">貫通「產－發－銷」資訊反饋鏈：</strong>讓前線 FAE 蒐集之客戶端異常狀況，即時回流轉化為廠區檢核項目與下一代設計優化依據。</span>
+                <span><strong class="font-semibold text-slate-900">貫通「產－發－銷」反饋鏈：</strong>前線 FAE 蒐集的客戶端異常即時回流，轉化為廠區檢核項目與下一代設計防呆依據。</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <!-- ZONE 3: HOW (3-STAGE PATH + HUMAN/AI DIVISION) -->
+        <!-- ZONE 3: HOW (3-STAGE PATH) -->
         <div class="bg-white border-2 border-slate-200 rounded-2xl p-7 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
             <div>
-              <span class="section-pill bg-slate-200 text-slate-800">ZONE 03｜怎麼做（三階段落地路徑與邊界）</span>
-              <h4 class="text-2xl font-semibold text-slate-900 mt-1">外掛式治理原則：零產線風險、分階段深化</h4>
+              <span class="section-pill bg-slate-200 text-slate-800">ZONE 03｜怎麼做（三階段落地路徑）</span>
+              <h4 class="text-2xl font-semibold text-slate-900 mt-1">外掛式治理：零產線風險、分階段深化</h4>
             </div>
-            <span class="text-sm font-mono font-semibold text-brand-blue">聚焦管理架構與執行節點，確保流程穩健可控</span>
+            <span class="text-sm font-mono font-semibold text-brand-blue">聚焦管理架構與執行節點，流程穩健可控</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5 interactive-grid">
@@ -740,21 +742,21 @@
               <div class="text-xs font-mono font-semibold text-brand-blue mb-1">STAGE 1｜流程精實與內訓</div>
               <h5 class="text-xl font-semibold text-slate-900 mb-2">異常文書代理化＋品保覆核</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                盤點品保與生管現有歷史表單，在不更動機台與 MES 控制之前提下，由數位代理承接不良現象歸類、歷史對策檢索與改善報告初稿；並針對品保與製造窗口執行 0→1 內訓，同仁由繁瑣人工查檔轉為專業「確認覆核與簽核」。
+                不更動機台與 MES 控制，由代理承接不良歸類、歷史對策檢索與報告初稿；執行 0→1 內訓，同仁由人工查檔轉為專業「確認覆核與簽核」。
               </p>
             </div>
             <div class="interactive-card teal-accent rounded-xl p-5 bg-slate-50/70">
               <div class="text-xs font-mono font-semibold text-brand-teal mb-1">STAGE 2｜客製化內部系統</div>
-              <h5 class="text-xl font-semibold text-slate-900 mb-2">兩岸跨廠品質履歷檢索系統</h5>
+              <h5 class="text-xl font-semibold text-slate-900 mb-2">兩岸跨廠品質履歷系統</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                針對傳統 ERP 較難管理非結構化異常經驗之缺口，客製開發輕量級「跨廠試產與異常履歷系統」，使中和總部研發、廣州／廣西廠品保與 FAE 依權限分級即時查閱同一履歷，消除跨區資訊時間差。
+                補足傳統 ERP 難以管理非結構化經驗的缺口，建置輕量「跨廠試產與異常履歷系統」，讓總部研發、廣州／廣西品保與 FAE 分級共查。
               </p>
             </div>
             <div class="interactive-card rounded-xl p-5 bg-slate-50/70">
               <div class="text-xs font-mono font-semibold text-slate-700 mb-1">STAGE 3｜外部採購前 UI/UX</div>
-              <h5 class="text-xl font-semibold text-slate-900 mb-2">品質可靠度視覺信任憑證</h5>
+              <h5 class="text-xl font-semibold text-slate-900 mb-2">品質可靠度視覺憑證</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                將核准對外揭露之自動化品管流程、車用品質認證體系與可靠度測試標準，轉化為外部客戶採購前可直觀檢視之視覺化信任模組，降低大型客戶導入供應鏈之評估門檻。
+                將核准公開之自動化品管、車用認證體系與可靠度標準，轉化為外部客戶採購前可直觀檢視的視覺模組，降低大廠導入評估門檻。
               </p>
             </div>
           </div>
@@ -764,35 +766,35 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-7 bg-brand-navy text-white rounded-2xl p-6 space-y-3">
             <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-emerald-950 text-emerald-300 border border-emerald-700 rounded">
-              ZONE 04｜預計節省效益（製造業合理估算區間）
+              ZONE 04｜預計節省效益（合理估算區間）
             </span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
                 <div class="text-3xl font-mono font-semibold text-sky-300">30%～45%</div>
-                <div class="text-base font-semibold text-white mt-1">異常查證與報告彙整工時縮短</div>
-                <div class="text-sm text-slate-300 mt-1">縮短檢索歷史異常紀錄與彙整品質改善初稿之行政耗時。</div>
+                <div class="text-base font-semibold text-white mt-1">異常查證與報告工時縮短</div>
+                <div class="text-sm text-slate-300 mt-1">縮短檢索歷史紀錄與彙整改善初稿之行政耗時。</div>
               </div>
               <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
-                <div class="text-3xl font-mono font-semibold text-teal-300">顯著降低</div>
-                <div class="text-base font-semibold text-white mt-1">同類不良因斷層複發之風險</div>
-                <div class="text-sm text-slate-300 mt-1">跨廠試產防呆清單制度化，加速客戶端品質回覆週期。</div>
+                <div class="text-3xl font-mono font-semibold text-teal-300">風險降低</div>
+                <div class="text-base font-semibold text-white mt-1">同類不良複發風險下降</div>
+                <div class="text-sm text-slate-300 mt-1">跨廠試產防呆清單制度化，加速客戶品質回覆。</div>
               </div>
             </div>
             <p class="text-xs font-mono text-slate-400 pt-1">
-              * 註：以上為同規模製造業導入之合理估算區間，實質績效將於入職後依各廠區真實異常單量與工時基線盤點校準。
+              * 註：以上為同規模製造業導入估算，實質績效將於入職後依各廠區真實異常單量與工時基線校準。
             </p>
           </div>
 
           <div class="lg:col-span-5 bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-amber-600 text-white rounded">顧問治理護欄</span>
-              <h5 class="text-xl font-semibold text-amber-950 mt-3 mb-2">嚴守品質簽核與製程機密防線</h5>
+              <h5 class="text-xl font-semibold text-amber-950 mt-3 mb-2">嚴守品質簽核與製程防線</h5>
               <p class="text-base text-amber-950/90 leading-relaxed">
-                數位代理僅負責內部資料檢索、分類與報告初稿撰擬；<strong>所有對外客訴定責、良率承諾與製程參數變更，百分之百保留由品保與製造主管人工覆核簽放</strong>。廠區製程數據採分級權限隔離，絕不外流至未核准環境。
+                代理僅負責內部檢索與初稿撰擬；<strong>對外客訴定責、良率承諾與製程變更，100% 由品保與製造主管覆核簽放</strong>。廠區數據分級隔離，絕不外流。
               </p>
             </div>
             <div class="text-sm font-mono font-semibold text-amber-900 pt-3 border-t border-amber-200">
-              原則：零停線干擾 × 100% 主管終審簽核
+              原則：零停線干擾 × 100% 主管簽核
             </div>
           </div>
         </div>
@@ -810,63 +812,63 @@
             <span class="px-3 py-1 text-xs font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 rounded">
               DIMENSION 02｜SALES, CHANNELS &amp; PRE-PURCHASE UI/UX
             </span>
-            <span class="text-sm font-mono text-emerald-300">對應組織最核心資源配置：5 項業務與 FAE 職位協同</span>
+            <span class="text-sm font-mono text-emerald-300">對應組織最核心配置：5 項業務與 FAE 職位協同</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-2">
-            核心主張：對內以數位代理補強基層高流動結構斷層，對外以現代化視覺型錄與 UI/UX 全面提升成交機率。
+            核心主張：對內以數位代理補強基層高流動斷層，對外以視覺型錄與 UI/UX 提升成交機率。
           </h3>
           <p class="text-xl text-slate-200 leading-relaxed">
-            高創正同步建置從業務助理、內外勤、FAE 至全球業務管理主管的制度化商務體系；唯有打通跨層資訊流並升級採購前視覺體驗，方能使團隊擴編實質轉化為業績動能。
+            高創正建置從業務助理、內外勤、FAE 到全球業務主管的商務體系；打通資訊流並升級採購前體驗，才能將人力擴編轉化為業績。
           </p>
         </div>
 
         <!-- ZONE 1 & ZONE 2: WHAT & WHY -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 interactive-grid">
           <div class="interactive-card rounded-2xl p-7">
-            <span class="section-pill bg-blue-100 text-brand-blue mb-3">ZONE 01｜要做什麼（直擊商務體系核心瓶頸）</span>
-            <h4 class="text-2xl font-semibold text-slate-900 mb-4">消除五層人力資訊重複搬運，建構知識庫與視覺展示工具</h4>
+            <span class="section-pill bg-blue-100 text-brand-blue mb-3">ZONE 01｜要做什麼（直擊商務核心瓶頸）</span>
+            <h4 class="text-2xl font-semibold text-slate-900 mb-4">消除業務資訊搬運，建置知識與型錄</h4>
             <ul class="space-y-3.5 text-lg text-slate-700">
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">1.</span>
-                <span><strong class="font-semibold text-slate-900">化解基層高流動之營運痛點（以業務助理為首發標竿）：</strong>業務助理須具備 3 年資歷並熟稔鼎新 ERP，市場招募與留任難度偏高。將其 8 項職責中逾六成之標準化重複作業（規格價格初查、建檔追蹤、規格書調閱、定期銷售報表）交由數位代理承接，達成<strong class="text-brand-blue">「人員在任時減輕負荷穩定留任、遇空窗期由代理維持營運不中斷」</strong>。</span>
+                <span><strong class="font-semibold text-slate-900">化解基層高流動痛點（以業務助理為標竿）：</strong>該職位須 3 年經歷與鼎新 ERP 操作，留任不易。將其 8 項職責中逾六成標準作業（規格價格初查、建檔、規格書調閱、定期報表）交由代理承接，<strong class="text-brand-blue">在任時減壓留任、空窗時穩住營運</strong>。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">2.</span>
-                <span><strong class="font-semibold text-slate-900">建立「確定性產品知識庫」與 FAE 選型支援：</strong>結構化彙整全系列功率電感、濾波器與變壓器之電氣參數與應用優勢，讓內勤與新進業務於數分鐘內即可完成精準查詢與標準回覆初稿。</span>
+                <span><strong class="font-semibold text-slate-900">建立確定性產品知識庫與 FAE 選型支援：</strong>結構化彙整電感、濾波器與變壓器規格，讓內勤與新進業務數分鐘內產出標準回覆初稿。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">3.</span>
-                <span><strong class="font-semibold text-slate-900">建置現代化視覺化產品型錄與採購前 UI/UX：</strong>將每一款產品的精密規格、結構特色與核心價值重新視覺化呈現，成為業務拓展海內外客戶最具說服力的商務溝通載體。</span>
+                <span><strong class="font-semibold text-slate-900">打造現代視覺型錄與採購前 UI/UX：</strong>將產品精密規格與優勢視覺化，成為拓展海內外客戶最具說服力的商務載體。</span>
               </li>
             </ul>
           </div>
 
           <div class="interactive-card teal-accent rounded-2xl p-7">
-            <span class="section-pill bg-teal-100 text-teal-900 mb-3">ZONE 02｜為何要做（直接對應營收成長與轉換率）</span>
-            <h4 class="text-2xl font-semibold text-slate-900 mb-4">資訊越清晰、客戶評估摩擦越低，成交機率越高</h4>
+            <span class="section-pill bg-teal-100 text-teal-900 mb-3">ZONE 02｜為何要做（對應營收與轉換率）</span>
+            <h4 class="text-2xl font-semibold text-slate-900 mb-4">資訊越清晰、摩擦越低，成交率越高</h4>
             <ul class="space-y-3.5 text-lg text-slate-700">
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">1.</span>
-                <span><strong class="font-semibold text-slate-900">釋放高階業務與技術人才回歸商務現場：</strong>全球業務主管應聚焦通路定價與大客戶策略、外勤業務與 FAE 應專注客戶拜訪與 Design-in 推進，而非耗費大量工時於資料檢索與手工整併 CRM 及銷售報表。</span>
+                <span><strong class="font-semibold text-slate-900">釋放高階業務回歸商務現場：</strong>全球業務主管聚焦通路定價與大客策略，外勤與 FAE 專注拜訪與 Design-in，而非耗時檢索規格或手工拼表。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">2.</span>
-                <span><strong class="font-semibold text-slate-900">建立抗人員流動之營運韌性：</strong>當後勤支援具備 7×24 數位代理底盤後，即便未來訂單規模放大或面臨人員異動，前線報價、送樣與出口協作皆能維持穩定節奏。</span>
+                <span><strong class="font-semibold text-slate-900">建立抗流動之營運韌性：</strong>後勤具備 7×24 數位代理底盤後，未來訂單倍增或遇人員異動，前線報價、送樣與出口仍維持穩定。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">3.</span>
-                <span><strong class="font-semibold text-slate-900">B2B 採購前體驗已成決策關鍵：</strong>當客戶工程師與採購團隊評估供應商時，能提供最直觀、現代化且規格細節一目了然之展示介面，將顯著縮短審核時間並提升送樣與導入意願。</span>
+                <span><strong class="font-semibold text-slate-900">B2B 採購前體驗決定導入意願：</strong>客戶工程師與採購比選時，直觀現代、細節清晰的展示介面可顯著縮短審核期並加速送樣。</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <!-- ZONE 3: HOW (3-STAGE PATH + 5-ROLE COLLABORATION) -->
+        <!-- ZONE 3: HOW (3-STAGE PATH) -->
         <div class="bg-white border-2 border-slate-200 rounded-2xl p-7 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
             <div>
               <span class="section-pill bg-slate-200 text-slate-800">ZONE 03｜怎麼做（三階段落地路徑）</span>
-              <h4 class="text-2xl font-semibold text-slate-900 mt-1">先強化內部後勤協同，再全面升級外部客戶採購體驗</h4>
+              <h4 class="text-2xl font-semibold text-slate-900 mt-1">先強化內部協同，再升級外部採購體驗</h4>
             </div>
             <span class="text-sm font-mono font-semibold text-brand-blue">貫穿：業助 → 內勤 → 外勤 → FAE → 全球業務主管</span>
           </div>
@@ -874,23 +876,23 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5 interactive-grid">
             <div class="interactive-card rounded-xl p-5 bg-slate-50/70">
               <div class="text-xs font-mono font-semibold text-brand-blue mb-1">STAGE 1｜流程精實與內訓</div>
-              <h5 class="text-xl font-semibold text-slate-900 mb-2">業務線標準作業代理化＋0→1 內訓</h5>
+              <h5 class="text-xl font-semibold text-slate-900 mb-2">業務作業代理化＋0→1 內訓</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                優先導入數位代理承接規格查詢、常規報價初稿、多語言商務摘要與定期銷售報表整併；對業務與 FAE 實施銜接既有習慣的部門客製內訓，同仁由重複建檔轉為「報價與回覆確認覆核」，將心力留給客戶經營。
+                由代理承接規格查詢、常規報價初稿、多語摘要與銷售報表；對業務與 FAE 執行銜接習慣的內訓，同仁轉為「報價與回覆覆核」。
               </p>
             </div>
             <div class="interactive-card teal-accent rounded-xl p-5 bg-slate-50/70">
               <div class="text-xs font-mono font-semibold text-brand-teal mb-1">STAGE 2｜客製化內部系統</div>
-              <h5 class="text-xl font-semibold text-slate-900 mb-2">極速選型報價與送樣追蹤系統</h5>
+              <h5 class="text-xl font-semibold text-slate-900 mb-2">選型報價與送樣追蹤系統</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                針對既有鼎新 ERP 與人工表單不易即時聯動之缺口，客製開發「內部規格選型、送樣進度與 CRM 商機追蹤操作系統」，使內外勤與全球業務主管於單一介面即時掌握報價轉換狀態與客戶動態。
+                補足鼎新 ERP 與表單難以聯動之缺口，建置「內部規格選型、送樣與 CRM 商機系統」，讓業務團隊單一介面掌握轉換進度。
               </p>
             </div>
             <div class="interactive-card rounded-xl p-5 bg-slate-50/70">
               <div class="text-xs font-mono font-semibold text-slate-800 mb-1">STAGE 3｜外部採購前 UI/UX</div>
-              <h5 class="text-xl font-semibold text-slate-900 mb-2">現代化互動視覺型錄與選型平台</h5>
+              <h5 class="text-xl font-semibold text-slate-900 mb-2">現代視覺型錄與選型平台</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                將確定性產品知識庫對外轉化，建置先進、高對比、視覺化的現代互動型錄與選型體驗，清晰展現各系列電感、濾波器與變壓器之結構優勢與應用場景，讓全球客戶於採購前即充分認可高創專業格局。
+                將產品知識庫對外轉化為高對比互動型錄與選型平台，清晰展現元件結構優勢與應用場景，讓全球客戶於採購前即認可高創實力。
               </p>
             </div>
           </div>
@@ -905,35 +907,35 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
               <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
                 <div class="text-3xl font-mono font-semibold text-sky-300">40%～60%</div>
-                <div class="text-base font-semibold text-white mt-1">規格查詢與報表工時縮短</div>
-                <div class="text-sm text-slate-300 mt-1">顯著壓縮常規報價與定期銷售報表整併時間。</div>
+                <div class="text-base font-semibold text-white mt-1">查規與報表工時縮短</div>
+                <div class="text-sm text-slate-300 mt-1">壓縮常規報價與銷售報表整併時間。</div>
               </div>
               <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
                 <div class="text-3xl font-mono font-semibold text-teal-300">4～8 小時</div>
-                <div class="text-base font-semibold text-white mt-1">每週／人釋放高價值時間</div>
-                <div class="text-sm text-slate-300 mt-1">業務與 FAE 專注客戶開發與 Design-in 推進。</div>
+                <div class="text-base font-semibold text-white mt-1">每週釋放高價值時間</div>
+                <div class="text-sm text-slate-300 mt-1">業務與 FAE 重回開發與 Design-in。</div>
               </div>
               <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
                 <div class="text-3xl font-mono font-semibold text-emerald-300">0.7～1 缺</div>
-                <div class="text-base font-semibold text-white mt-1">基層重複作業抗缺工緩衝</div>
-                <div class="text-sm text-slate-300 mt-1">有效緩解高流動職缺壓力，維持營運持續性。</div>
+                <div class="text-base font-semibold text-white mt-1">基層重複抗缺工緩衝</div>
+                <div class="text-sm text-slate-300 mt-1">緩解高流動壓力，維持營運不中斷。</div>
               </div>
             </div>
             <p class="text-xs font-mono text-slate-400 pt-1">
-              * 註：實際工時節省與商機轉換提升幅度，將於入職後盤點現行報價筆數、送樣週期與業務量基線後定期追蹤驗證。
+              * 註：實際工時節省與轉換率提升，將於入職後依現行報價筆數與送樣週期基線追蹤驗證。
             </p>
           </div>
 
           <div class="lg:col-span-5 bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-amber-600 text-white rounded">顧問治理護欄</span>
-              <h5 class="text-xl font-semibold text-amber-950 mt-3 mb-2">對外報價底價與技術承諾雙重鎖定</h5>
+              <h5 class="text-xl font-semibold text-amber-950 mt-3 mb-2">報價底價與技術承諾雙鎖定</h5>
               <p class="text-base text-amber-950/90 leading-relaxed">
-                數位代理僅讀取經核准版本之確定性產品規格書，嚴禁生成未經確認之電氣參數；<strong>所有對外最終報價、價格折讓與交期承諾，必須經由業務人員或主管確認覆核後始得發出</strong>，兼顧效率與零錯報風險。
+                代理僅讀取核准版規格書，嚴禁生成未確認參數；<strong>所有對外報價、折讓與交期承諾，必經業務或主管覆核後方得發出</strong>，確保零錯報。
               </p>
             </div>
             <div class="text-sm font-mono font-semibold text-amber-900 pt-3 border-t border-amber-200">
-              原則：確定性知識庫驅動 × 業務人員終審發送
+              原則：確定性知識驅動 × 業務終審
             </div>
           </div>
         </div>
@@ -949,89 +951,89 @@
         <div class="bg-gradient-to-r from-brand-navy via-slate-900 to-brand-blue text-white rounded-2xl p-7 shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="px-3 py-1 text-xs font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 rounded">
-              DIMENSION 03｜HUMAN RESOURCES &amp; ORGANIZATIONAL ENABLEMENT
+              DIMENSION 03｜HUMAN RESOURCES &amp; ENABLEMENT
             </span>
-            <span class="text-sm font-mono text-emerald-300">呼應：敬天愛人・TALENT in Taiwan 人才永續・員工提案獎金</span>
+            <span class="text-sm font-mono text-emerald-300">呼應：敬天愛人・TALENT in Taiwan・員工提案獎金</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-2">
-            核心主張：破除單點孤島，以 0→1 部門客製化內訓實現「全員原地升級」，將減負轉化為招募與留才優勢。
+            核心主張：以 0→1 部門客製內訓實現「全員原地升級」，將減負轉化為招募與留才優勢。
           </h3>
           <p class="text-xl text-slate-200 leading-relaxed">
-            先進技術無法自然融入日常營運。唯有讓每位同仁在熟悉的工作脈絡中學會與數位代理協作，將重複勞動轉為「確認覆核」，方能在現行薪資架構下穩定留任並吸引優秀人才。
+            讓每位同仁在熟悉的工作流中與數位代理協作，將重複勞動轉為「確認覆核」，在現行薪資架構下穩住人才與忠誠度。
           </p>
         </div>
 
         <!-- ZONE 1 & ZONE 2: WHAT & WHY -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 interactive-grid">
           <div class="interactive-card rounded-2xl p-7">
-            <span class="section-pill bg-blue-100 text-brand-blue mb-3">ZONE 01｜要做什麼（全員賦能三大核心任務）</span>
-            <h4 class="text-2xl font-semibold text-slate-900 mb-4">從部門客製內訓到知識傳承，厚植企業集體 AI 能力</h4>
+            <span class="section-pill bg-blue-100 text-brand-blue mb-3">ZONE 01｜要做什麼（全員賦能核心任務）</span>
+            <h4 class="text-2xl font-semibold text-slate-900 mb-4">客製內訓與知識傳承，厚植集體能力</h4>
             <ul class="space-y-3.5 text-lg text-slate-700">
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">1.</span>
-                <span><strong class="font-semibold text-slate-900">規劃 0→1 部門客製化人機協作企業內訓：</strong>不採用脫離實務的通用課程，而是由 AI 專案經理依六大部門實際職責量身設計內訓，陪伴同仁將「標準化、重複性、可驗證」任務平順移交予數位代理。</span>
+                <span><strong class="font-semibold text-slate-900">0→1 部門客製人機協作內訓：</strong>依六大部門職責量身授課，陪伴同仁將「標準化、重複性、可驗證」任務平順移交代理。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">2.</span>
-                <span><strong class="font-semibold text-slate-900">確定性產品知識庫與新人評量自動化：</strong>將資深同仁累積之隱性經驗、產品規格與標準作業重點結構化，快速轉化為培訓教材與隨堂檢核題庫，大幅縮短新人學習曲線。</span>
+                <span><strong class="font-semibold text-slate-900">產品知識庫與新人評量自動化：</strong>將資深同仁隱性經驗與規格重點結構化，自動轉為培訓教材與測驗題庫，縮短新人上手期。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">3.</span>
-                <span><strong class="font-semibold text-slate-900">落實「只省事、不省人」之減負留任機制：</strong>消除無效行政作業與不必要加班，使在職同仁能將心力轉移至更具專業成就感的高價值支援任務。</span>
+                <span><strong class="font-semibold text-slate-900">落實「只省事、不省人」減負機制：</strong>消除無效行政與不必要加班，讓在職同仁轉向更具成就感的高價值支援。</span>
               </li>
             </ul>
           </div>
 
           <div class="interactive-card teal-accent rounded-2xl p-7">
-            <span class="section-pill bg-teal-100 text-teal-900 mb-3">ZONE 02｜為何要做（破解招募留任與轉型瓶頸）</span>
-            <h4 class="text-2xl font-semibold text-slate-900 mb-4">在既有薪資結構下建立差異化雇主競爭力</h4>
+            <span class="section-pill bg-teal-100 text-teal-900 mb-3">ZONE 02｜為何要做（破解招募留任瓶頸）</span>
+            <h4 class="text-2xl font-semibold text-slate-900 mb-4">既有薪資結構下，建立雇主競爭力</h4>
             <ul class="space-y-3.5 text-lg text-slate-700">
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">1.</span>
-                <span><strong class="font-semibold text-slate-900">全員使用頻率決定轉型投資報酬：</strong>若僅有單一專責人員操作新工具，公司整體產能難以產生質變；越廣泛且高頻率地讓全員穩定使用新協作流程，企業整體效益放大越為明顯。</span>
+                <span><strong class="font-semibold text-slate-900">全員使用頻率決定轉型回報：</strong>僅單一專責操作無法改變全局；越廣泛且高頻率讓全員穩定協作，組織產值躍升越顯著。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">2.</span>
-                <span><strong class="font-semibold text-slate-900">改善基層高流動與無效加班循環：</strong>在維持穩健薪資成本結構的前提下，透過數位代理分擔枯燥重複文書、減少無效加班，即能在<strong>相同待遇條件下，實質強化高創的招募吸引力與長期留任表現</strong>。</span>
+                <span><strong class="font-semibold text-slate-900">改善基層高流動與無效加班：</strong>維持穩健薪資結構同時卸下枯燥重複作業，即可在<strong>相同待遇下提升招募條件與長期留任</strong>。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">3.</span>
-                <span><strong class="font-semibold text-slate-900">體現「敬天愛人」與人才永續承諾：</strong>協助同仁自低產值重複勞動中升級，既消除員工對新技術產生職務替代疑慮，亦具體深化高創參與「TALENT, in Taiwan」之永續品牌形象。</span>
+                <span><strong class="font-semibold text-slate-900">實踐「敬天愛人」與人才永續：</strong>協助同仁原地升級、消除職務替代疑慮，具體深化高創「TALENT, in Taiwan」品牌形象。</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <!-- ZONE 3: HOW (3-STAGE PATH + 0->1 TRAINING DESIGN) -->
+        <!-- ZONE 3: HOW (3-STAGE PATH) -->
         <div class="bg-white border-2 border-slate-200 rounded-2xl p-7 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
             <div>
-              <span class="section-pill bg-slate-200 text-slate-800">ZONE 03｜怎麼做（三階段落地路徑與推動機制）</span>
-              <h4 class="text-2xl font-semibold text-slate-900 mt-1">銜接既有習慣導入新方法，結合「員工提案獎金」正向驅動</h4>
+              <span class="section-pill bg-slate-200 text-slate-800">ZONE 03｜怎麼做（三階段落地路徑）</span>
+              <h4 class="text-2xl font-semibold text-slate-900 mt-1">銜接既有習慣，結合「員工提案獎金」正向驅動</h4>
             </div>
-            <span class="text-sm font-mono font-semibold text-brand-blue">關鍵轉換：從第一線執行 → 專業確認覆核</span>
+            <span class="text-sm font-mono font-semibold text-brand-blue">關鍵轉換：第一線執行 → 專業確認覆核</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5 interactive-grid">
             <div class="interactive-card rounded-xl p-5 bg-slate-50/70">
               <div class="text-xs font-mono font-semibold text-brand-blue mb-1">STAGE 1｜銜接習慣之 0→1 內訓</div>
-              <h5 class="text-xl font-semibold text-slate-900 mb-2">依部門設計專屬協作工作坊</h5>
+              <h5 class="text-xl font-semibold text-slate-900 mb-2">依部門設計協作工作坊</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                教學規劃不要求同仁徹底改變既有習慣，而是直接「串接既有作業流程」，以各部門日常真實文件進行實作演練，使同仁訓後即可穩定移交重複任務，專注於專業判斷與確認覆核。
+                不要求推翻舊習，直接串接既有作業流程，以各部門每日真實文件實作，訓後隔日即可穩定移交重複任務、專注確認覆核。
               </p>
             </div>
             <div class="interactive-card teal-accent rounded-xl p-5 bg-slate-50/70">
-              <div class="text-xs font-mono font-semibold text-brand-teal mb-1">STAGE 2｜制度固著與專屬系統</div>
-              <h5 class="text-xl font-semibold text-slate-900 mb-2">部門種子制 × 內部微學習平台</h5>
+              <div class="text-xs font-mono font-semibold text-brand-teal mb-1">STAGE 2｜制度固著與學習系統</div>
+              <h5 class="text-xl font-semibold text-slate-900 mb-2">種子制 × 內部微學習平台</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                善用高創既有「員工提案獎金」制度，鼓勵各部門推舉 1～2 名種子窗口主動盤點無效行政流程；同步客製化建置內部輕量「產品知識庫與新人評量學習系統」，讓專業傳承制度化、不再過度仰賴個人口述。
+                結合高創「員工提案獎金」推舉部門種子發掘冗餘流程；同步建置輕量「知識庫與新人評量系統」，讓傳承不再僅靠口述。
               </p>
             </div>
             <div class="interactive-card rounded-xl p-5 bg-slate-50/70">
-              <div class="text-xs font-mono font-semibold text-slate-800 mb-1">STAGE 3｜外部人才與雇主品牌加乘</div>
-              <h5 class="text-xl font-semibold text-slate-900 mb-2">先進協作環境轉化雇主磁吸力</h5>
+              <div class="text-xs font-mono font-semibold text-slate-800 mb-1">STAGE 3｜外部雇主品牌加乘</div>
+              <h5 class="text-xl font-semibold text-slate-900 mb-2">先進環境強化雇主吸引力</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                當人機協作與現代數位工具成為高創日常標準，公司在招募市場與客戶端將呈現「深厚製造底蘊 × 現代先進管理」雙重優勢，在相同薪資區間內顯著提升優秀人才的應徵與留任意願。
+                當人機協作與數位工具成為日常，高創在招募市場呈現「深厚製造底蘊 × 先進管理」雙重優勢，同待遇下更易吸引好人才。
               </p>
             </div>
           </div>
@@ -1046,30 +1048,30 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
                 <div class="text-3xl font-mono font-semibold text-sky-300">50%～65%</div>
-                <div class="text-base font-semibold text-white mt-1">教材編撰與評量出題工時節省</div>
-                <div class="text-sm text-slate-300 mt-1">產品與作業文件快速轉化為標準化新人訓練與測驗題庫。</div>
+                <div class="text-base font-semibold text-white mt-1">教材與評量編撰省時</div>
+                <div class="text-sm text-slate-300 mt-1">產品與作業文件快速轉化為標準教材與測驗題庫。</div>
               </div>
               <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
                 <div class="text-3xl font-mono font-semibold text-teal-300">20%～35%</div>
-                <div class="text-base font-semibold text-white mt-1">新人熟悉產品與流程週期縮短</div>
-                <div class="text-sm text-slate-300 mt-1">同步減輕資深主管重複教學負擔，降低人員異動適應期。</div>
+                <div class="text-base font-semibold text-white mt-1">新人熟悉產品週期縮短</div>
+                <div class="text-sm text-slate-300 mt-1">減輕資深主管重複教學負擔，縮短交接適應期。</div>
               </div>
             </div>
             <p class="text-xs font-mono text-slate-400 pt-1">
-              * 註：實質導入成效將透過入職後之「部門內訓覆蓋率、每週工具活躍使用率與新人上手天數」建立量化基線追蹤。
+              * 註：成效將透過入職後之「部門內訓覆蓋率、每週活躍使用率與新人上手天數」量化追蹤。
             </p>
           </div>
 
           <div class="lg:col-span-5 bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-amber-600 text-white rounded">顧問治理護欄</span>
-              <h5 class="text-xl font-semibold text-amber-950 mt-3 mb-2">變革管理核心原則：凝聚共識，穩健推進</h5>
+              <h5 class="text-xl font-semibold text-amber-950 mt-3 mb-2">變革管理：凝聚共識，穩健推進</h5>
               <p class="text-base text-amber-950/90 leading-relaxed">
-                推動初期由經營層明確傳達<strong>「導入 AI 旨在協助同仁減輕重複負荷、避免無效加班，而非縮減編制」</strong>；並秉持「每天進一步」之穩健節奏分批導入，以首個受益部門之正向經驗帶動全公司主動參與。
+                初期明確宣示<strong>「導入 AI 旨在減輕重複負荷、避免無效加班，非縮減編制」</strong>；依「每天進一步」分批導入，由首個受益部門帶動全公司主動參與。
               </p>
             </div>
             <div class="text-sm font-mono font-semibold text-amber-900 pt-3 border-t border-amber-200">
-              原則：只省事不省人 × 銜接既有習慣漸進升級
+              原則：只省事不省人 × 銜接習慣升級
             </div>
           </div>
         </div>
@@ -1090,49 +1092,49 @@
             <span class="text-sm font-mono text-emerald-300">雙軌研發協同：磁性元件研發 × 電源研發 × FAE</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-2">
-            核心主張：先建智財防火牆、再提供研發賦能——打造「單一底座、跨部複用」之確定性技術知識庫。
+            核心主張：先建智財防火牆、再提供研發賦能——打造「單一底座、跨部複用」技術知識庫。
           </h3>
           <p class="text-xl text-slate-200 leading-relaxed">
-            高創正從單一磁性元件邁向系統級電源解決方案（CPU 核心電壓、升降壓線路、&gt;100A／VR14）。唯有將研發人員自非核心文書中釋放，方能讓最珍貴的研發量能專注於核心技術深化。
+            高創正從單一元件邁向系統電源方案（CPU 核心電壓、升降壓、&gt;100A／VR14）。釋放非核心文書，才能讓研發專注技術深化。
           </p>
         </div>
 
         <!-- ZONE 1 & ZONE 2: WHAT & WHY -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 interactive-grid">
           <div class="interactive-card rounded-2xl p-7">
-            <span class="section-pill bg-blue-100 text-brand-blue mb-3">ZONE 01｜要做什麼（雙研發協同與文書減負）</span>
-            <h4 class="text-2xl font-semibold text-slate-900 mb-4">卸下非核心彙整負荷，串聯磁性元件與電源應用知識</h4>
+            <span class="section-pill bg-blue-100 text-brand-blue mb-3">ZONE 01｜要做什麼（雙研發文書減負）</span>
+            <h4 class="text-2xl font-semibold text-slate-900 mb-4">卸下文書負荷，串聯磁性與電源知識</h4>
             <ul class="space-y-3.5 text-lg text-slate-700">
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">1.</span>
-                <span><strong class="font-semibold text-slate-900">文獻情資與安規條文快速檢索：</strong>由受控企業級代理定期彙整國際高頻、大電流、車用新材料趨勢，以及電源 IC 規格對照與安規條文摘要，縮短前期資料研讀工時。</span>
+                <span><strong class="font-semibold text-slate-900">文獻情資與安規快速檢索：</strong>受控代理定期彙整高頻大電流、車用新材料趨勢，以及電源 IC 規格對照與安規摘要，縮短查閱工時。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">2.</span>
-                <span><strong class="font-semibold text-slate-900">實驗數據結構化與規格書初稿化：</strong>將溫升、飽和電流、損耗、PCB 實測等重複性表格整理、異常初篩與技術手冊初稿交由代理處理，工程師專注設計突破與確認覆核。</span>
+                <span><strong class="font-semibold text-slate-900">實驗數據整理與規格書初稿：</strong>溫升、飽和電流、損耗與 PCB 實測表格整理、異常初篩交由代理，工程師專注設計與覆核。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">3.</span>
-                <span><strong class="font-semibold text-slate-900">建置「磁性元件 × 電源應用」共用技術知識庫：</strong>具體對應研發職缺規範之「建立技術知識庫與善用公司核准 AI 工具」，讓兩大研發團隊共享結構化驗證資產。</span>
+                <span><strong class="font-semibold text-slate-900">「磁性元件 × 電源應用」共用知識庫：</strong>對齊研發職缺「建立技術知識庫與核准 AI 工具」要求，讓雙研發共享驗證資產。</span>
               </li>
             </ul>
           </div>
 
           <div class="interactive-card teal-accent rounded-2xl p-7">
-            <span class="section-pill bg-teal-100 text-teal-900 mb-3">ZONE 02｜為何要做（保護核心智財與跨部複用綜效）</span>
-            <h4 class="text-2xl font-semibold text-slate-900 mb-4">消除隱性外洩風險，實現技術資產一次沉澱、多部共享</h4>
+            <span class="section-pill bg-teal-100 text-teal-900 mb-3">ZONE 02｜為何要做（護智財與跨部複用）</span>
+            <h4 class="text-2xl font-semibold text-slate-900 mb-4">杜絕外洩風險，技術資產多部共享</h4>
             <ul class="space-y-3.5 text-lg text-slate-700">
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">1.</span>
-                <span><strong class="font-semibold text-slate-900">以合規環境取代私用風險：</strong>企業研發最大的隱憂往往不是未導入 AI，而是同仁因缺乏核准環境而私下將測試參數輸入外部個人免費工具，導致二十餘年累積之磁路技術面臨外洩風險。</span>
+                <span><strong class="font-semibold text-slate-900">合規環境取代私用風險：</strong>缺乏核准環境時，同仁若私下將測試參數貼入免費工具，將使二十餘年磁路技術面臨外洩隱憂。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">2.</span>
-                <span><strong class="font-semibold text-slate-900">單一知識底座、跨部門複用綜效：</strong>同一筆結構化技術驗證資料，沉澱一次即可同步支援<strong>研發複查（發）、跨廠試產防呆（產）、業務與 FAE 精準選型（銷）、以及新人教材題庫（人）</strong>，最大化知識投資回報。</span>
+                <span><strong class="font-semibold text-slate-900">單一底座、跨部門複用：</strong>一筆驗證資料沉澱一次，即同步服務<strong>研發（發）、試產防呆（產）、業務選型（銷）與新人教材（人）</strong>。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">3.</span>
-                <span><strong class="font-semibold text-slate-900">放大高階研發人力產出價值：</strong>讓資深磁性與電源工程師將時間聚焦於磁路創新、電磁模擬與系統除錯，加速高附加價值新品上市節奏。</span>
+                <span><strong class="font-semibold text-slate-900">放大研發核心產值：</strong>讓資深工程師將時間鎖定於磁路創新、電磁模擬與系統除錯，加速高毛利新品上市。</span>
               </li>
             </ul>
           </div>
@@ -1143,31 +1145,31 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
             <div>
               <span class="section-pill bg-slate-200 text-slate-800">ZONE 03｜怎麼做（三階段落地路徑）</span>
-              <h4 class="text-2xl font-semibold text-slate-900 mt-1">安全護欄先行 → 研發知識檢索系統 → 對外規格視覺轉譯</h4>
+              <h4 class="text-2xl font-semibold text-slate-900 mt-1">安全護欄先行 → 研發知識系統 → 對外視覺轉譯</h4>
             </div>
-            <span class="text-sm font-mono font-semibold text-brand-blue">AI 處理彙整格式化 × 工程師掌握創新與實測拍板權</span>
+            <span class="text-sm font-mono font-semibold text-brand-blue">AI 彙整格式化 × 工程師握創新與實測拍板</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5 interactive-grid">
             <div class="interactive-card rounded-xl p-5 bg-slate-50/70">
-              <div class="text-xs font-mono font-semibold text-brand-blue mb-1">STAGE 1｜核准環境與研發內訓</div>
-              <h5 class="text-xl font-semibold text-slate-900 mb-2">建立去識別化作業規範與文書減負</h5>
+              <div class="text-xs font-mono font-semibold text-brand-blue mb-1">STAGE 1｜核准環境與內訓</div>
+              <h5 class="text-xl font-semibold text-slate-900 mb-2">去識別化規範與文書減負</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                協同 IT 訂定研發專用核准工具白名單與去識別化準則；為磁性元件與電源研發開辦專屬 0→1 內訓，將外文文獻摘要、測試報表格式化與規格書排版交由代理執行，工程師專注設計驗證與確認覆核。
+                協同 IT 訂定研發核准白名單與去識別準則；執行雙研發 0→1 內訓，文獻摘要與規格排版交代理，工程師專注驗證覆核。
               </p>
             </div>
             <div class="interactive-card teal-accent rounded-xl p-5 bg-slate-50/70">
               <div class="text-xs font-mono font-semibold text-brand-teal mb-1">STAGE 2｜客製化內部系統</div>
-              <h5 class="text-xl font-semibold text-slate-900 mb-2">雙軌研發參數與測試履歷系統</h5>
+              <h5 class="text-xl font-semibold text-slate-900 mb-2">雙軌研發參數履歷系統</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                客製開發內部「元件特性與電源應用參數比對系統」，串聯材料選用、電磁特性曲線與歷次試產紀錄，使磁性研發與電源研發於專案初期即可迅速參照歷史可行方案，降低重複試誤成本。
+                建置內部「元件與電源應用參數比對系統」，串聯材料選用、電磁曲線與試產紀錄，專案初期迅速比對可行解，減少重複試誤。
               </p>
             </div>
             <div class="interactive-card rounded-xl p-5 bg-slate-50/70">
               <div class="text-xs font-mono font-semibold text-slate-800 mb-1">STAGE 3｜外部採購前 UI/UX</div>
               <h5 class="text-xl font-semibold text-slate-900 mb-2">精密電氣特性視覺化呈現</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                將核准對外揭露之低損耗、高飽和電流與溫升優勢，精準轉譯為外部客戶採購前型錄中的直覺視覺圖表與應用說明，讓客戶端研發工程師直觀理解高創元件的技術領先幅度。
+                將核准公開之低損耗、高飽和電流與溫升優勢，轉譯為外部型錄中的直覺視覺圖表，讓客戶工程師一眼認可高創技術領先。
               </p>
             </div>
           </div>
@@ -1182,30 +1184,30 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
                 <div class="text-3xl font-mono font-semibold text-sky-300">25%～40%</div>
-                <div class="text-base font-semibold text-white mt-1">研發非核心文書工時降低</div>
-                <div class="text-sm text-slate-300 mt-1">涵蓋文獻查閱、測試紀錄格式化與規格手冊初稿編撰。</div>
+                <div class="text-base font-semibold text-white mt-1">研發文書工時降低</div>
+                <div class="text-sm text-slate-300 mt-1">涵蓋文獻查閱、測試整理與規格書初稿編撰。</div>
               </div>
               <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
                 <div class="text-3xl font-mono font-semibold text-teal-300">智財合規</div>
-                <div class="text-base font-semibold text-white mt-1">以企業受控環境取代私用風險</div>
-                <div class="text-sm text-slate-300 mt-1">嚴密守護核心磁路設計、材料配方與未發表客戶專案機密。</div>
+                <div class="text-base font-semibold text-white mt-1">受控環境取代私用風險</div>
+                <div class="text-sm text-slate-300 mt-1">守護核心磁路設計、配方與客戶專案機密。</div>
               </div>
             </div>
             <p class="text-xs font-mono text-slate-400 pt-1">
-              * 註：實際效益將於入職後與研發主管共同盤點現行文件作業占比與知識庫查詢頻率後校準。
+              * 註：實際效益將於入職後與研發主管共同盤點文件工時占比與查詢頻率後校準。
             </p>
           </div>
 
           <div class="lg:col-span-5 bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-amber-600 text-white rounded">顧問治理護欄</span>
-              <h5 class="text-xl font-semibold text-amber-950 mt-3 mb-2">嚴格資料分級與物理實測驗證</h5>
+              <h5 class="text-xl font-semibold text-amber-950 mt-3 mb-2">嚴格資料分級與實測驗證</h5>
               <p class="text-base text-amber-950/90 leading-relaxed">
-                核心設計圖面、獨家磁芯材料配方與客戶 NDA 專案資料列為最高機密級，<strong>僅限於具備「不可用於模型訓練」合約保障之企業隔離環境內運作</strong>；所有電磁特性與安規判定皆須回歸儀器實測與資深工程師覆核定案。
+                設計圖面、磁芯配方與客戶 NDA 列為最高機密，<strong>僅於「不可用於模型訓練」企業隔離環境運作</strong>；所有電氣與安規判定皆回歸儀器實測與工程師覆核。
               </p>
             </div>
             <div class="text-sm font-mono font-semibold text-amber-900 pt-3 border-t border-amber-200">
-              原則：企業隔離環境 × 實測驗證終審
+              原則：企業隔離環境 × 實測終審
             </div>
           </div>
         </div>
@@ -1221,54 +1223,54 @@
         <div class="bg-gradient-to-r from-brand-navy via-slate-900 to-brand-blue text-white rounded-2xl p-7 shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="px-3 py-1 text-xs font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 rounded">
-              DIMENSION 05｜FINANCE, COST STRUCTURE &amp; P&amp;L GOVERNANCE
+              DIMENSION 05｜FINANCE, COST &amp; P&amp;L GOVERNANCE
             </span>
             <span class="text-sm font-mono text-emerald-300">串聯：鼎新 ERP・BOM 原料成本・庫存現金流・全球 P&amp;L</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-2">
-            核心主張：嚴守「確定性規則運算」原則，清除重複對帳負荷，即時守護公司毛利與現金流。
+            核心主張：嚴守「確定性規則運算」原則，減少重複對帳，即時守護毛利與現金流。
           </h3>
           <p class="text-xl text-slate-200 leading-relaxed">
-            對齊全球業務管理主管之「庫存與 P&amp;L 監控」以及研發端之「材料與成本分析」，將散落於各部門試算表與鼎新匯出報表中之數據，轉化為經營層可快速掌握風險的決策儀表板。
+            對齊全球業務主管之「庫存與 P&amp;L 監控」及研發「材料成本分析」，將鼎新匯出表轉化為一眼辨識風險的決策看板。
           </p>
         </div>
 
         <!-- ZONE 1 & ZONE 2: WHAT & WHY -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 interactive-grid">
           <div class="interactive-card rounded-2xl p-7">
-            <span class="section-pill bg-blue-100 text-brand-blue mb-3">ZONE 01｜要做什麼（財會精實與成本預警）</span>
-            <h4 class="text-2xl font-semibold text-slate-900 mb-4">減輕手工核表與催收雜務，建構毛利波動預警機制</h4>
+            <span class="section-pill bg-blue-100 text-brand-blue mb-3">ZONE 01｜要做什麼（財會精實與預警）</span>
+            <h4 class="text-2xl font-semibold text-slate-900 mb-4">減輕核表與催收雜務，建立毛利預警</h4>
             <ul class="space-y-3.5 text-lg text-slate-700">
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">1.</span>
-                <span><strong class="font-semibold text-slate-900">例行對帳、憑證核對與報表清洗自動化：</strong>針對財會、採購與業務間重複性之鼎新匯出檔整理、出口單據比對、應收帳款到期清單追蹤，導入確定性腳本與數位代理自動預處理。</span>
+                <span><strong class="font-semibold text-slate-900">例行對帳與報表清洗自動化：</strong>針對鼎新匯出檔整理、出口單據比對與應收帳款到期追蹤，以確定性腳本與代理自動預處理。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">2.</span>
-                <span><strong class="font-semibold text-slate-900">BOM 原物料成本波動與報價毛利試算：</strong>持續追蹤磁芯、導線及關鍵磁性材料之採購單價異動，當成本漲幅觸及警戒閾值時，自動提示相關型號舊報價之毛利壓縮風險。</span>
+                <span><strong class="font-semibold text-slate-900">BOM 成本波動與毛利試算：</strong>追蹤磁芯、導線及關鍵材料採購價異動，觸及警戒值即自動提示舊報價之毛利壓縮風險。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">3.</span>
-                <span><strong class="font-semibold text-slate-900">庫存週轉與全球 P&amp;L 管理摘要：</strong>彙整各區域銷售、呆滯庫存與毛利結構變動，縮短月底結帳後管理層取得經營分析報告之等待週期。</span>
+                <span><strong class="font-semibold text-slate-900">庫存週轉與全球 P&amp;L 摘要：</strong>彙整各區銷售、呆滯庫存與毛利變動，縮短月底結帳後管理層取得經營報告的等待期。</span>
               </li>
             </ul>
           </div>
 
           <div class="interactive-card teal-accent rounded-2xl p-7">
-            <span class="section-pill bg-teal-100 text-teal-900 mb-3">ZONE 02｜為何要做（直接守護公司淨利與現金流）</span>
-            <h4 class="text-2xl font-semibold text-slate-900 mb-4">製造業毛利風險往往源於「成本波動與調價之間的時間差」</h4>
+            <span class="section-pill bg-teal-100 text-teal-900 mb-3">ZONE 02｜為何要做（守護淨利與現金流）</span>
+            <h4 class="text-2xl font-semibold text-slate-900 mb-4">毛利流失往往源於成本與調價時差</h4>
             <ul class="space-y-3.5 text-lg text-slate-700">
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">1.</span>
-                <span><strong class="font-semibold text-slate-900">及早防範毛利無聲侵蝕：</strong>當產品品項眾多且客製化規格並存時，若僅待人工月結方才察覺上游原料上漲或匯率波動，往往已沿用舊報價承接多筆低毛利訂單。</span>
+                <span><strong class="font-semibold text-slate-900">及早防範毛利侵蝕：</strong>多品項與客製規格並存時，若待月底人工結算才發現原料漲價或匯率波動，往往已承接多筆低毛利訂單。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">2.</span>
-                <span><strong class="font-semibold text-slate-900">加速呆滯料辨識與營運資金回籠：</strong>及早識別週轉放緩料號與逾期應收帳款，讓高創營運現金流更為穩健，降低非必要之庫存資金積壓。</span>
+                <span><strong class="font-semibold text-slate-900">加速呆滯料辨識與回款：</strong>及早抓出週轉放緩料號與逾期帳款，讓營運資金更穩健，降低庫存積壓成本。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">3.</span>
-                <span><strong class="font-semibold text-slate-900">協助財會團隊升級為經營分析夥伴：</strong>減輕例行帳務核對與跨表複製作業後，財會同仁得以投入更多時間於成本結構優化與稅務、匯率風險管理。</span>
+                <span><strong class="font-semibold text-slate-900">財會升級為經營分析夥伴：</strong>減輕重複核表與複製作業後，財會同仁可專注於成本優化與稅務、匯率風險控管。</span>
               </li>
             </ul>
           </div>
@@ -1279,31 +1281,31 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
             <div>
               <span class="section-pill bg-slate-200 text-slate-800">ZONE 03｜怎麼做（三階段落地路徑）</span>
-              <h4 class="text-2xl font-semibold text-slate-900 mt-1">不動既有會計帳務核心，外掛建構經營預警分析架構</h4>
+              <h4 class="text-2xl font-semibold text-slate-900 mt-1">不動會計帳務核心，外掛建構經營預警分析</h4>
             </div>
-            <span class="text-sm font-mono font-semibold text-brand-blue">原則：數值運算交由確定性規則執行，確保帳務精準無誤</span>
+            <span class="text-sm font-mono font-semibold text-brand-blue">原則：數值運算交由確定性規則，帳務精準無誤</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5 interactive-grid">
             <div class="interactive-card rounded-xl p-5 bg-slate-50/70">
-              <div class="text-xs font-mono font-semibold text-brand-blue mb-1">STAGE 1｜流程精實與財會內訓</div>
+              <div class="text-xs font-mono font-semibold text-brand-blue mb-1">STAGE 1｜流程精實與內訓</div>
               <h5 class="text-xl font-semibold text-slate-900 mb-2">報表清洗自動化＋收款預警</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                以鼎新 ERP 既有匯出報表為基礎，透過確定性規則自動整理格式、比對異常單價與應收帳款到期節點；對財會與採購進行 0→1 安全合規內訓，人員由手工核表轉為「異常項目確認覆核」。
+                以鼎新匯出報表為起點，透過確定性規則自動清洗格式、比對異常單價與應收帳款節點；財會採購由手工核表轉為「異常覆核」。
               </p>
             </div>
             <div class="interactive-card teal-accent rounded-xl p-5 bg-slate-50/70">
               <div class="text-xs font-mono font-semibold text-brand-teal mb-1">STAGE 2｜客製化內部系統</div>
-              <h5 class="text-xl font-semibold text-slate-900 mb-2">經營毛利與 P&amp;L 紅黃綠燈看板</h5>
+              <h5 class="text-xl font-semibold text-slate-900 mb-2">毛利與 P&amp;L 紅黃綠燈看板</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                彌補傳統 ERP 跨表分析繁瑣之缺口，客製開發管理層專用「BOM 成本波動試算與全球 P&amp;L 決策儀表板」，將多維度庫存、原物料異動與區域毛利濃縮為清晰警示燈號，輔助蔡總與全球業務主管即時定價決策。
+                補足傳統 ERP 跨表分析繁瑣缺口，建置「BOM 成本波動與全球 P&amp;L 看板」，以紅黃綠燈輔助蔡總與全球業務主管即時定價。
               </p>
             </div>
             <div class="interactive-card rounded-xl p-5 bg-slate-50/70">
-              <div class="text-xs font-mono font-semibold text-slate-800 mb-1">STAGE 3｜外部採購前商業賦能</div>
-              <h5 class="text-xl font-semibold text-slate-900 mb-2">精準分級報價速度與交期承諾</h5>
+              <div class="text-xs font-mono font-semibold text-slate-800 mb-1">STAGE 3｜外部商業賦能</div>
+              <h5 class="text-xl font-semibold text-slate-900 mb-2">分級報價速度與交期承諾</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                在嚴格保密內部成本底價的前提下，受惠於內部 BOM 與庫存資料即時化，外部客戶於採購前能獲得更快速、準確且具成本結構支撐之報價與交期回覆，大幅提升大型客戶之信任度與成交意願。
+                在嚴守成本底價保密下，受惠於內部 BOM 與庫存即時化，外部客戶於採購前能獲更快速、準確之報價與交期，提升大客信賴。
               </p>
             </div>
           </div>
@@ -1318,30 +1320,30 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
                 <div class="text-3xl font-mono font-semibold text-sky-300">30%～50%</div>
-                <div class="text-base font-semibold text-white mt-1">例行對帳與成本異動彙整減時</div>
-                <div class="text-sm text-slate-300 mt-1">大幅減少月底與每週跨表手動比對與資料核對之行政負荷。</div>
+                <div class="text-base font-semibold text-white mt-1">對帳與成本彙整減時</div>
+                <div class="text-sm text-slate-300 mt-1">減少月底與每週跨表手動比對與資料核對負荷。</div>
               </div>
               <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
                 <div class="text-3xl font-mono font-semibold text-teal-300">毛利防線</div>
-                <div class="text-base font-semibold text-white mt-1">縮短成本波動到調價反應時差</div>
-                <div class="text-sm text-slate-300 mt-1">提早辨識呆滯料與低毛利警訊，實質財務效益依年採購額基線核算。</div>
+                <div class="text-base font-semibold text-white mt-1">縮短成本到調價時差</div>
+                <div class="text-sm text-slate-300 mt-1">提早辨識呆滯料與毛利警訊，實質效益依基線核算。</div>
               </div>
             </div>
             <p class="text-xs font-mono text-slate-400 pt-1">
-              * 註：所有毛利防線與週轉效益估算，須待入職後依真實年度採購結構、料號數量與報價週期建立基線核算。
+              * 註：毛利防線與週轉效益估算，須待入職後依真實年採購結構、料號數與報價週期建立基線核算。
             </p>
           </div>
 
           <div class="lg:col-span-5 bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-amber-600 text-white rounded">顧問治理護欄</span>
-              <h5 class="text-xl font-semibold text-amber-950 mt-3 mb-2">財務稽核零入侵與計算零誤差</h5>
+              <h5 class="text-xl font-semibold text-amber-950 mt-3 mb-2">財務稽核零入侵與零誤差</h5>
               <p class="text-base text-amber-950/90 leading-relaxed">
-                所有金額、匯率與毛利運算一律以<strong>確定性公式與規則腳本</strong>執行，杜絕生成式模型數值推算偏差；AI 分析僅作為決策前情資與異常預警，<strong>絕不直接寫入或更動鼎新財務總帳與法定核章流程</strong>。
+                金額、匯率與毛利運算一律以<strong>確定性公式與規則腳本</strong>執行，杜絕模型算錯；系統僅作決策前預警，<strong>絕不直接寫入鼎新總帳與法定核章流程</strong>。
               </p>
             </div>
             <div class="text-sm font-mono font-semibold text-amber-900 pt-3 border-t border-amber-200">
-              原則：唯讀匯出分析 × 財會主管最終核帳
+              原則：唯讀匯出分析 × 財會主管核帳
             </div>
           </div>
         </div>
@@ -1357,54 +1359,54 @@
         <div class="bg-gradient-to-r from-brand-navy via-slate-900 to-brand-blue text-white rounded-2xl p-7 shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="px-3 py-1 text-xs font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 rounded">
-              DIMENSION 06｜IT GOVERNANCE, SECURITY &amp; EXECUTION ROADMAP
+              DIMENSION 06｜IT GOVERNANCE &amp; ROADMAP
             </span>
             <span class="text-sm font-mono text-emerald-300">協同分工：系統開發工程師（ERP／BI／SQL／BPM）× AI PM</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-2">
-            核心主張：不更動既有核心系統、不與 IT 權責重疊——建立「低入侵外掛治理底座」與清晰協作介面。
+            核心主張：不動核心系統、不與 IT 權責重疊——建構「低入侵外掛治理底座」與協作介面。
           </h3>
           <p class="text-xl text-slate-200 leading-relaxed">
-            缺乏治理架構的數位轉型易衍生資安疑慮與重複支出。透過明確區分 IT 底層維運與 AI 專案經理跨部門流程規劃之職責，讓前五大維度在安全、可控、具擴充性的軌道上穩步落地。
+            明確區分 IT 底層維運與 AI 專案經理跨部門規劃之職責，讓前五大維度在安全、可控、具擴充性的軌道上穩健落地。
           </p>
         </div>
 
         <!-- ZONE 1 & ZONE 2: WHAT & WHY -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 interactive-grid">
           <div class="interactive-card rounded-2xl p-7">
-            <span class="section-pill bg-blue-100 text-brand-blue mb-3">ZONE 01｜要做什麼（資安治理與架構底座）</span>
-            <h4 class="text-2xl font-semibold text-slate-900 mb-4">建立企業核准規範、預算天花板與單一資料源</h4>
+            <span class="section-pill bg-blue-100 text-brand-blue mb-3">ZONE 01｜要做什麼（資安與架構底座）</span>
+            <h4 class="text-2xl font-semibold text-slate-900 mb-4">確立核准規範、預算上限與單一資料</h4>
             <ul class="space-y-3.5 text-lg text-slate-700">
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">1.</span>
-                <span><strong class="font-semibold text-slate-900">企業級 AI 核准白名單與權限分級：</strong>統一規範各部門適用之核准工具、機密資料分級、去識別化準則與存取權限，杜絕分散式影子 IT 風險。</span>
+                <span><strong class="font-semibold text-slate-900">AI 核准白名單與權限分級：</strong>統一規範核准工具、資料分級、去識別準則與存取權限，杜絕分散式影子 IT 風險。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">2.</span>
-                <span><strong class="font-semibold text-slate-900">外掛式介接既有鼎新 ERP／BI／SQL／BPM：</strong>尊重既有核心系統穩定性，以低入侵、模組化方式介接核准資料，避免全盤汰換既有系統所帶來之高成本與營運震盪。</span>
+                <span><strong class="font-semibold text-slate-900">外掛介接鼎新 ERP／BI／SQL／BPM：</strong>維持既有核心系統穩定，以低入侵模組介接核准資料，避免全盤汰換帶來高成本與震盪。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-blue font-bold">3.</span>
-                <span><strong class="font-semibold text-slate-900">建立軟體與雲端訂閱預算天花板與季度檢核：</strong>透明追蹤各部門實際使用率與工時節省效益，未達效益之工具適時收斂退場，確保資源投入具備明確產出效益。</span>
+                <span><strong class="font-semibold text-slate-900">訂閱預算天花板與季度檢核：</strong>透明追蹤各部門使用率與省時效益，未達標工具即刻收斂，確保每分預算花在刀口上。</span>
               </li>
             </ul>
           </div>
 
           <div class="interactive-card teal-accent rounded-2xl p-7">
-            <span class="section-pill bg-teal-100 text-teal-900 mb-3">ZONE 02｜為何要做（避免內耗與系統孤島）</span>
-            <h4 class="text-2xl font-semibold text-slate-900 mb-4">釐清 AI PM 與系統開發工程師介面，發揮 1+1&gt;2 綜效</h4>
+            <span class="section-pill bg-teal-100 text-teal-900 mb-3">ZONE 02｜為何要做（避免內耗與孤島）</span>
+            <h4 class="text-2xl font-semibold text-slate-900 mb-4">釐清 PM 與 IT 介面，發揮協同綜效</h4>
             <ul class="space-y-3.5 text-lg text-slate-700">
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">1.</span>
-                <span><strong class="font-semibold text-slate-900">保護既有 IT 能量聚焦核心維運：</strong>高創現行系統開發工程師已肩負 BPM／APP 與 ERP／BI／SQL 主機維護重任；由 AI PM 負責前線跨部門需求拆解、流程重塑與客製系統規劃，IT 專注底層資料庫權限與主機資安，雙軌互補不重疊。</span>
+                <span><strong class="font-semibold text-slate-900">保護 IT 能量聚焦維運：</strong>系統開發工程師已肩負 BPM／APP 與 ERP／BI／SQL 主機維護；AI PM 負責前線需求拆解與流程規劃，IT 專注權限與主機資安，雙軌互補。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">2.</span>
-                <span><strong class="font-semibold text-slate-900">避免重複採購與資料碎片化：</strong>若六大部門分散採購異質工具，不僅造成訂閱費用疊加，更將衍生難以互通的資料孤島。</span>
+                <span><strong class="font-semibold text-slate-900">避免重複採購與資料碎片：</strong>六大部門若分散採買異質工具，將造成訂閱費用疊加與難以互通的資料孤島。</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-brand-teal font-bold">3.</span>
-                <span><strong class="font-semibold text-slate-900">單一資料源支撐對內外同步更新：</strong>未來產品規格僅需於確定性底座維護一次，即可同步反映至內部知識庫與外部採購前視覺型錄，確保版本高度一致。</span>
+                <span><strong class="font-semibold text-slate-900">單一資料源同步內外：</strong>產品規格於底座維護一次，即同步反映至內部知識庫與外部視覺型錄，確保版本一致。</span>
               </li>
             </ul>
           </div>
@@ -1412,11 +1414,9 @@
 
         <!-- ZONE 3: THREE-PARTY GOVERNANCE MATRIX & AUTHORITY BOUNDARIES -->
         <div class="bg-white border-2 border-slate-200 rounded-2xl p-7 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
-            <div>
-              <span class="section-pill bg-slate-200 text-slate-800">ZONE 03｜怎麼做（三方權責分工 × 紅黃綠燈授權邊界）</span>
-              <h4 class="text-2xl font-semibold text-slate-900 mt-1">讓總經理安心授權、使各部門清晰協作之治理機制</h4>
-            </div>
+          <div class="border-b border-slate-200 pb-4">
+            <span class="section-pill bg-slate-200 text-slate-800">ZONE 03｜怎麼做（三方分工 × 紅黃綠燈授權邊界）</span>
+            <h4 class="text-2xl font-semibold text-slate-900 mt-1">清晰授權與跨部門協作治理機制</h4>
           </div>
 
           <!-- 3-Party Collaboration -->
@@ -1425,21 +1425,21 @@
               <div class="text-xs font-mono font-semibold text-slate-500 mb-1">GOVERNANCE ROLE 01</div>
               <h5 class="text-xl font-semibold text-slate-900 mb-2">總經理室（決策拍板）</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                定調年度導入優先順序、核定預算天花板與跨部門推動授權；檢閱整理完畢之評估方案與季度 ROI 檢核報告，不必陷入繁瑣技術細節。
+                定調年度優先順序、預算上限與跨部授權；僅檢閱整理完畢的方案選項與季度 ROI 報告，無須陷入技術細節。
               </p>
             </div>
             <div class="interactive-card rounded-xl p-5 border-t-4 border-t-brand-blue">
               <div class="text-xs font-mono font-semibold text-brand-blue mb-1">GOVERNANCE ROLE 02</div>
-              <h5 class="text-xl font-semibold text-brand-blue mb-2">AI 專案經理（架構與賦能）</h5>
+              <h5 class="text-xl font-semibold text-brand-blue mb-2">AI 專案經理（架構賦能）</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                統籌六大維度流程診斷、確定性知識庫建置、0→1 部門客製化內訓、客製系統原型規劃與對外採購前 UI/UX 升級，確保專案按節奏交付收斂。
+                統籌六大維度診斷、知識庫建置、0→1 部門內訓、客製系統規劃與外部採購前 UI/UX 升級，確保如期交付。
               </p>
             </div>
             <div class="interactive-card teal-accent rounded-xl p-5 border-t-4 border-t-brand-teal">
               <div class="text-xs font-mono font-semibold text-brand-teal mb-1">GOVERNANCE ROLE 03</div>
-              <h5 class="text-xl font-semibold text-brand-teal mb-2">IT 系統開發 × 各部門主管</h5>
+              <h5 class="text-xl font-semibold text-brand-teal mb-2">IT 開發 × 各部門主管</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                IT 團隊守住鼎新 ERP／BI／SQL 權限、資安底線與主機維運；各部門主管提出實務痛點並主導最終產出之專業驗收與覆核簽核。
+                IT 團隊守住鼎新／SQL 權限、資安與主機維運；各部門主管提出實務痛點並負責最終產出之專業驗收簽核。
               </p>
             </div>
           </div>
@@ -1448,54 +1448,52 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             <div class="bg-emerald-50/70 border border-emerald-300 rounded-xl p-4">
               <div class="text-xs font-mono font-semibold text-emerald-800 mb-1">GREEN｜綠燈自行推進</div>
-              <div class="text-base text-slate-800">部門流程盤點、確定性知識庫整理、0→1 內訓執行、數位代理調優與例行效益週報。</div>
+              <div class="text-base text-slate-800">流程盤點、知識庫整理、0→1 內訓執行、代理調優與例行效益週報。</div>
             </div>
             <div class="bg-amber-50/70 border border-amber-300 rounded-xl p-4">
               <div class="text-xs font-mono font-semibold text-amber-800 mb-1">YELLOW｜黃燈跨部協調</div>
-              <div class="text-base text-slate-800">涉及鼎新／SQL 資料介面介接、跨部門種子窗口指派、既有作業 SOP 調整與試行排程。</div>
+              <div class="text-base text-slate-800">鼎新／SQL 介面介接、跨部門種子指派、作業 SOP 調整與試行排程。</div>
             </div>
             <div class="bg-rose-50/70 border border-rose-300 rounded-xl p-4">
-              <div class="text-xs font-mono font-semibold text-rose-800 mb-1">RED｜紅燈呈請總經理核准</div>
-              <div class="text-base text-slate-800">年度軟體與雲端預算簽核、全公司資安政策發布、對外客戶視覺平台正式上線與優先順序異動。</div>
+              <div class="text-xs font-mono font-semibold text-rose-800 mb-1">RED｜紅燈呈請核准</div>
+              <div class="text-base text-slate-800">年度軟體預算簽核、全公司資安政策、外部視覺平台上線與順序異動。</div>
             </div>
           </div>
         </div>
 
         <!-- ZONE 4: EXPECTED IMPACT & 12-MONTH STEADY ROADMAP -->
         <div class="bg-brand-navy text-white rounded-2xl p-7 shadow-lg space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-emerald-950 text-emerald-300 border border-emerald-700 rounded">
-                ZONE 04｜12 個月穩健推進路線與預計治理效益（呼應「每天進一步，天天都進步」）
-              </span>
-              <h4 class="text-2xl font-semibold text-white mt-2">避免多線齊發造成資源分散，採「驗證示範、穩步複製」節奏</h4>
-            </div>
+          <div>
+            <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-emerald-950 text-emerald-300 border border-emerald-700 rounded">
+              ZONE 04｜12 個月穩健推進路線（呼應「每天進一步，天天都進步」）
+            </span>
+            <h4 class="text-2xl font-semibold text-white mt-2">避免多線齊發分散資源，採「驗證示範、穩步複製」節奏</h4>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5">
-              <div class="text-sky-400 font-mono font-semibold text-sm mb-1">0～90 天｜立規範・建示範（流程精實）</div>
+              <div class="text-sky-400 font-mono font-semibold text-sm mb-1">0～90 天｜立規範・建示範</div>
               <p class="text-base text-slate-200 leading-relaxed">
-                完成資安白名單與全公司痛點基線盤點；優先鎖定<strong>【銷】業務線後勤代理化</strong>與<strong>【人／發】確定性產品知識庫底座</strong>，完成首波 0→1 部門客製內訓，交付可量化減負成果。
+                完成資安白名單與基線盤點；優先鎖定<strong>【銷】業務後勤代理化</strong>與<strong>【人／發】產品知識庫</strong>，完成首波 0→1 內訓並交付減負實績。
               </p>
             </div>
             <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5">
-              <div class="text-teal-400 font-mono font-semibold text-sm mb-1">3～6 個月｜建系統・橫擴散（系統深化）</div>
+              <div class="text-teal-400 font-mono font-semibold text-sm mb-1">3～6 個月｜建系統・橫擴散</div>
               <p class="text-base text-slate-200 leading-relaxed">
-                複製首階段示範模式至<strong>【產】跨廠品質履歷</strong>與<strong>【財】BOM 成本及 P&amp;L 預警</strong>；啟動內部專屬輕量客製化作業系統上線，同步結合員工提案獎金壯大各部門種子團隊。
+                複製至<strong>【產】跨廠品質履歷</strong>與<strong>【財】BOM 成本及 P&amp;L 預警</strong>；上線輕量客製作業系統，結合員工提案獎金壯大種子團隊。
               </p>
             </div>
             <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5">
-              <div class="text-emerald-400 font-mono font-semibold text-sm mb-1">6～12 個月｜強外拓・成體質（體驗升級）</div>
+              <div class="text-emerald-400 font-mono font-semibold text-sm mb-1">6～12 個月｜強外拓・成體質</div>
               <p class="text-base text-slate-200 leading-relaxed">
-                全面上線外部客戶採購前<strong>現代化視覺型錄與選型 UI/UX 體驗</strong>；完成全公司高頻穩定人機協作常態化與季度 ROI 檢核，使數位能力轉化為高創永續競爭力。
+                上線外部採購前<strong>現代視覺型錄與選型 UI/UX</strong>；完成全員穩定人機協作與季度 ROI 檢核，將數位能力轉化為長期優勢。
               </p>
             </div>
           </div>
 
           <div class="pt-4 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-4 text-base text-slate-200">
-            <span><strong class="text-sky-300">預計治理效益：</strong>收斂分散式重複採購支出（實務常見可節省約 <strong class="text-white font-mono">15%～30%</strong> 無效軟體費用），並大幅降低資安風險與人工搬運誤差。</span>
-            <span class="font-mono text-emerald-300">下一章：檢閱第八部分 Gemini Minis 技術落地總結 →</span>
+            <span><strong class="text-sky-300">治理效益：</strong>收斂分散採購浪費（實務常見省下約 <strong class="text-white font-mono">15%～30%</strong> 無效軟體費），降低資安風險與人工誤差。</span>
+            <span class="font-mono text-emerald-300">下一章：第八部分 Gemini Minis 技術總結 →</span>
           </div>
         </div>
       `;
@@ -1508,23 +1506,23 @@
       const supportItems = [
         {
           category: '跨表彙整與數據整理',
-          how: '由助理自動讀取核准資料夾內之鼎新匯出表、業務進度表與原料報價清單，依預設規則完成格式清洗與結構化統計初稿。',
-          benefit: '大幅消滅每週重複貼整與核表工時，同仁直接聚焦最終數字覆核與異常判讀。'
+          how: '自動讀取核准資料夾內之鼎新匯出表、業務進度與原料報價，依預設規則完成清洗與統計初稿。',
+          benefit: '消滅每週重複貼整與核表工時，同仁直接聚焦數字覆核與異常判讀。'
         },
         {
-          category: '商務文件與信件自動歸檔',
-          how: '透過專屬信箱與雲端資料夾工作流，將客戶詢價單、產品規格書、送樣紀錄與品質回報依客戶別、料號別自動分類命名歸檔。',
-          benefit: '免除人工分類建檔耗時，確保跨部門調閱資料一致、品質整齊有序。'
+          category: '商務文件與信件歸檔',
+          how: '透過專屬信箱與資料夾工作流，將詢價單、規格書、送樣紀錄與品質回報依客戶與料號自動歸檔。',
+          benefit: '免除人工分類耗時，確保跨部門調閱資料一致、整齊有序。'
         },
         {
-          category: '標準回覆與報告初稿撰擬',
-          how: '嚴格依據高創「確定性產品知識庫」與核准範本，先期完成多語言規格說明、常規報價單初稿、新人評量題庫與例行週月報草稿。',
-          benefit: '同仁由從零撰寫轉為「逐項確認正確性與專業潤飾」，回覆更快速且品質更高。'
+          category: '標準回覆與報告初稿',
+          how: '依據高創「確定性產品知識庫」與核准範本，先期完成多語規格說明、常規報價初稿、評量題庫與週月報草稿。',
+          benefit: '同仁由從零撰寫轉為「逐項確認正確性與潤飾」，更快且品質更高。'
         },
         {
-          category: '進度追蹤與異常主動檢核',
-          how: '全天候定期檢視訂單交期、樣品追蹤表、應收帳款到期日與 BOM 單價異動，觸及異常條件即主動彙整警示清單呈交權責窗口。',
-          benefit: '取代人工逐筆巡檢，將過往事後補救升級為事前確認與精準管控。'
+          category: '進度追蹤與異常預警',
+          how: '全天候檢視訂單交期、樣品追蹤、應收帳款到期與 BOM 單價異動，觸及條件即主動推送警示予窗口。',
+          benefit: '取代人工逐筆巡檢，將事後補救升級為事前確認與精準管控。'
         }
       ];
 
@@ -1535,13 +1533,13 @@
             <span class="px-3 py-1 text-xs font-mono font-semibold uppercase tracking-widest bg-sky-500/20 text-sky-300 border border-sky-400/40 rounded">
               TECHNOLOGY ANCHOR &amp; QUALITY ASSURANCE｜技術落地與品質總結
             </span>
-            <span class="text-sm font-mono text-emerald-300">技術有所本・預計明年（2027）全球正式上線商轉</span>
+            <span class="text-sm font-mono text-emerald-300">技術有所本・預計明年（2027）全球正式商轉</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug">
-            Gemini Minis 是替全體同仁省時的「7×24 高效率執行者」，而每一份最終產出的絕對正確性，百分之百由人確認把關。
+            Gemini Minis 是替同仁省時的「7×24 高效執行者」，所有最終產出的絕對正確性，100% 由人確認把關。
           </h3>
           <p class="text-xl text-slate-100 leading-relaxed">
-            前七章規劃絕非紙上構想，其核心技術底座即為新一代企業級數位助理 <strong class="font-semibold text-sky-300">Gemini Minis</strong>。它以具備獨立工作空間與受控權限的<strong class="font-semibold text-white">「7×24 時時在線隱形助理職員」</strong>型態進入辦公室，專責承擔高重複、耗工時的執行前置作業；<strong class="font-semibold text-sky-300 underline decoration-sky-400 underline-offset-4">核心目的在於徹底消滅同仁冗餘執行所需工時、同步提升最終產出品質，並透過強制人工終審，杜絕任何幻覺或錯誤流入最終交付。</strong>
+            前七章藍圖的核心技術底座即為新一代企業級數位助理 <strong class="font-semibold text-sky-300">Gemini Minis</strong>。它以具獨立工作空間與受控權限的<strong class="font-semibold text-white">「7×24 時時在線隱形助理職員」</strong>進入辦公室，專責承擔高重複前置執行作業；<strong class="font-semibold text-sky-300 underline decoration-sky-400 underline-offset-4">旨在消滅冗餘執行工時、同步提升產出品質，並以強制人工終審杜絕任何幻覺錯誤流入交付。</strong>
           </p>
         </div>
 
@@ -1551,57 +1549,57 @@
             <span class="px-3 py-1 bg-emerald-700 text-white font-mono text-xs font-semibold tracking-wider rounded">
               QUALITY ASSURANCE COMMITMENT｜零幻覺最終交付保障
             </span>
-            <span class="text-sm font-mono font-semibold text-emerald-900">100% 人工覆核放行・絕無未經查證之產出</span>
+            <span class="text-sm font-mono font-semibold text-emerald-900">100% 人工覆核放行・絕無未經查證產出</span>
           </div>
           <h4 class="text-2xl font-semibold text-emerald-950">
-            助理負責「高效執行省工時」，同仁掌握「絕對正確性最終確認權」
+            助理負責「高效執行省工時」，同仁掌握「絕對正確性確認權」
           </h4>
           <p class="text-lg text-emerald-950/90 leading-relaxed">
-            在高創導入的運作架構中，Gemini Minis 的定位極為明確——它是<strong>協助所有同仁省下大量繁瑣執行工時的「執行者」</strong>，而非越權決策或直接對外發話的取代者。<strong>所有經由數位助理產出的每一份報表、規格初稿、報價文件與分析摘要，最終皆須由權責同仁親自檢視並確認資訊的絕對正確性後方可交付。</strong>此一「AI 執行減負 × 人類終審確認」雙軌機制，不僅大幅消除冗餘執行所需工時，更能讓同仁將省下的精力用於把關細節與提升產出品質，從制度上確保<strong>完全沒有任何 AI 幻覺或推論錯誤成為最終交付內容的可能</strong>。
+            在高創運作架構中，Gemini Minis 定位明確——它是<strong>替所有同仁省下繁瑣工時的「執行者」</strong>，而非越權決策或直接對外發話的取代者。<strong>每一份報表、規格初稿、報價文件與分析摘要，最終皆須由權責同仁確認資訊絕對正確後方得交付。</strong>透過「AI 執行減負 × 人工終審確認」，不僅消滅冗餘執行所需工時，更讓同仁將省下的精力用於提升產出品質，從制度上確保<strong>完全沒有任何 AI 幻覺或推論錯誤成為最終交付的可能</strong>。
           </p>
         </div>
 
-        <!-- ZONE 1: HOW IT ENTERS THE OFFICE (7x24 INVISIBLE ASSISTANT EXECUTION FLOW) -->
+        <!-- ZONE 1: HOW IT ENTERS THE OFFICE -->
         <div class="bg-white border-2 border-slate-200 rounded-2xl p-7 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
             <div>
-              <span class="section-pill bg-blue-100 text-brand-blue">ZONE 01｜進入高創辦公室之執行定位與覆核閉環</span>
-              <h4 class="text-2xl font-semibold text-slate-900 mt-1">7×24 全時在線執行前置作業，每項成果皆須通過人工終審閘門</h4>
+              <span class="section-pill bg-blue-100 text-brand-blue">ZONE 01｜辦公室執行定位與覆核閉環</span>
+              <h4 class="text-2xl font-semibold text-slate-900 mt-1">7×24 全時執行前置作業，每項成果必經人工終審</h4>
             </div>
             <span class="px-3 py-1 text-xs font-mono font-semibold bg-emerald-100 text-emerald-800 rounded-md">執行者（AI）× 確認者（同仁）</span>
           </div>
 
           <p class="text-lg text-slate-700 leading-relaxed">
-            Gemini Minis 可於企業環境中配置<strong class="font-semibold text-slate-900">獨立數位職員身分、專屬信箱與受控雲端資料夾工作流</strong>，支援多項任務穩定並行。每一件交付任務皆嚴格依循以下四階段閉環運作，確保效率與正確性兼得：
+            Gemini Minis 可配置<strong class="font-semibold text-slate-900">獨立數位職員身分、專屬信箱與受控雲端資料夾工作流</strong>，支援多工並行。所有交付任務皆嚴格依循四階段閉環，兼顧速度與零失誤：
           </p>
 
           <div class="grid grid-cols-1 md:grid-cols-4 gap-4 interactive-grid">
             <div class="interactive-card rounded-xl p-5 bg-slate-50/80">
-              <div class="text-xs font-mono font-semibold text-brand-blue mb-1.5">STEP 01｜自動觸發執行</div>
-              <h5 class="text-lg font-semibold text-slate-900 mb-2">接單、收信或排程啟動</h5>
+              <div class="text-xs font-mono font-semibold text-brand-blue mb-1.5">STEP 01｜自動觸發</div>
+              <h5 class="text-lg font-semibold text-slate-900 mb-2">收信與排程自動啟動</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                專屬信箱收到詢價單、資料夾匯入鼎新報表，或抵達排程時間點時，數位助理即自動接手執行，免除人工反覆啟動。
+                收到詢價單、匯入鼎新報表或抵達排程時間，助理自動啟動執行，免除人工反覆操作。
               </p>
             </div>
             <div class="interactive-card rounded-xl p-5 bg-slate-50/80">
-              <div class="text-xs font-mono font-semibold text-brand-blue mb-1.5">STEP 02｜消滅冗餘工時</div>
-              <h5 class="text-lg font-semibold text-slate-900 mb-2">依確定性知識產出初稿</h5>
+              <div class="text-xs font-mono font-semibold text-brand-blue mb-1.5">STEP 02｜消滅冗餘</div>
+              <h5 class="text-lg font-semibold text-slate-900 mb-2">依核准知識產出初稿</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                嚴格讀取該部門核准之確定性知識庫與作業規則，快速完成跨表整理、檔案歸類與文件初稿，替同仁省下重複執行工時。
+                讀取該部門核准知識庫與規則，迅速完成跨表整理、歸檔與文件初稿，替同仁省下重複工時。
               </p>
             </div>
             <div class="interactive-card teal-accent rounded-xl p-5 bg-slate-50/80">
-              <div class="text-xs font-mono font-semibold text-brand-teal mb-1.5">STEP 03｜主動標示重點</div>
+              <div class="text-xs font-mono font-semibold text-brand-teal mb-1.5">STEP 03｜主動標示</div>
               <h5 class="text-lg font-semibold text-slate-900 mb-2">列出依據與待查核項</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                產出初稿同時標註資料來源、異常波動或規格缺漏處，讓同仁能迅速定位查核焦點，無須從頭翻找原始憑證。
+                產出初稿同時標記資料來源、異常波動或規格缺漏，協助同仁迅速定位查核焦點。
               </p>
             </div>
             <div class="interactive-card teal-accent rounded-xl p-5 bg-emerald-50/70 border-emerald-400">
-              <div class="text-xs font-mono font-semibold text-emerald-800 mb-1.5">STEP 04｜人工絕對把關</div>
-              <h5 class="text-lg font-semibold text-emerald-950 mb-2">確認絕對正確始得交付</h5>
+              <div class="text-xs font-mono font-semibold text-emerald-800 mb-1.5">STEP 04｜人工把關</div>
+              <h5 class="text-lg font-semibold text-emerald-950 mb-2">確認正確後始得交付</h5>
               <p class="text-base text-slate-800 leading-relaxed">
-                每一項產出皆由權責同仁逐一確認資訊正確性並核定放行，同步提升交付品質，徹底杜絕任何幻覺錯誤流出可能。
+                權責同仁逐一確認絕對正確並放行，同步提升交付品質，杜絕任何幻覺錯誤流出。
               </p>
             </div>
           </div>
@@ -1609,11 +1607,9 @@
 
         <!-- ZONE 2: CONCRETE SUPPORT CAPABILITIES TABLE -->
         <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-            <div>
-              <span class="section-pill bg-teal-100 text-teal-900">ZONE 02｜進入高創後可穩定支援之四大核心日常事務</span>
-              <h4 class="text-2xl font-semibold text-slate-900 mt-1">具體承接標準化執行作業，讓同仁省下工時專注品質提升</h4>
-            </div>
+          <div class="px-1">
+            <span class="section-pill bg-teal-100 text-teal-900">ZONE 02｜進入高創後穩定支援之四大日常事務</span>
+            <h4 class="text-2xl font-semibold text-slate-900 mt-1">承接標準化執行作業，讓同仁省時專注品質</h4>
           </div>
 
           <div class="bg-white border-2 border-slate-200 rounded-2xl overflow-hidden shadow-sm">
@@ -1622,7 +1618,7 @@
                 <thead>
                   <tr class="bg-brand-navy text-white text-base">
                     <th class="py-4 px-5 font-semibold w-60">穩定支援作業類別</th>
-                    <th class="py-4 px-5 font-semibold">Gemini Minis 辦公室實際執行方式</th>
+                    <th class="py-4 px-5 font-semibold">Gemini Minis 辦公室執行方式</th>
                     <th class="py-4 px-5 font-semibold w-80">減省工時 × 品質提升成效</th>
                   </tr>
                 </thead>
@@ -1643,47 +1639,47 @@
         <!-- ZONE 3: ENTERPRISE SECURITY, ZERO-TRAINING & DEPARTMENT ISOLATION -->
         <div class="space-y-4">
           <div class="px-1">
-            <span class="section-pill bg-amber-100 text-amber-900">ZONE 03｜企業級資訊安全信任與部門隔離架構</span>
-            <h4 class="text-2xl font-semibold text-slate-900 mt-1">完整回應企業資安底線：可控、可信、各部門互不干涉</h4>
+            <span class="section-pill bg-amber-100 text-amber-900">ZONE 03｜企業級資安信任與部門隔離架構</span>
+            <h4 class="text-2xl font-semibold text-slate-900 mt-1">回應企業資安底線：可控、可信、互不干涉</h4>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 interactive-grid">
             <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-brand-navy flex flex-col justify-between">
               <div>
                 <span class="px-2.5 py-0.5 text-xs font-mono font-semibold bg-slate-900 text-white rounded">SECURITY PILLAR 01</span>
-                <h5 class="text-xl font-semibold text-slate-900 mt-3 mb-2">企業帳號保障：不可用於模型訓練</h5>
+                <h5 class="text-xl font-semibold text-slate-900 mt-3 mb-2">企業帳號：不可用於訓練</h5>
                 <p class="text-base text-slate-700 leading-relaxed">
-                  有別於個人免費帳號，採用<strong class="font-semibold text-slate-900">企業級商業授權帳號</strong>運行時，具備明確的資料隱私合約條款——高創之研發設計參數、客戶報價單、供應商成本與財務報表<strong class="font-semibold text-brand-blue">絕對不會被原廠擷取用於外部模型訓練</strong>，在資訊安全上屬於高度可信賴之企業級工具。
+                  採用<strong class="font-semibold text-slate-900">企業級商業授權帳號</strong>，具明確隱私合約條款——研發參數、報價單、供應商成本與財報<strong class="font-semibold text-brand-blue">絕不被原廠擷取用於外部模型訓練</strong>，屬於高度可信之企業級工具。
                 </p>
               </div>
               <div class="mt-4 pt-3 border-t border-slate-200 text-sm font-mono font-semibold text-slate-700">
-                保障：企業機密留存於專屬安全邊界內
+                保障：企業機密留存專屬安全邊界
               </div>
             </div>
 
             <div class="interactive-card teal-accent rounded-2xl p-6 border-t-8 border-t-brand-teal flex flex-col justify-between">
               <div>
                 <span class="px-2.5 py-0.5 text-xs font-mono font-semibold bg-teal-700 text-white rounded">SECURITY PILLAR 02</span>
-                <h5 class="text-xl font-semibold text-slate-900 mt-3 mb-2">內建資訊隔離：各部門互不干涉</h5>
+                <h5 class="text-xl font-semibold text-slate-900 mt-3 mb-2">資訊隔離：各部互不干涉</h5>
                 <p class="text-base text-slate-700 leading-relaxed">
-                  系統內建嚴格的<strong class="font-semibold text-slate-900">權限沙盒與資訊隔離機制</strong>。研發部、業務部、財務部與品保部各自擁有獨立運作空間，數位助理僅能存取該部門核准授權之檔案範圍，<strong class="font-semibold text-brand-teal">不同部門之間彼此不會互相存取或產生資料干涉</strong>，完整符合企業內控稽核標準。
+                  內建嚴格<strong class="font-semibold text-slate-900">權限沙盒與資訊隔離</strong>。研發、業務、財務與品保各自獨立運作，助理僅存取授權範圍，<strong class="font-semibold text-brand-teal">各部門彼此不互相存取或干涉</strong>，完整符合內控稽核。
                 </p>
               </div>
               <div class="mt-4 pt-3 border-t border-slate-200 text-sm font-mono font-semibold text-teal-800">
-                保障：權限最小化原則 × 跨部零越權存取
+                保障：最小權限 × 跨部零越權存取
               </div>
             </div>
 
             <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-brand-blue flex flex-col justify-between">
               <div>
                 <span class="px-2.5 py-0.5 text-xs font-mono font-semibold bg-brand-blue text-white rounded">SECURITY PILLAR 03</span>
-                <h5 class="text-xl font-semibold text-slate-900 mt-3 mb-2">高度客製化配置：專屬各崗位需求</h5>
+                <h5 class="text-xl font-semibold text-slate-900 mt-3 mb-2">客製配置：貼合各部需求</h5>
                 <p class="text-base text-slate-700 leading-relaxed">
-                  無須全公司套用單一僵化設定。各部門與個別同仁皆可在企業治理規範下，<strong class="font-semibold text-slate-900">依自身業務邏輯設定專屬數位助理的作業規範、格式偏好與追蹤項目</strong>；配合 AI 專案經理之 0→1 部門內訓，讓每個團隊都擁有最契合自身習慣的專屬輔助能力。
+                  不套用單一僵化設定。各部門與同仁皆可在治理規範下，<strong class="font-semibold text-slate-900">依自身業務設定專屬助理規範、格式偏好與追蹤項</strong>；搭配 0→1 內訓，貼合各團隊日常習慣。
                 </p>
               </div>
               <div class="mt-4 pt-3 border-t border-slate-200 text-sm font-mono font-semibold text-brand-blue">
-                保障：一套底座 × 彈性滿足六大部門專屬需求
+                保障：單一底座 × 彈性滿足六部需求
               </div>
             </div>
           </div>
@@ -1693,28 +1689,28 @@
         <div class="bg-slate-900 text-white rounded-2xl p-7 sm:p-8 border border-slate-700 shadow-lg space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <span class="px-3 py-1 text-xs font-mono font-semibold bg-emerald-950 text-emerald-300 border border-emerald-700 rounded">
-              ZONE 04｜全球商轉時程與本規劃書最終結語
+              ZONE 04｜全球商轉時程與結語
             </span>
             <span class="px-3 py-1 text-xs font-mono font-semibold bg-sky-950 text-sky-300 border border-sky-700 rounded">
-              COMMERCIAL LAUNCH｜預計明年（2027）全球正式上線商轉
+              COMMERCIAL LAUNCH｜預計明年（2027）全球正式商轉
             </span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-7 space-y-3">
-              <h4 class="text-2xl font-semibold text-white">為何高創現在啟動規劃，正是搶占先機的最佳時間點？</h4>
+              <h4 class="text-2xl font-semibold text-white">為何現在啟動規劃，正是搶占先機的最佳時點？</h4>
               <p class="text-lg text-slate-200 leading-relaxed">
-                Gemini Minis 預計於<strong class="text-sky-300 font-semibold">明年（2027 年）在全球正式上線並進入商業運轉階段</strong>。企業能否在新技術商轉首日即刻收穫實質回報，關鍵在於<strong class="text-white font-semibold">前置整備是否到位</strong>——包含確定性產品知識庫的建置、六大部門標準化流程的梳理，以及「AI 執行、人工確認」0→1 協作習慣的建立。
+                Gemini Minis 預計於<strong class="text-sky-300 font-semibold">明年（2027 年）在全球正式上線商轉</strong>。企業能否於商轉首日即刻收穫回報，關鍵在<strong class="text-white font-semibold">前置整備是否到位</strong>——包括確定性知識庫整建、六部門標準流程梳理，以及「AI 執行、人工確認」0→1 協作習慣建立。
               </p>
               <p class="text-lg text-slate-200 leading-relaxed">
-                現在由專職 AI 專案經理進駐打好基礎，待明年全球商轉正式啟動時，高創即可無縫銜接，讓 7×24 企業級數位助理在嚴謹人工把關下全面發揮省時提質效益，成為支撐全球業務成長與品質卓越的長期優勢。
+                此刻由專職 AI 專案經理進駐打好基礎，待明年全球商轉啟動時，高創即可無縫銜接，在嚴謹人工把關下發揮省時提質效益，成為支撐全球成長的長期優勢。
               </p>
             </div>
 
             <div class="lg:col-span-5 bg-slate-800/90 border border-slate-700 rounded-xl p-6 space-y-4">
               <div class="text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">NEXT STEP｜建議後續推進方式</div>
               <p class="text-base text-slate-200 leading-relaxed">
-                本規劃書係基於高創科技現行公開組織配置與產業定位所擬定之營運藍圖。為確保首階段執行完全貼合貴司最迫切之營運目標，誠摯建議安排一次 <strong class="text-white">30 分鐘面對面交流</strong>，共同確認蔡總最優先推動之 1～2 個部門切口，即可迅速展開基線盤點與落地規劃。
+                本規劃書依高創現行組織配置與產業定位擬定。為確保首階段執行完全貼合貴司最迫切目標，誠摯建議安排 <strong class="text-white">30 分鐘面對面交流</strong>，鎖定蔡總最優先推動之 1～2 個部門切口，即可迅速展開盤點與落地。
               </p>
               <div class="pt-3 border-t border-slate-700 flex items-center justify-between text-sm">
                 <span class="text-slate-400">規劃提案人</span>
