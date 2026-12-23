@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>創客應用技術 (IADIY) 數據轉換與 AI 營運槓桿導入建議書｜郭奕正 敬呈 胡廸生 總經理</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --accent-blue: #1d4ed8;
+      --accent-teal: #0f766e;
+      --surface-muted: #f8fafc;
+      --border-soft: #e2e8f0;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-link.active {
+      color: #1d4ed8;
+      border-bottom-color: #1d4ed8;
+      font-weight: 700;
+    }
+    .filter-btn {
+      transition: all 0.18s ease;
+    }
+    .filter-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .card-elevated {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-elevated:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .section-divider {
+      border-top: 1px solid #e2e8f0;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { font-size: 12pt; }
+      .card-elevated { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm shrink-0">IA</span>
+          <div class="truncate">
+            <div class="text-sm font-bold text-slate-900 truncate">創客應用技術 IADIY｜前導戰略建議書</div>
+            <div class="text-xs text-slate-500 truncate">敬呈 胡廸生 總經理｜郭奕正 (Genos Kuo)</div>
+          </div>
+        </div>
+        <nav class="hidden md:flex items-center gap-6 h-full" id="topNav">
+          <a href="#ch1" class="nav-link h-full inline-flex items-center border-b-2 border-transparent text-sm font-medium text-slate-600 hover:text-slate-900">01 企業脈象</a>
+          <a href="#ch2" class="nav-link h-full inline-flex items-center border-b-2 border-transparent text-sm font-medium text-slate-600 hover:text-slate-900">02 行銷戰情室</a>
+          <a href="#ch3" class="nav-link h-full inline-flex items-center border-b-2 border-transparent text-sm font-medium text-slate-600 hover:text-slate-900">03 三大戰場</a>
+          <a href="#ch4" class="nav-link h-full inline-flex items-center border-b-2 border-transparent text-sm font-medium text-slate-600 hover:text-slate-900">04 職能對焦</a>
+          <a href="#ch5" class="nav-link h-full inline-flex items-center border-b-2 border-transparent text-sm font-medium text-slate-600 hover:text-slate-900">05 面談議程</a>
+        </nav>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 tabular-nums">
+            12/30 16:00 世貿 4A09
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section: Executive Briefing Cover -->
+  <section class="bg-slate-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-wrap items-center gap-2.5 mb-5">
+        <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-slate-900 text-white">Executive Briefing</span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">致 創客應用技術有限公司 胡廸生 總經理</span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">面試前 3 分鐘快速對焦版</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 leading-tight max-w-4xl">
+        從「光電樣品商城」到「高毛利 JDM 轉換引擎」：<br class="hidden sm:inline" />
+        <span class="text-blue-700">數據分析 × MIS 治理 × 24 人團隊 AI 槓桿藍圖</span>
+      </h1>
+
+      <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
+        胡總您好，感謝您親自透過 104 邀約面談。針對貴司現階段正處於「跨國光電模組銷售、邊緣 AI 方案升級與 ISO 制度建置」的關鍵擴張期，我在見面前先就公開資訊與官網動線完成初步盤點，整理成這份五章對焦簡報——讓您在 12/30 見面前，即可直觀評估我如何直接為公司帶來<strong>高單價轉換效益</strong>與<strong>團隊工時減負</strong>。
+      </p>
+
+      <!-- Structured Metadata Grid -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">目標企業與官方網站</div>
+          <div class="mt-1.5 text-sm font-bold text-slate-900">創客應用技術有限公司 (IADIY)</div>
+          <a href="https://www.iadiy.com" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block text-xs font-medium text-blue-700 hover:underline break-all">
+            https://www.iadiy.com ↗
+          </a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">台北據點與聯絡電話</div>
+          <div class="mt-1.5 text-sm font-bold text-slate-900">台北世貿中心 4樓 4A09室</div>
+          <div class="mt-1 text-xs text-slate-600">台北市信義區信義路五段5號｜<span class="tabular-nums font-medium">02-2709-2373</span></div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">應徵與邀約職務</div>
+          <div class="mt-1.5 text-sm font-bold text-slate-900">網路行銷分析 / MIS AI應用</div>
+          <div class="mt-1 text-xs text-slate-600">邀約職稱：MIS AI應用工程師</div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">提案人與預約面談</div>
+          <div class="mt-1.5 text-sm font-bold text-slate-900">郭奕正 (Genos Kuo)</div>
+          <div class="mt-1 text-xs text-slate-600 tabular-nums">2026/12/30 (三) 16:00｜實機演示</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+    <!-- ==================== CHAPTER 01 ==================== -->
+    <section id="ch1" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="px-2.5 py-1 rounded-md bg-blue-700 text-white text-xs font-bold tracking-wider tabular-nums">CHAPTER 01</span>
+        <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Business Diagnosis</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+        我看懂的 IADIY：不是純零件電商，而是「樣品引流 → 高毛利 JDM」飛輪
+      </h2>
+      <p class="mt-3 text-base text-slate-600 leading-relaxed max-w-3xl">
+        傳統硬體廠往往卡在「會做產品、卻抓不到海外精準客戶」；貴司最難得的優勢，是以光電工程整合為本體，透過多語系線上商城直接接觸全球研發工程師，並以標準評估樣品作為敲門磚，向後延伸至高單價的客製設計與量產製造（JDM／ODM）。
+      </p>
+
+      <!-- Strategic Flywheel Cards -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="card-elevated p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded">成長動能一</span>
+            <span class="text-xl font-black text-slate-200 tabular-nums">01</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-slate-900">光電感測 × 邊緣 AI 雙引擎升級</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            從雷射模組、高功率雷射頭、影像感測到低功耗電子紙，正進一步結合 <strong>IntelliGienic 邊緣 AI 運算</strong>與嵌入式 Linux BSP 整合方案，從賣單顆模組邁向高附加價值的完整感測系統。
+          </p>
+        </div>
+
+        <div class="card-elevated p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">成長動能二</span>
+            <span class="text-xl font-black text-slate-200 tabular-nums">02</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-slate-900">CES 2027 國際曝光與歐美日精準獲客</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            以歐美日高階工業、機器人與生醫光電買家為主力，結合 <strong>Google 關鍵字精準獲客</strong>與國際大展（如 CES 2027），核心勝出關鍵在於「高單價客製轉換率」，而非衝刺低毛利的虛胖流量。
+          </p>
+        </div>
+
+        <div class="card-elevated p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded">成長動能三</span>
+            <span class="text-xl font-black text-slate-200 tabular-nums">03</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-slate-900">24 人精實艦隊的「制度正規化」轉折</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            同步擴充電子／韌體研發、QA 品保、JDM 專案與財務管理，並推進未來 <strong>ISO 9001 品管制度</strong>。在多工協作架構下，每位成員的工時都極為珍貴，必須用系統與 AI 放大整體人均產值。
+          </p>
+        </div>
+      </div>
+
+      <!-- Executive Pain Point Summary Box -->
+      <div class="mt-6 bg-slate-50 border border-slate-200 rounded-xl p-6">
+        <div class="text-sm font-bold text-slate-900 mb-3">為什麼這個時間點需要「網路行銷分析 ＋ MIS AI應用」複合戰力？</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-white rounded-lg p-4 border border-slate-200">
+            <div class="font-bold text-slate-900">痛點 A｜官網選型與客製轉換斷層</div>
+            <p class="mt-1.5 text-slate-600 leading-relaxed">光電模組波長、焦距、功率等參數繁複，海外 RD 下載規格書後若缺乏即時導購與追蹤，極易流失高價值 JDM 詢價單。</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 border border-slate-200">
+            <div class="font-bold text-slate-900">痛點 B｜流量、樣品與專案數據分散</div>
+            <p class="mt-1.5 text-slate-600 leading-relaxed">廣告投放、官網行為、展會名單與後端詢價若未打通歸因，老闆難以一眼判讀哪類關鍵字或產品線真正貢獻高毛利訂單。</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 border border-slate-200">
+            <div class="font-bold text-slate-900">痛點 C｜多工團隊受困重複性文書</div>
+            <p class="mt-1.5 text-slate-600 leading-relaxed">QA 撰寫 8D／CAPA 報告、JDM 追料與 ISO 文件建置、客服回覆技術規格，皆可透過安全合規的內部 AI 工具縮減一半工時。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 02 (INTERACTIVE DASHBOARD) ==================== -->
+    <section id="ch2" class="scroll-mt-24 section-divider pt-16">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-md bg-blue-700 text-white text-xs font-bold tracking-wider tabular-nums">CHAPTER 02</span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Interactive Marketing & Data Analytics Demo</span>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          模擬示意數據（Demo Data）｜入職後串接 GA4 / Google Ads / 官網資料庫
+        </span>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+        B2B 跨境行銷分析與 AI 轉換戰情室（實作原型演示）
+      </h2>
+      <p class="mt-3 text-base text-slate-600 leading-relaxed max-w-3xl">
+        數據分析師的價值不在於事後匯出靜態 Excel，而在於<strong>即時定位轉換斷點、優化每一分廣告預算的 ROI，並驗證 AI 工具導入後的實質效益</strong>。胡總可直接點擊下方「市場別」與「產品線」按鈕，體驗連動式高管決策儀表板與自動生成的分析師洞察。
+      </p>
+
+      <!-- Interactive Filter Bar -->
+      <div class="mt-7 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">海外市場維度：</span>
+          <button class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 cursor-pointer" data-filter-type="region" data-value="global">全部海外市場</button>
+          <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 cursor-pointer" data-filter-type="region" data-value="useu">歐美市場 (US / EU)</button>
+          <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 cursor-pointer" data-filter-type="region" data-value="jp">日本市場 (JP)</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">產品線：</span>
+          <button class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 cursor-pointer" data-filter-type="product" data-value="all">全產品線</button>
+          <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 cursor-pointer" data-filter-type="product" data-value="laser">雷射與光達模組</button>
+          <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 cursor-pointer" data-filter-type="product" data-value="vision">影像與邊緣 AI 方案</button>
+          <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 cursor-pointer" data-filter-type="product" data-value="epaper">電子紙與感測應用</button>
+        </div>
+      </div>
+
+      <!-- 4 KPI Summary Cards -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card-elevated p-5">
+          <div class="text-xs font-semibold text-slate-500">季累計有效客製詢價 (Qualified RFQ)</div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-rfq" class="text-3xl font-black text-slate-900 tabular-nums">148</span>
+            <span class="text-xs font-bold text-slate-500">件</span>
+          </div>
+          <div id="kpi-rfq-sub" class="mt-1.5 text-xs font-semibold text-emerald-700 tabular-nums">▲ +28.4% 導入 AI 導購模擬增幅</div>
+        </div>
+
+        <div class="card-elevated p-5">
+          <div class="text-xs font-semibold text-slate-500">標準樣品 → JDM 專案轉換率</div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-conv" class="text-3xl font-black text-blue-700 tabular-nums">19.6%</span>
+          </div>
+          <div id="kpi-conv-sub" class="mt-1.5 text-xs font-semibold text-slate-600 tabular-nums">目標基線：14.0%（+5.6 pt）</div>
+        </div>
+
+        <div class="card-elevated p-5">
+          <div class="text-xs font-semibold text-slate-500">平均單筆有效詢價成本 (CPL)</div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-cpl" class="text-3xl font-black text-slate-900 tabular-nums">$42.5</span>
+            <span class="text-xs font-bold text-slate-500">USD</span>
+          </div>
+          <div id="kpi-cpl-sub" class="mt-1.5 text-xs font-semibold text-emerald-700 tabular-nums">▼ -21.8% 清洗無效關鍵字後</div>
+        </div>
+
+        <div class="card-elevated p-5">
+          <div class="text-xs font-semibold text-slate-500">24 人團隊內部 AI 月省工時</div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-hours" class="text-3xl font-black text-emerald-700 tabular-nums">164</span>
+            <span class="text-xs font-bold text-slate-500">小時 / 月</span>
+          </div>
+          <div id="kpi-hours-sub" class="mt-1.5 text-xs font-semibold text-slate-600 tabular-nums">約當釋放 1.0 位專職工程行政產能</div>
+        </div>
+      </div>
+
+      <!-- 4 Charts Grid (2x2) -->
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Chart 1: B2B Funnel -->
+        <div class="card-elevated p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">1. B2B 高單價五層轉換漏斗分析</h3>
+              <p class="text-xs text-slate-500 mt-0.5">追蹤海外 RD 從進站、下載規格書到發起 JDM 客製詢價的流失斷點</p>
+            </div>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 shrink-0">漏斗歸因</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="funnelChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Channel ROI & CPL -->
+        <div class="card-elevated p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">2. 獲客管道 ROI × 有效詢價成本 (CPL)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">比較 Google Ads、SEO、CES 2027 展後追蹤與 EDM 再行銷之投報效率</p>
+            </div>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 shrink-0">預算優化</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="channelChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 3: AI Impact Trend -->
+        <div class="card-elevated p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">3. 導入 AI 選型導購前後之轉換率趨勢</h3>
+              <p class="text-xs text-slate-500 mt-0.5">模擬傳統靜態規格頁 vs. AI 參數導購與多語自動分流之 6 個月對比</p>
+            </div>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700 shrink-0">AI 效益驗證</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="aiTrendChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 4: Data Governance & MIS Health -->
+        <div class="card-elevated p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">4. MIS 數據治理與自動化管線健康度</h3>
+                <p class="text-xs text-slate-500 mt-0.5">呼應職缺資料庫維護、品質監控與跨部門報表自動化需求</p>
+              </div>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 shrink-0">資料品質</span>
+            </div>
+
+            <div class="space-y-4 mt-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-slate-700">GA4 / Ads / 官網詢價單自動清洗覆蓋率</span>
+                  <span id="gov-clean" class="text-slate-900 tabular-nums font-bold">96.4%</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                  <div id="gov-clean-bar" class="bg-blue-700 h-2.5 rounded-full transition-all duration-300" style="width: 96.4%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-slate-700">垃圾表單與非目標詢價自動過濾率</span>
+                  <span id="gov-spam" class="text-slate-900 tabular-nums font-bold">92.8%</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                  <div id="gov-spam-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 92.8%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-slate-700">週報／月度管理報表自動化生成比例</span>
+                  <span id="gov-auto" class="text-slate-900 tabular-nums font-bold">88.0%</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                  <div id="gov-auto-bar" class="bg-slate-800 h-2.5 rounded-full transition-all duration-300" style="width: 88.0%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-slate-700">ISO / RMA 異常數據結構化歸檔完成度</span>
+                  <span id="gov-iso" class="text-slate-900 tabular-nums font-bold">84.5%</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                  <div id="gov-iso-bar" class="bg-amber-600 h-2.5 rounded-full transition-all duration-300" style="width: 84.5%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>資料稽核邏輯：去重、欄位校驗、UTM 完整歸因</span>
+            <span class="font-semibold text-emerald-700">● 系統健康度優</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Analyst Insight Box -->
+      <div class="mt-6 bg-blue-50/70 border-l-4 border-blue-700 rounded-r-xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="text-sm font-black text-blue-950 tracking-wide">
+            分析師決策洞察（Analyst Actionable Insight）
+          </div>
+          <span id="insight-tag" class="text-xs font-bold px-2.5 py-0.5 rounded bg-white text-blue-800 border border-blue-200">
+            視角：全部海外市場 × 全產品線
+          </span>
+        </div>
+        <p id="insight-diagnosis" class="text-sm text-slate-800 leading-relaxed font-medium">
+          【數據診斷】目前整體漏斗最大斷點落在「規格書下載 → 樣品／JDM 詢價」，顯示海外工程師對產品感興趣，但比對波長、介面與客製可行性時耗時過長。
+        </p>
+        <p id="insight-action" class="mt-2 text-sm text-blue-900 leading-relaxed">
+          【建議落地動作】優先於高流量產品頁導入 AI 規格選型導購與一鍵客製需求單，並將 CES 2027 展後名單與 Google Ads 長尾字轉換資料整併進統一追蹤看板，將廣告預算集中於高毛利 JDM 關鍵詞。
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 03 ==================== -->
+    <section id="ch3" class="scroll-mt-24 section-divider pt-16">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="px-2.5 py-1 rounded-md bg-blue-700 text-white text-xs font-bold tracking-wider tabular-nums">CHAPTER 03</span>
+        <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Execution Architecture</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+        三大核心戰場落地規劃與 90 天務實推進節奏
+      </h2>
+      <p class="mt-3 text-base text-slate-600 leading-relaxed max-w-3xl">
+        針對貴司職缺羅列的 9 項職責，我不採取零散打雜的執行方式，而是收斂為<strong>「對外放大轉換、對內釋放工時、底層穩固資料」</strong>三大戰場，並嚴守資安隔離與現場優先原則，所有細節將於入職盤點後以真實基線校準。
+      </p>
+
+      <!-- Three Pillars -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Pillar 1 -->
+        <div class="card-elevated p-6 flex flex-col">
+          <div class="text-xs font-bold text-blue-700 uppercase tracking-wider">戰場一｜對外營收槓桿</div>
+          <h3 class="mt-2 text-lg font-bold text-slate-900">官網行銷優化與高毛利轉換工程</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+            <li>• <strong>GA4 與廣告歸因重構</strong>：釐清歐美日關鍵字與自然搜尋流量，淘汰只點不買的無效字，壓低 CPL。</li>
+            <li>• <strong>AI 規格選型與多語導購</strong>：協助改善官網產品呈現與規格檢索體驗，縮短工程師選型到提交 RFQ 的摩擦力。</li>
+            <li>• <strong>高潛力名單分級機制</strong>：結合樣品購買與下載行為建立評分模型，讓業務優先跟進百萬級潛在 JDM 客戶。</li>
+          </ul>
+          <div class="mt-5 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">
+            對應職缺：第 3、4、5、9 項（分析、建模、圖表呈現與網站行銷改善）
+          </div>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="card-elevated p-6 flex flex-col">
+          <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider">戰場二｜對內產能放大</div>
+          <h3 class="mt-2 text-lg font-bold text-slate-900">24 人多工團隊的輕量 AI 賦能</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+            <li>• <strong>QA 與 ISO 9001 文件加速</strong>：建置標準化 Prompt 與範本，輔助整理 SIP、8D 異常分析、CAPA 與客退 RMA 紀錄。</li>
+            <li>• <strong>JDM 與業務溝通減負</strong>：輔助跨語系技術規格書初讀、詢價摘要整理與標準回覆草稿，所有對外文件維持人工終審。</li>
+            <li>• <strong>跨部門實戰微內訓</strong>：依各部門真實痛點挑選高 CP 值 AI 工具，不做空泛理論，直接帶團隊省下每週重複工時。</li>
+          </ul>
+          <div class="mt-5 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">
+            對應職缺：第 2、6 項（評估導入 AI 工具並協助跨部門落地應用）
+          </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="card-elevated p-6 flex flex-col">
+          <div class="text-xs font-bold text-slate-700 uppercase tracking-wider">戰場三｜底層系統韌性</div>
+          <h3 class="mt-2 text-lg font-bold text-slate-900">MIS 基礎治理與資料安全護欄</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+            <li>• <strong>資料庫盤點與 ETL 清洗</strong>：建立自動化資料檢核腳本，確保官網訂單、客戶名單與營運報表的準確性與完整性。</li>
+            <li>• <strong>核心機密資安分級</strong>：制定企業 AI 使用紅線——核心光學參數、PCB 設計與 BOM 清單嚴禁上傳公有雲模型訓練。</li>
+            <li>• <strong>高層決策看板常態化</strong>：將月度營運與行銷數據轉為一頁式自動化儀表板，減少各單位手動彙整報表的人力消耗。</li>
+          </ul>
+          <div class="mt-5 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">
+            對應職缺：第 1、7、8 項（MIS 建構維護、資料庫管理與品質監控）
+          </div>
+        </div>
+      </div>
+
+      <!-- 30 / 60 / 90 Days Roadmap -->
+      <div class="mt-8 bg-slate-50 border border-slate-200 rounded-xl p-6">
+        <h3 class="text-base font-bold text-slate-900 mb-4">入職前 90 天務實推進節奏（以現場盤點為準，先拿快贏再擴張）</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white border border-slate-200 rounded-lg p-4">
+            <div class="text-xs font-black text-blue-700 tabular-nums">DAY 01 – 30｜盤點止血與基線建立</div>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              接手盤點官網流量、GA4／廣告帳戶、既有資料庫與 MIS 權限；建立第一版<strong>高層行銷轉換與廣告 ROI 追蹤看板</strong>，同時訪談各 BU 鎖定 1～2 個最耗時的文書瓶頸。
+            </p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-lg p-4">
+            <div class="text-xs font-black text-emerald-700 tabular-nums">DAY 31 – 60｜首波快贏與 AI 試點上線</div>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              完成核心著陸頁與詢價動線優化建議並展開 A/B 測試；啟動首個示範單位（如 QA／JDM 或業務端）<strong>AI 工具與文件自動化工作流</strong>，同步落地企業 AI 資安規範。
+            </p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-lg p-4">
+            <div class="text-xs font-black text-slate-900 tabular-nums">DAY 61 – 90｜成效複盤與全團隊擴散</div>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              提交首季數據報告，量化檢視 CPL 降幅、詢價轉換變化與團隊節省工時；將已驗證之工作流擴散至全公司，並規劃下階段官網 AI 選型與數據自動化升級。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 04 ==================== -->
+    <section id="ch4" class="scroll-mt-24 section-divider pt-16">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="px-2.5 py-1 rounded-md bg-blue-700 text-white text-xs font-bold tracking-wider tabular-nums">CHAPTER 04</span>
+        <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Candidate Fit & Track Record</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+        關於郭奕正：為何我能一人補齊「數據 × 行銷 × AI 落地」這塊拼圖
+      </h2>
+      <p class="mt-3 text-base text-slate-600 leading-relaxed max-w-3xl">
+        24 人的精實團隊不需要只會講理論的顧問，也不適合只會做單一執行的螺絲釘。我的核心定位是<strong>「能將商業痛點拆解為系統架構、並親手做出可運行成果的實戰型架構與數據分析師」</strong>。
+      </p>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card-elevated p-6">
+          <div class="text-xs font-bold text-blue-700 uppercase tracking-wider">數理與商管雙底子｜完全對齊科系門檻</div>
+          <h3 class="mt-2 text-lg font-bold text-slate-900">數學系學士 × 金融資訊研究所碩士</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            具備<strong>義守大學數學系</strong>的嚴謹邏輯建模訓練，加上<strong>國立高雄科技大學金融資訊研究所</strong>的資訊系統與量化財務視角；加上過往於研究機構與公部門專案歷練，擅長處理複雜數據結構並轉化為嚴謹的管理建議。
+          </p>
+        </div>
+
+        <div class="card-elevated p-6">
+          <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider">商業數據實戰｜雅得思集團數據分析師</div>
+          <h3 class="mt-2 text-lg font-bold text-slate-900">從數據清洗、歸因分析到決策視覺化</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            具備企業數據分析師實務經歷，熟悉從資料採集、異常清理、指標建模到高管儀表板呈現的完整鏈路，習慣直接用「轉換率、獲客成本、投資報酬率」與經營層對話。
+          </p>
+        </div>
+
+        <div class="card-elevated p-6">
+          <div class="text-xs font-bold text-slate-700 uppercase tracking-wider">全端原型與自動化｜從 0 到 1 快速交付</div>
+          <h3 class="mt-2 text-lg font-bold text-slate-900">獨立建置營運系統、AI 平台與自動化流程</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            熟稔前端介面（HTML／Tailwind／JS）、Python 自動化腳本、Supabase PostgreSQL 資料庫與雲端部署，已獨立交付多套商業級互動網頁、企業內部營運系統（排班／庫存／出貨）與自動化 CRM 推播架構。
+          </p>
+        </div>
+
+        <div class="card-elevated p-6">
+          <div class="text-xs font-bold text-amber-700 uppercase tracking-wider">跨部門賦能與務實適應｜貼近現場節奏</div>
+          <h3 class="mt-2 text-lg font-bold text-slate-900">自建企業 AI 實戰教材 × 英文技術文件閱讀</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            具備將複雜 AI 工具翻譯成非技術人員也能 30 分鐘上手的實務內訓經驗；能順暢閱讀英文技術文件與海外數據報表，並結合 AI 工具高效處理多語系行銷文案與資料整理。
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Value Strip -->
+      <div class="mt-6 bg-slate-900 text-white rounded-xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-blue-300">個人作品集與過往系統實績</div>
+          <div class="mt-1 text-base font-bold">更多已上線專案與系統畫面，除個人網站外，將於 12/30 現場以 Mac mini 實機演示</div>
+        </div>
+        <a href="https://aia-chiusociety.vercel.app/genoskuo.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-white text-slate-900 text-sm font-bold hover:bg-blue-50 transition shrink-0">
+          檢視線上作品集 ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 05 ==================== -->
+    <section id="ch5" class="scroll-mt-24 section-divider pt-16 pb-8">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="px-2.5 py-1 rounded-md bg-blue-700 text-white text-xs font-bold tracking-wider tabular-nums">CHAPTER 05</span>
+        <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Meeting Agenda & Alignment</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+        12/30 世貿 4A09 現場實機演示議程與戰略對焦
+      </h2>
+      <p class="mt-3 text-base text-slate-600 leading-relaxed max-w-3xl">
+        為了讓下週三下午的會談更聚焦高效，當天我會攜帶 <strong>Mac mini</strong> 到現場直接實機操作已上線之系統原型（若會議室備有 HDMI 螢幕或投影設備即可立即接上），並期待與胡總就以下四個核心方向對焦。
+      </p>
+
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Live Demo Agenda (5 cols) -->
+        <div class="lg:col-span-5 card-elevated p-6 bg-slate-50/60">
+          <div class="text-xs font-bold text-blue-700 uppercase tracking-wider">現場實機演示三段亮點</div>
+          <h3 class="mt-1.5 text-lg font-bold text-slate-900">Mac mini 實戰作品演示清單</h3>
+          <div class="mt-5 space-y-4">
+            <div class="flex gap-3.5">
+              <div class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">1</div>
+              <div>
+                <div class="text-sm font-bold text-slate-900">數據儀表板與自動化報表架構</div>
+                <p class="mt-1 text-xs text-slate-600 leading-relaxed">實機展示如何將跨來源零散數據清洗整合，輸出為高管一頁式決策戰情室。</p>
+              </div>
+            </div>
+            <div class="flex gap-3.5">
+              <div class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">2</div>
+              <div>
+                <div class="text-sm font-bold text-slate-900">高轉換互動網頁與全端系統實例</div>
+                <p class="mt-1 text-xs text-slate-600 leading-relaxed">實際操作已部署上線之商業互動網頁、企業內部管理系統與自動化通知管線。</p>
+              </div>
+            </div>
+            <div class="flex gap-3.5">
+              <div class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">3</div>
+              <div>
+                <div class="text-sm font-bold text-slate-900">企業跨部門 AI 賦能實戰內訓教材</div>
+                <p class="mt-1 text-xs text-slate-600 leading-relaxed">展示專為企業同仁設計的零門檻 AI 互動教學系統，驗證跨部門推廣與落地能力。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200 text-xs text-slate-600 space-y-1">
+            <div><strong>面談時間：</strong><span class="tabular-nums">2026/12/30（三）16:00</span></div>
+            <div><strong>面談地點：</strong>台北市信義區信義路五段5號 台北世貿中心 4樓 4A09室</div>
+            <div><strong>公司總機：</strong><span class="tabular-nums">02-2709-2373</span></div>
+          </div>
+        </div>
+
+        <!-- Right: 4 Executive Questions (7 cols) -->
+        <div class="lg:col-span-7 card-elevated p-6">
+          <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider">顧問式對焦提問</div>
+          <h3 class="mt-1.5 text-lg font-bold text-slate-900">期待於現場向胡總請益確認的 4 個關鍵問題</h3>
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-black text-blue-700 tabular-nums">Q1｜2027 Q1 首要戰場</div>
+              <p class="mt-1.5 text-sm font-medium text-slate-800 leading-relaxed">
+                面對即將到來的 CES 2027 與現有海外官網流量，總經理最優先希望在前三個月打通「行銷轉換」、「數據整併」還是「內部 AI 工具導入」？
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-black text-blue-700 tabular-nums">Q2｜現行系統與資料現況</div>
+              <p class="mt-1.5 text-sm font-medium text-slate-800 leading-relaxed">
+                目前 IADIY 官網後台、GA4／廣告帳戶與內部訂單資料庫是由外部廠商維護，抑或已有內部系統架構可供直接串接分析？
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-black text-blue-700 tabular-nums">Q3｜MIS 與 AI 的職務配比</div>
+              <p class="mt-1.5 text-sm font-medium text-slate-800 leading-relaxed">
+                在本職務的日常運作中，基礎 MIS 設備與網管維護、行銷數據分析、以及跨部門 AI 應用導入三者，總經理期待的時間比重為何？
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-black text-blue-700 tabular-nums">Q4｜海外業務協作與語文邊界</div>
+              <p class="mt-1.5 text-sm font-medium text-slate-800 leading-relaxed">
+                針對歐美日海外市場，本職務主要定位為後端數據分析、英文規格文件整理與網站行銷優化，抑或需直接參與外部客戶英文口語會議？
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Executive Footer -->
+  <footer class="bg-slate-50 border-t border-slate-200 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <div class="text-sm font-bold text-slate-900">創客應用技術有限公司 (IADIY TECHNOLOGY Ltd.) 專屬面試前導建議書</div>
+          <div class="mt-1 text-xs text-slate-500">
+            公司地址：台北市信義區信義路五段5號 台北世界貿易中心 4樓 4A09室｜電話：02-2709-2373｜官網：https://www.iadiy.com
+          </div>
+          <div class="mt-1 text-xs text-slate-400">
+            聲明：本頁第 2 章戰情室數據為展示分析邏輯與互動架構之模擬示意資料（Demo Data），實際營運指標與執行細節將於入職盤點現場基線後精準校準。
+          </div>
+        </div>
+        <div class="text-left md:text-right shrink-0">
+          <div class="text-xs font-semibold text-slate-500">敬呈 胡廸生 總經理 鈞閱</div>
+          <div class="mt-1 text-base font-black text-slate-900">郭奕正 Genos Kuo</div>
+          <div class="text-xs text-slate-500 tabular-nums">2026 年 12 月 製作</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Dashboard & Navigation Script -->
+  <script>
+    // ==================== DATASET MATRIX (Region x Product) ====================
+    const regionMeta = {
+      global: { label: '全部海外市場', mult: 1.0, cplMult: 1.0, convBonus: 0, hourMult: 1.0 },
+      useu:   { label: '歐美市場 (US / EU)', mult: 0.62, cplMult: 1.12, convBonus: 1.4, hourMult: 0.68 },
+      jp:     { label: '日本市場 (JP)', mult: 0.38, cplMult: 0.86, convBonus: -1.8, hourMult: 0.52 }
+    };
+
+    const productMeta = {
+      all:    { label: '全產品線', baseRfq: 148, baseConv: 19.6, baseCpl: 42.5, baseHours: 164, funnel: [18500, 4620, 1480, 390, 148], channelsRoi: [4.2, 5.8, 6.4, 3.6], channelsCpl: [46, 28, 35, 31], trendBase: [11.2, 11.8, 12.1, 11.9, 12.4, 12.6], trendAi: [11.2, 13.4, 15.8, 17.5, 18.9, 19.6], gov: [96.4, 92.8, 88.0, 84.5] },
+      laser:  { label: '雷射與光達模組', baseRfq: 64, baseConv: 21.8, baseCpl: 39.0, baseHours: 72, funnel: [7400, 2050, 710, 185, 64], channelsRoi: [4.8, 6.2, 5.9, 3.9], channelsCpl: [41, 25, 36, 29], trendBase: [13.0, 13.2, 13.6, 13.5, 14.0, 14.2], trendAi: [13.0, 15.2, 17.8, 19.6, 21.0, 21.8], gov: [97.2, 94.1, 90.5, 88.0] },
+      vision: { label: '影像與邊緣 AI 方案', baseRfq: 52, baseConv: 22.4, baseCpl: 48.2, baseHours: 64, funnel: [6800, 1680, 520, 132, 52], channelsRoi: [3.9, 5.4, 7.8, 3.4], channelsCpl: [52, 31, 33, 34], trendBase: [10.8, 11.4, 11.9, 12.2, 12.5, 13.0], trendAi: [10.8, 14.0, 17.2, 19.5, 21.3, 22.4], gov: [95.8, 91.5, 86.2, 82.0] },
+      epaper: { label: '電子紙與感測應用', baseRfq: 32, baseConv: 15.2, baseCpl: 36.8, baseHours: 48, funnel: [4300, 890, 250, 73, 32], channelsRoi: [3.6, 4.9, 5.1, 4.2], channelsCpl: [38, 24, 34, 26], trendBase: [9.5, 9.8, 10.0, 10.2, 10.1, 10.4], trendAi: [9.5, 11.0, 12.4, 13.6, 14.5, 15.2], gov: [96.0, 93.0, 87.5, 85.0] }
+    };
+
+    const insightCopy = {
+      'global-all': {
+        diag: '【數據診斷】整體漏斗最大斷點位於「規格書下載 → 樣品／JDM 詢價」，顯示海外工程師對產品具明確興趣，但跨模組比對參數與確認客製邊界的阻力偏高；同時 CES 2027 與自然搜尋（SEO）帶來最高單筆價值。',
+        act:  '【建議落地動作】優先於高流量產品頁導入 AI 規格選型導購與一鍵客製 RFQ 表單，並建立 GA4＋Google Ads 長尾字清洗規則，將預算向高毛利 JDM 精準詞集中。'
+      },
+      'useu-all': {
+        diag: '【數據診斷】歐美客戶點擊與樣品採購決策速度快，但 Google Ads 單筆詢價成本（CPL）高出日區約 25%，主要消耗在寬泛字詞與非量產型的個人創客流量。',
+        act:  '【建議落地動作】針對歐美市場收緊關鍵字否定清單並導入表單企業網域自動判別（Lead Scoring），將高階工業與機器人研發商直接分流至業務優先跟進佇列。'
+      },
+      'jp-all': {
+        diag: '【數據診斷】日本區規格書（Datasheet）下載率顯著高於平均，但直接送出客製詢價的週期較長，反映日商 RD 在導入前需要更完整的可靠度驗證與品質制度背書。',
+        act:  '【建議落地動作】針對日文流量於規格頁強化 ISO 9001／品質測試規範說明，並搭配 AI 日文技術問答與評估報告自動追蹤流程，縮短日系大廠初次評估週期。'
+      },
+      'vision': {
+        diag: '【數據診斷】影像感測結合 IntelliGienic 邊緣 AI 方案在 CES 2027 展會渠道的預估 ROI 表現最為突出，單案客單價高，但客戶在評估嵌入式平台（如 NXP／Rockchip）相容性時技術門檻高。',
+        act:  '【建議落地動作】打造「感測模組 × 邊緣運算板」AI 組合選型頁與展後專屬 QR 追蹤漏斗，第一時間接住展會高意願 RD 名單並縮短技術規格往返工時。'
+      },
+      'laser': {
+        diag: '【數據診斷】雷射與光達模組屬於貴司最成熟的核心護城河，自然搜尋（SEO）與回購客戶轉換穩健，目前主要機會在於從標準雷射頭買家挖掘客製光學整合專案。',
+        act:  '【建議落地動作】在標準樣品出貨後第 14 天啟動自動化技術關懷與客製評估觸發（EDM Automation），搭配 AI 整理過往客訴與 RMA 案例，提升 JDM 升級轉換率。'
+      },
+      'epaper': {
+        diag: '【數據診斷】電子紙與 IoT 感測的獲客成本（CPL）最低，適合開發新興低功耗智慧應用客戶，但目前單筆訂單轉入大型客製案的比例仍有拉升空間。',
+        act:  '【建議落地動作】於官網新增典型應用場景導覽（如醫療、智慧標籤、工業儀表），透過 AI 自動生成多語應用案例摘要，協助海外 PM 快速評估導入可行性。'
+      }
+    };
+
+    let currentRegion = 'global';
+    let currentProduct = 'all';
+
+    // ==================== CHART INITIALIZATION ====================
+    Chart.defaults.font.family = "'Inter', 'Noto Sans TC', sans-serif";
+    Chart.defaults.color = '#475569';
+
+    const funnelChart = new Chart(document.getElementById('funnelChart'), {
+      type: 'bar',
+      data: {
+        labels: ['廣告與搜尋進站', '進入產品規格頁', '下載規格書', '標準樣品下單', 'JDM 客製詢價'],
+        datasets: [{
+          label: '季累計次數 / 件數',
+          data: [],
+          backgroundColor: ['#cbd5e1', '#94a3b8', '#60a5fa', '#2563eb', '#0f766e'],
+          borderRadius: 6,
+          barThickness: 22
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` ${ctx.raw.toLocaleString()} 次 / 件`
+            }
+          }
+        },
+        scales: {
+          x: {
+            type: 'logarithmic',
+            grid: { color: '#f1f5f9' },
+            ticks: {
+              callback: (v) => [10, 100, 1000, 10000].includes(v) ? v.toLocaleString() : ''
+            }
+          },
+          y: { grid: { display: false } }
+        }
+      }
+    });
+
+    const channelChart = new Chart(document.getElementById('channelChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Google Ads', '自然搜尋 SEO', 'CES 2027 追蹤', 'EDM 再行銷'],
+        datasets: [
+          {
+            type: 'bar',
+            label: '預估行銷 ROI (倍)',
+            data: [],
+            backgroundColor: '#1d4ed8',
+            borderRadius: 6,
+            yAxisID: 'y',
+            barPercentage: 0.55
+          },
+          {
+            type: 'line',
+            label: '單筆詢價成本 CPL (USD)',
+            data: [],
+            borderColor: '#d97706',
+            backgroundColor: '#d97706',
+            borderWidth: 2.5,
+            pointRadius: 4,
+            tension: 0.25,
+            yAxisID: 'y1'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14, font: { size: 11 } } }
+        },
+        scales: {
+          y: {
+            position: 'left',
+            beginAtZero: true,
+            max: 10,
+            grid: { color: '#f1f5f9' },
+            title: { display: true, text: 'ROI (倍)', font: { size: 11 } }
+          },
+          y1: {
+            position: 'right',
+            beginAtZero: true,
+            max: 70,
+            grid: { drawOnChartArea: false },
+            title: { display: true, text: 'CPL (USD)', font: { size: 11 } }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    const aiTrendChart = new Chart(document.getElementById('aiTrendChart'), {
+      type: 'line',
+      data: {
+        labels: ['M1 (基準)', 'M2', 'M3 (首波優化)', 'M4', 'M5', 'M6 (AI 導購成熟)'],
+        datasets: [
+          {
+            label: '導入 AI 選型與分流 (%)',
+            data: [],
+            borderColor: '#0f766e',
+            backgroundColor: 'rgba(15, 118, 110, 0.08)',
+            fill: true,
+            borderWidth: 3,
+            pointRadius: 4,
+            tension: 0.3
+          },
+          {
+            label: '原靜態規格頁基線 (%)',
+            data: [],
+            borderColor: '#94a3b8',
+            borderDash: [5, 5],
+            borderWidth: 2,
+            pointRadius: 3,
+            tension: 0.3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14, font: { size: 11 } } }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            min: 6,
+            max: 28,
+            grid: { color: '#f1f5f9' },
+            ticks: { callback: (v) => v + '%' }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    // ==================== UPDATE LOGIC ====================
+    function renderDashboard() {
+      const r = regionMeta[currentRegion];
+      const p = productMeta[currentProduct];
+
+      const rfq = Math.max(12, Math.round(p.baseRfq * r.mult));
+      const conv = Math.max(8.5, +(p.baseConv + r.convBonus).toFixed(1));
+      const cpl = +(p.baseCpl * r.cplMult).toFixed(1);
+      const hours = Math.max(24, Math.round(p.baseHours * r.hourMult));
+
+      document.getElementById('kpi-rfq').textContent = rfq.toLocaleString();
+      document.getElementById('kpi-conv').textContent = conv.toFixed(1) + '%';
+      document.getElementById('kpi-conv-sub').textContent = `目標基線：${(conv - 4.8).toFixed(1)}%（+4.8 pt）`;
+      document.getElementById('kpi-cpl').textContent = '$' + cpl.toFixed(1);
+      document.getElementById('kpi-hours').textContent = hours.toLocaleString();
+      document.getElementById('kpi-hours-sub').textContent = `約當釋放 ${(hours / 160).toFixed(2)} 位專職工程行政產能`;
+
+      // Update Funnel
+      funnelChart.data.datasets[0].data = p.funnel.map((v, idx) => {
+        if (idx === 4) return rfq;
+        return Math.max(10, Math.round(v * r.mult));
+      });
+      funnelChart.update();
+
+      // Update Channel Chart
+      const roiAdj = currentRegion === 'jp' ? 0.94 : (currentRegion === 'useu' ? 1.05 : 1.0);
+      channelChart.data.datasets[0].data = p.channelsRoi.map(v => +(v * roiAdj).toFixed(1));
+      channelChart.data.datasets[1].data = p.channelsCpl.map(v => +(v * r.cplMult).toFixed(1));
+      channelChart.update();
+
+      // Update AI Trend Chart
+      aiTrendChart.data.datasets[0].data = p.trendAi.map(v => +(v + r.convBonus * 0.6).toFixed(1));
+      aiTrendChart.data.datasets[1].data = p.trendBase.map(v => +(v + r.convBonus * 0.4).toFixed(1));
+      aiTrendChart.update();
+
+      // Update Governance Bars
+      const govShift = currentRegion === 'jp' ? 0.6 : (currentRegion === 'useu' ? -0.4 : 0);
+      const govVals = p.gov.map(v => Math.min(99.5, +(v + govShift).toFixed(1)));
+      const govIds = ['clean', 'spam', 'auto', 'iso'];
+      govIds.forEach((id, i) => {
+        document.getElementById(`gov-${id}`).textContent = govVals[i].toFixed(1) + '%';
+        document.getElementById(`gov-${id}-bar`).style.width = govVals[i] + '%';
+      });
+
+      // Update Dynamic Analyst Insight
+      document.getElementById('insight-tag').textContent = `視角：${r.label} × ${p.label}`;
+      let copyObj = insightCopy[`${currentRegion}-${currentProduct}`] || insightCopy[currentProduct] || insightCopy[`${currentRegion}-all`] || insightCopy['global-all'];
+      if (currentProduct !== 'all' && currentRegion !== 'global') {
+        const regNote = currentRegion === 'jp'
+          ? '（日本區同步強化日文規格 QA 與品質文件背書）'
+          : '（歐美區同步搭配企業網域篩選以壓低廣告浪費）';
+        document.getElementById('insight-diagnosis').textContent = copyObj.diag;
+        document.getElementById('insight-action').textContent = copyObj.act + ' ' + regNote;
+      } else {
+        document.getElementById('insight-diagnosis').textContent = copyObj.diag;
+        document.getElementById('insight-action').textContent = copyObj.act;
+      }
+    }
+
+    // Filter Button Listeners
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.filterType;
+        const val = btn.dataset.value;
+        document.querySelectorAll(`.filter-btn[data-filter-type="${type}"]`).forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (type === 'region') currentRegion = val;
+        if (type === 'product') currentProduct = val;
+        renderDashboard();
+      });
+    });
+
+    // Scroll Spy for Sticky Header
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('#topNav .nav-link');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    // Initial Render
+    renderDashboard();
+  </script>
+</body>
+</html>
