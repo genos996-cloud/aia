@@ -416,99 +416,150 @@
     }
 
     // =========================================================================
-    // CHAPTER 00: CES 2027 WEBGL 3D SHOWCASE (IADIY x IntelliGienic)
+    // CHAPTER 00: CES 2027 WebGL 3D 實機展間（精準校準定稿版）
     // =========================================================================
     function page00HTML() {
       return `
-        <!-- CES 2027 Interactive WebGL Booth Stage -->
-        <div class="bg-[#060D1A] text-white rounded-2xl border-2 border-cyan-500/40 shadow-2xl overflow-hidden">
-          <!-- Booth Top Telemetry Bar -->
-          <div class="px-6 py-4 bg-gradient-to-r from-[#081529] via-[#0B2239] to-[#081529] border-b border-cyan-500/30 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <span class="px-2.5 py-1 text-xs font-mono font-bold bg-cyan-500 text-slate-950 rounded tracking-wider">LIVE WEBGL DEMO</span>
-              <span class="text-sm font-mono text-cyan-300">IADIY × IntelliGienic｜CES 2027 LAS VEGAS</span>
+        <!-- WebGL 3D Interactive Stage Card -->
+        <div class="relative bg-[#050c18] rounded-2xl overflow-hidden shadow-xl border border-slate-700/80">
+          <!-- WebGL Canvas Mount Container -->
+          <div id="ces-webgl-stage" class="w-full h-[460px] sm:h-[520px] cursor-grab active:cursor-grabbing select-none relative"></div>
+
+          <!-- Top-Left Overlay -->
+          <div class="pointer-events-none absolute top-4 left-4 sm:top-5 sm:left-5 space-y-1.5 max-w-[66%]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 rounded">
+                LIVE WEBGL DEMO
+              </span>
+              <span class="text-xs font-mono text-slate-300 tracking-wide">
+                IADIY × IntelliGienic｜CES 2027
+              </span>
             </div>
-            <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300">
-              <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700">JAN 6–9 · VENETIAN EXPO</span>
-              <span class="px-2.5 py-1 rounded bg-teal-950 text-teal-300 border border-teal-700 font-semibold">BOOTH 52171</span>
+            <div class="text-xs font-mono text-sky-300/90 tracking-wider">
+              JAN 6–9 · LAS VEGAS · VENETIAN EXPO <strong class="text-white">BOOTH 52171</strong>
             </div>
+            <div class="text-[11px] font-mono text-teal-300 tracking-[0.18em] uppercase pt-0.5">
+              Sense. Move. Respond.
+            </div>
+            <h3 class="text-lg sm:text-2xl font-semibold text-white tracking-tight leading-snug">
+              4WD Rover &amp; Interactive E-Paper Demos
+            </h3>
+            <p class="text-xs text-slate-400">
+              拖曳滑鼠 360° 檢視光電整合結構・滾輪縮放視角
+            </p>
           </div>
 
-          <!-- 3D Canvas Viewport -->
-          <div class="relative w-full h-[460px] sm:h-[520px] bg-[#040A14]">
-            <div id="cesWebGLContainer" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+          <!-- Top-Right MFG & QA Badge -->
+          <div class="pointer-events-none hidden sm:block absolute top-5 right-5 bg-slate-900/80 backdrop-blur-md border border-sky-400/30 rounded-xl px-4 py-2.5 text-right">
+            <div class="text-[10px] font-mono text-slate-400 tracking-widest uppercase">MFG &amp; QA Dual-Engine</div>
+            <div class="text-sm font-mono font-semibold text-sky-300 mt-0.5">Active Alignment ≤ 0.5 mrad</div>
+            <div class="text-xs font-mono text-emerald-300">Cpk ≥ 1.33 · FPY ≥ 98.5%</div>
+          </div>
 
-            <!-- HUD Overlay Top-Left -->
-            <div class="pointer-events-none absolute top-4 left-5 space-y-1">
-              <div class="text-xs font-mono tracking-widest text-cyan-400 uppercase">Sense. Move. Respond.</div>
-              <div class="text-2xl font-bold text-white tracking-tight">4WD Rover &amp; Interactive E-Paper</div>
-              <div class="text-xs font-mono text-slate-400">拖曳滑鼠 360° 檢視光電整合結構・滾輪縮放</div>
+          <!-- Exploded Mode Subsystem Legend (auto-shown in Mode 03) -->
+          <div id="ces-explode-legend" class="pointer-events-none hidden absolute right-4 bottom-20 sm:right-5 sm:bottom-16 bg-slate-950/85 backdrop-blur-md border border-teal-400/40 rounded-xl p-3 space-y-1 text-[11px] font-mono text-slate-200">
+            <div class="text-teal-300 font-semibold mb-1">EXPLODED SUBSYSTEMS</div>
+            <div><span class="text-sky-400">▲ 01</span> Laser Sensing &amp; LiDAR</div>
+            <div><span class="text-emerald-400">● 02</span> Embedded Carrier &amp; ISP PCB</div>
+            <div><span class="text-cyan-300">▶ 03</span> Vision &amp; Custom Optics</div>
+            <div><span class="text-slate-300">■ 04</span> 4WD Chassis + E-Paper HMI</div>
+          </div>
+
+          <!-- Bottom Bar: Mode Controls & Status -->
+          <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <button type="button" data-ces-mode="0" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-sky-500/25 border-sky-400 text-white shadow-sm">
+                01｜CES 展台全景
+              </button>
+              <button type="button" data-ces-mode="1" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-slate-900/80 border-slate-600/80 text-slate-300 hover:border-sky-400/60 hover:text-white">
+                02｜LiDAR 雷射掃描
+              </button>
+              <button type="button" data-ces-mode="2" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-slate-900/80 border-slate-600/80 text-slate-300 hover:border-teal-400/60 hover:text-white">
+                03｜光電模組爆炸拆解
+              </button>
+              <button type="button" data-ces-mode="3" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-slate-900/80 border-slate-600/80 text-slate-300 hover:border-emerald-400/60 hover:text-white">
+                04｜4WD 行駛動態
+              </button>
             </div>
-
-            <!-- HUD Overlay Top-Right -->
-            <div class="pointer-events-none hidden sm:block absolute top-4 right-5 bg-slate-950/80 backdrop-blur border border-cyan-500/30 rounded-xl px-4 py-3 text-right font-mono">
-              <div class="text-[11px] text-cyan-400">MFG &amp; QA DUAL-ENGINE</div>
-              <div class="text-sm text-white font-semibold mt-0.5">Active Alignment ≤ 0.5 mrad</div>
-              <div class="text-xs text-emerald-400 mt-0.5">Cpk ≥ 1.33 · FPY ≥ 98.5%</div>
-            </div>
-
-            <!-- Interactive Mode Controls Bottom Bar -->
-            <div class="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex flex-wrap items-center gap-2">
-                <button id="btnModeBooth" onclick="setCESMode('booth')" class="ces-btn ces-btn-active px-3.5 py-2 text-xs font-mono rounded-lg bg-slate-900/90 text-slate-200 border border-slate-700 hover:border-cyan-400">
-                  01｜CES 展台全景
-                </button>
-                <button id="btnModeLidar" onclick="setCESMode('lidar')" class="ces-btn px-3.5 py-2 text-xs font-mono rounded-lg bg-slate-900/90 text-slate-200 border border-slate-700 hover:border-cyan-400">
-                  02｜LiDAR 雷射掃描
-                </button>
-                <button id="btnModeExplode" onclick="setCESMode('explode')" class="ces-btn px-3.5 py-2 text-xs font-mono rounded-lg bg-slate-900/90 text-slate-200 border border-slate-700 hover:border-cyan-400">
-                  03｜光電模組爆炸拆解
-                </button>
-                <button id="btnModeDrive" onclick="setCESMode('drive')" class="ces-btn px-3.5 py-2 text-xs font-mono rounded-lg bg-slate-900/90 text-slate-200 border border-slate-700 hover:border-cyan-400">
-                  04｜4WD 行駛動態
-                </button>
-              </div>
-              <div id="cesModeStatus" class="hidden md:block text-xs font-mono text-cyan-300 bg-slate-950/85 border border-cyan-500/30 px-3 py-1.5 rounded-lg">
-                STATUS: BOOTH SHOWCASE ACTIVE
-              </div>
+            <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700/80 text-[11px] font-mono text-emerald-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="ces-stage-status">STATUS: BOOTH SHOWCASE ACTIVE</span>
             </div>
           </div>
         </div>
 
-        <!-- Official-Style Product & JDM Platform Specification -->
-        <div class="bg-white border-2 border-slate-200 rounded-2xl p-7 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
-            <div>
-              <span class="section-pill bg-blue-100 text-brand-blue">IADIY JDM PLATFORM｜ONE-STOP OPTOELECTRONIC INTEGRATION</span>
-              <h3 class="text-2xl font-semibold text-slate-900 mt-1">Custom Optoelectronic &amp; Embedded System Engineering</h3>
+        <!-- Architecture & Subsystem Specs Card (Exact Alignment with iadiy.com) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
+            <div class="space-y-1">
+              <span class="section-pill bg-blue-100 text-brand-blue">
+                IADIY JDM PLATFORM｜ONE-STOP OPTOELECTRONIC INTEGRATION
+              </span>
+              <h3 class="text-2xl font-semibold text-slate-900 mt-1">
+                Custom Optoelectronic &amp; Embedded System Engineering
+              </h3>
             </div>
-            <span class="text-sm font-mono font-semibold text-brand-teal">ISO 13485 · IATF 16949 · 48h Feasibility SLA</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-300 rounded">
+                Taiwan R&amp;D · Strict NDA
+              </span>
+              <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-teal-50 text-teal-900 border border-teal-200 rounded">
+                Built to ISO 13485 &amp; IATF 16949 Standards · 48h Feasibility SLA
+              </span>
+            </div>
           </div>
 
           <p class="text-lg text-slate-700 leading-relaxed">
-            對齊 IADIY 官網旗艦整合架構：將<strong>機器視覺、雷射感測（LiDAR）、邊緣運算（Edge AI）與超低功耗戶外可視電子紙</strong>整合於單一平台，從 Day-1 DFM（可製造性設計）一路推進至跨區量產支援。此 3D 展間亦直接驗證我能將貴司硬體優勢轉化為<strong>高轉換率的前端互動行銷與採購前體驗</strong>。
+            對齊 IADIY 官網旗艦整合架構：將<strong>機器視覺、雷射感測（LiDAR）、邊緣運算（Edge AI）與超低功耗戶外可視電子紙</strong>整合於單一平台，依 ISO 13485 與 IATF 16949 標準建置，從 Day-1 DFM（可製造性設計）一路支援至多區供應鏈量產。此互動式 3D 展間亦驗證前端數位展示能力，可將精密硬體架構轉化為<strong>直覺、具說服力之採購前與展會互動體驗</strong>。
           </p>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 interactive-grid">
-            <div class="interactive-card rounded-xl p-5 border-t-4 border-t-cyan-500">
-              <div class="text-xs font-mono font-semibold text-cyan-700 mb-1">SUBSYSTEM 01</div>
+          <!-- 4 Core Subsystems -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 interactive-grid">
+            <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-brand-blue">
+              <div class="text-xs font-mono font-bold text-brand-blue mb-1">SUBSYSTEM 01</div>
               <h4 class="text-lg font-semibold text-slate-900">Laser Sensing &amp; LiDAR</h4>
-              <p class="text-sm text-slate-600 mt-1.5">ToF 測距、雷射測距儀與線雷射模組，提供 360° 環境空間感知與精準避障。</p>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                ToF 測距、雷射測距儀與線雷射模組，支援精準空間測距、環境感知與自主避障應用。
+              </p>
             </div>
-            <div class="interactive-card rounded-xl p-5 border-t-4 border-t-brand-blue">
-              <div class="text-xs font-mono font-semibold text-brand-blue mb-1">SUBSYSTEM 02</div>
+            <div class="interactive-card teal-accent rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-brand-teal">
+              <div class="text-xs font-mono font-bold text-brand-teal mb-1">SUBSYSTEM 02</div>
               <h4 class="text-lg font-semibold text-slate-900">Vision &amp; Custom Optics</h4>
-              <p class="text-sm text-slate-600 mt-1.5">MIPI / USB / 熱成像與非球面光學鏡頭（Aspherical Lenses），主動對焦精度 ≤ 0.5 mrad。</p>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                MIPI / USB / 熱成像與非球面光學鏡頭（Aspherical Lenses），主動對準（Active Alignment）光軸精度 ≤ 0.5 mrad。
+              </p>
             </div>
-            <div class="interactive-card teal-accent rounded-xl p-5 border-t-4 border-t-brand-teal">
-              <div class="text-xs font-mono font-semibold text-brand-teal mb-1">SUBSYSTEM 03</div>
+            <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-slate-800">
+              <div class="text-xs font-mono font-bold text-slate-600 mb-1">SUBSYSTEM 03</div>
               <h4 class="text-lg font-semibold text-slate-900">Embedded Carrier &amp; ISP</h4>
-              <p class="text-sm text-slate-600 mt-1.5">ARM / RISC-V 載板、Linux 系統與 Edge AI 邊緣推論，實現毫秒級即時控制響應。</p>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                ARM / RISC-V 載板、Linux 系統與 Edge AI 邊緣運算架構，提供低延遲影像處理與即時控制響應。
+              </p>
             </div>
-            <div class="interactive-card rounded-xl p-5 border-t-4 border-t-slate-800">
-              <div class="text-xs font-mono font-semibold text-slate-700 mb-1">SUBSYSTEM 04</div>
+            <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-sky-500">
+              <div class="text-xs font-mono font-bold text-sky-600 mb-1">SUBSYSTEM 04</div>
               <h4 class="text-lg font-semibold text-slate-900">Low-Power E-Paper</h4>
-              <p class="text-sm text-slate-600 mt-1.5">陽光下清晰可視（Sunlight-Readable）戶外互動 HMI 顯示器，超低功耗長時運作。</p>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                陽光下清晰可視（Sunlight-Readable）戶外互動 HMI 顯示器，兼具超低功耗與長時穩定運作特性。
+              </p>
+            </div>
+          </div>
+
+          <!-- End-to-End Workflow & Service Commitments Strip -->
+          <div class="bg-slate-900 text-white rounded-xl px-5 py-3.5 border border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 text-sm font-medium">
+              <span class="text-slate-200"><span class="font-mono text-sky-400 font-semibold">01</span> Hardware Sourcing</span>
+              <span class="text-slate-500">→</span>
+              <span class="text-slate-200"><span class="font-mono text-teal-400 font-semibold">02</span> System Integration</span>
+              <span class="text-slate-500">→</span>
+              <span class="text-slate-200"><span class="font-mono text-emerald-400 font-semibold">03</span> Volume Production</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300">
+              <span><strong class="text-white">1:1</strong> Dedicated Contact</span>
+              <span class="text-slate-600">|</span>
+              <span><strong class="text-sky-300">48h</strong> Feasibility SLA</span>
+              <span class="text-slate-600">|</span>
+              <span><strong class="text-emerald-300">100%</strong> IP &amp; NDA Protection</span>
             </div>
           </div>
         </div>
