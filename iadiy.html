@@ -415,157 +415,728 @@
       }
     }
 
+   // =========================================================================
+    // CES 2027 WebGL 3D ENGINE: 4WD Rover + LiDAR + Exploded View + E-Paper Kiosk
     // =========================================================================
-    // CHAPTER 00: CES 2027 WebGL 3D 實機展間（精準校準定稿版）
-    // =========================================================================
-    function page00HTML() {
-      return `
-        <!-- WebGL 3D Interactive Stage Card -->
-        <div class="relative bg-[#050c18] rounded-2xl overflow-hidden shadow-xl border border-slate-700/80">
-          <!-- WebGL Canvas Mount Container -->
-          <div id="ces-webgl-stage" class="w-full h-[460px] sm:h-[520px] cursor-grab active:cursor-grabbing select-none relative"></div>
+    function mountCES2027Showcase(containerId) {
+      const id = containerId || 'ces-webgl-stage';
+      const container = document.getElementById(id);
+      if (!container) return;
 
-          <!-- Top-Left Overlay -->
-          <div class="pointer-events-none absolute top-4 left-4 sm:top-5 sm:left-5 space-y-1.5 max-w-[66%]">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 rounded">
-                LIVE WEBGL DEMO
-              </span>
-              <span class="text-xs font-mono text-slate-300 tracking-wide">
-                IADIY × IntelliGienic｜CES 2027
-              </span>
-            </div>
-            <div class="text-xs font-mono text-sky-300/90 tracking-wider">
-              JAN 6–9 · LAS VEGAS · VENETIAN EXPO <strong class="text-white">BOOTH 52171</strong>
-            </div>
-            <div class="text-[11px] font-mono text-teal-300 tracking-[0.18em] uppercase pt-0.5">
-              Sense. Move. Respond.
-            </div>
-            <h3 class="text-lg sm:text-2xl font-semibold text-white tracking-tight leading-snug">
-              4WD Rover &amp; Interactive E-Paper Demos
-            </h3>
-            <p class="text-xs text-slate-400">
-              拖曳滑鼠 360° 檢視光電整合結構・滾輪縮放視角
-            </p>
-          </div>
+      // Dispose any previous WebGL scene to avoid context leaks
+      if (typeof window.__cesShowcaseCleanup === 'function') {
+        window.__cesShowcaseCleanup();
+      }
 
-          <!-- Top-Right MFG & QA Badge -->
-          <div class="pointer-events-none hidden sm:block absolute top-5 right-5 bg-slate-900/80 backdrop-blur-md border border-sky-400/30 rounded-xl px-4 py-2.5 text-right">
-            <div class="text-[10px] font-mono text-slate-400 tracking-widest uppercase">MFG &amp; QA Dual-Engine</div>
-            <div class="text-sm font-mono font-semibold text-sky-300 mt-0.5">Active Alignment ≤ 0.5 mrad</div>
-            <div class="text-xs font-mono text-emerald-300">Cpk ≥ 1.33 · FPY ≥ 98.5%</div>
-          </div>
+      if (window.THREE) {
+        bootCESScene(window.THREE, container);
+        return;
+      }
 
-          <!-- Exploded Mode Subsystem Legend (auto-shown in Mode 03) -->
-          <div id="ces-explode-legend" class="pointer-events-none hidden absolute right-4 bottom-20 sm:right-5 sm:bottom-16 bg-slate-950/85 backdrop-blur-md border border-teal-400/40 rounded-xl p-3 space-y-1 text-[11px] font-mono text-slate-200">
-            <div class="text-teal-300 font-semibold mb-1">EXPLODED SUBSYSTEMS</div>
-            <div><span class="text-sky-400">▲ 01</span> Laser Sensing &amp; LiDAR</div>
-            <div><span class="text-emerald-400">● 02</span> Embedded Carrier &amp; ISP PCB</div>
-            <div><span class="text-cyan-300">▶ 03</span> Vision &amp; Custom Optics</div>
-            <div><span class="text-slate-300">■ 04</span> 4WD Chassis + E-Paper HMI</div>
-          </div>
-
-          <!-- Bottom Bar: Mode Controls & Status -->
-          <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <button type="button" data-ces-mode="0" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-sky-500/25 border-sky-400 text-white shadow-sm">
-                01｜CES 展台全景
-              </button>
-              <button type="button" data-ces-mode="1" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-slate-900/80 border-slate-600/80 text-slate-300 hover:border-sky-400/60 hover:text-white">
-                02｜LiDAR 雷射掃描
-              </button>
-              <button type="button" data-ces-mode="2" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-slate-900/80 border-slate-600/80 text-slate-300 hover:border-teal-400/60 hover:text-white">
-                03｜光電模組爆炸拆解
-              </button>
-              <button type="button" data-ces-mode="3" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-slate-900/80 border-slate-600/80 text-slate-300 hover:border-emerald-400/60 hover:text-white">
-                04｜4WD 行駛動態
-              </button>
-            </div>
-            <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700/80 text-[11px] font-mono text-emerald-300">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span id="ces-stage-status">STATUS: BOOTH SHOWCASE ACTIVE</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Architecture & Subsystem Specs Card (Exact Alignment with iadiy.com) -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
-            <div class="space-y-1">
-              <span class="section-pill bg-blue-100 text-brand-blue">
-                IADIY JDM PLATFORM｜ONE-STOP OPTOELECTRONIC INTEGRATION
-              </span>
-              <h3 class="text-2xl font-semibold text-slate-900 mt-1">
-                Custom Optoelectronic &amp; Embedded System Engineering
-              </h3>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-300 rounded">
-                Taiwan R&amp;D · Strict NDA
-              </span>
-              <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-teal-50 text-teal-900 border border-teal-200 rounded">
-                Built to ISO 13485 &amp; IATF 16949 Standards · 48h Feasibility SLA
-              </span>
-            </div>
-          </div>
-
-          <p class="text-lg text-slate-700 leading-relaxed">
-            對齊 IADIY 官網旗艦整合架構：將<strong>機器視覺、雷射感測（LiDAR）、邊緣運算（Edge AI）與超低功耗戶外可視電子紙</strong>整合於單一平台，依 ISO 13485 與 IATF 16949 標準建置，從 Day-1 DFM（可製造性設計）一路支援至多區供應鏈量產。此互動式 3D 展間亦驗證前端數位展示能力，可將精密硬體架構轉化為<strong>直覺、具說服力之採購前與展會互動體驗</strong>。
-          </p>
-
-          <!-- 4 Core Subsystems -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 interactive-grid">
-            <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-brand-blue">
-              <div class="text-xs font-mono font-bold text-brand-blue mb-1">SUBSYSTEM 01</div>
-              <h4 class="text-lg font-semibold text-slate-900">Laser Sensing &amp; LiDAR</h4>
-              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                ToF 測距、雷射測距儀與線雷射模組，支援精準空間測距、環境感知與自主避障應用。
-              </p>
-            </div>
-            <div class="interactive-card teal-accent rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-brand-teal">
-              <div class="text-xs font-mono font-bold text-brand-teal mb-1">SUBSYSTEM 02</div>
-              <h4 class="text-lg font-semibold text-slate-900">Vision &amp; Custom Optics</h4>
-              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                MIPI / USB / 熱成像與非球面光學鏡頭（Aspherical Lenses），主動對準（Active Alignment）光軸精度 ≤ 0.5 mrad。
-              </p>
-            </div>
-            <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-slate-800">
-              <div class="text-xs font-mono font-bold text-slate-600 mb-1">SUBSYSTEM 03</div>
-              <h4 class="text-lg font-semibold text-slate-900">Embedded Carrier &amp; ISP</h4>
-              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                ARM / RISC-V 載板、Linux 系統與 Edge AI 邊緣運算架構，提供低延遲影像處理與即時控制響應。
-              </p>
-            </div>
-            <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-sky-500">
-              <div class="text-xs font-mono font-bold text-sky-600 mb-1">SUBSYSTEM 04</div>
-              <h4 class="text-lg font-semibold text-slate-900">Low-Power E-Paper</h4>
-              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                陽光下清晰可視（Sunlight-Readable）戶外互動 HMI 顯示器，兼具超低功耗與長時穩定運作特性。
-              </p>
-            </div>
-          </div>
-
-          <!-- End-to-End Workflow & Service Commitments Strip -->
-          <div class="bg-slate-900 text-white rounded-xl px-5 py-3.5 border border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2.5 text-sm font-medium">
-              <span class="text-slate-200"><span class="font-mono text-sky-400 font-semibold">01</span> Hardware Sourcing</span>
-              <span class="text-slate-500">→</span>
-              <span class="text-slate-200"><span class="font-mono text-teal-400 font-semibold">02</span> System Integration</span>
-              <span class="text-slate-500">→</span>
-              <span class="text-slate-200"><span class="font-mono text-emerald-400 font-semibold">03</span> Volume Production</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300">
-              <span><strong class="text-white">1:1</strong> Dedicated Contact</span>
-              <span class="text-slate-600">|</span>
-              <span><strong class="text-sky-300">48h</strong> Feasibility SLA</span>
-              <span class="text-slate-600">|</span>
-              <span><strong class="text-emerald-300">100%</strong> IP &amp; NDA Protection</span>
-            </div>
-          </div>
-        </div>
-      `;
+      let script = document.querySelector('script[data-ces-three]');
+      if (!script) {
+        script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+        script.setAttribute('data-ces-three', '1');
+        document.head.appendChild(script);
+      }
+      script.addEventListener('load', function onLoad() {
+        script.removeEventListener('load', onLoad);
+        if (document.body.contains(container) && window.THREE) {
+          bootCESScene(window.THREE, container);
+        }
+      });
+      script.addEventListener('error', function () {
+        container.innerHTML =
+          '<div class="w-full h-full flex items-center justify-center text-sm font-mono text-slate-300 px-6 text-center">' +
+          'WebGL 模組載入失敗，請確認網路連線或瀏覽器硬體加速設定。</div>';
+      });
     }
 
+    function bootCESScene(THREE, container) {
+      const width = container.clientWidth || 960;
+      const height = container.clientHeight || 500;
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+      } catch (e) {
+        container.innerHTML =
+          '<div class="w-full h-full flex items-center justify-center text-sm font-mono text-slate-300 px-6 text-center">' +
+          '目前裝置未啟用 WebGL 繪圖支援。</div>';
+        return;
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(width, height);
+      if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) {
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+      } else if ('outputEncoding' in renderer && THREE.sRGBEncoding) {
+        renderer.outputEncoding = THREE.sRGBEncoding;
+      }
+      if ('toneMapping' in renderer && THREE.ACESFilmicToneMapping) {
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+      }
+      renderer.domElement.style.width = '100%';
+      renderer.domElement.style.height = '100%';
+      renderer.domElement.style.display = 'block';
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x050c18);
+      scene.fog = new THREE.FogExp2(0x050c18, 0.042);
+
+      const camera = new THREE.PerspectiveCamera(39, width / height, 0.1, 100);
+
+      // Lighting rig
+      scene.add(new THREE.AmbientLight(0x88b4e6, 0.48));
+      scene.add(new THREE.HemisphereLight(0x7dd3fc, 0x0b1220, 0.65));
+
+      const keyLight = new THREE.DirectionalLight(0xe0f2fe, 1.4);
+      keyLight.position.set(6, 9, 7);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x14b8a6, 1.05);
+      rimLight.position.set(-7, 5, -5);
+      scene.add(rimLight);
+
+      const accentLight = new THREE.PointLight(0x38bdf8, 1.25, 18);
+      accentLight.position.set(1.5, 3.2, 2.2);
+      scene.add(accentLight);
+
+      // Shared materials
+      const darkMetal = new THREE.MeshStandardMaterial({ color: 0x162235, metalness: 0.72, roughness: 0.34 });
+      const armorMat = new THREE.MeshStandardMaterial({ color: 0x1e2f47, metalness: 0.62, roughness: 0.28 });
+      const aluminumMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.25 });
+      const rubberMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.12, roughness: 0.88 });
+      const cyanGlowMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 1.5, roughness: 0.2, metalness: 0.1
+      });
+      const tealGlowMat = new THREE.MeshStandardMaterial({
+        color: 0x2dd4bf, emissive: 0x14b8a6, emissiveIntensity: 1.4, roughness: 0.2, metalness: 0.1
+      });
+
+      // Floor grid & Venetian Expo Booth 52171 plinth
+      const grid = new THREE.GridHelper(30, 30, 0x0ea5e9, 0x0f2744);
+      grid.position.y = -0.02;
+      scene.add(grid);
+
+      const boothGroup = new THREE.Group();
+      scene.add(boothGroup);
+
+      const plinthOuter = new THREE.Mesh(
+        new THREE.CylinderGeometry(3.45, 3.7, 0.14, 64),
+        new THREE.MeshStandardMaterial({ color: 0x0b1628, metalness: 0.55, roughness: 0.4 })
+      );
+      plinthOuter.position.set(0.55, 0.05, -0.1);
+      boothGroup.add(plinthOuter);
+
+      const plinthRim = new THREE.Mesh(
+        new THREE.TorusGeometry(3.44, 0.025, 16, 96),
+        cyanGlowMat
+      );
+      plinthRim.rotation.x = Math.PI / 2;
+      plinthRim.position.set(0.55, 0.13, -0.1);
+      boothGroup.add(plinthRim);
+
+      const innerRing = new THREE.Mesh(
+        new THREE.RingGeometry(1.88, 1.93, 64),
+        new THREE.MeshBasicMaterial({ color: 0x2dd4bf, side: THREE.DoubleSide, transparent: true, opacity: 0.55 })
+      );
+      innerRing.rotation.x = -Math.PI / 2;
+      innerRing.position.set(0, 0.125, 0);
+      boothGroup.add(innerRing);
+
+      // Subtle motion track dashes (visible in Drive mode)
+      const trackGroup = new THREE.Group();
+      const trackBars = [];
+      for (let i = 0; i < 14; i++) {
+        const zPos = -5.5 + i * 0.9;
+        [-1.18, 1.18].forEach(function (xPos) {
+          const bar = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.16, 0.48),
+            new THREE.MeshBasicMaterial({ color: 0x14b8a6, side: THREE.DoubleSide, transparent: true, opacity: 0 })
+          );
+          bar.rotation.x = -Math.PI / 2;
+          bar.position.set(xPos, 0.135, zPos);
+          trackGroup.add(bar);
+          trackBars.push(bar);
+        });
+      }
+      scene.add(trackGroup);
+
+      // Back Booth Sign Banner
+      const bannerCanvas = document.createElement('canvas');
+      bannerCanvas.width = 1024;
+      bannerCanvas.height = 220;
+      const bCtx = bannerCanvas.getContext('2d');
+      const bGrad = bCtx.createLinearGradient(0, 0, 1024, 220);
+      bGrad.addColorStop(0, '#071426');
+      bGrad.addColorStop(0.5, '#0b223d');
+      bGrad.addColorStop(1, '#071b2d');
+      bCtx.fillStyle = bGrad;
+      bCtx.fillRect(0, 0, 1024, 220);
+      bCtx.strokeStyle = 'rgba(56,189,248,0.45)';
+      bCtx.lineWidth = 4;
+      bCtx.strokeRect(10, 10, 1004, 200);
+      bCtx.fillStyle = '#38bdf8';
+      bCtx.font = 'bold 26px ui-monospace, monospace';
+      bCtx.fillText('IADIY × IntelliGienic   |   CES 2027 LAS VEGAS', 48, 72);
+      bCtx.fillStyle = '#ffffff';
+      bCtx.font = 'bold 58px system-ui, sans-serif';
+      bCtx.fillText('VENETIAN EXPO · BOOTH 52171', 48, 142);
+      bCtx.fillStyle = '#2dd4bf';
+      bCtx.font = '600 22px ui-monospace, monospace';
+      bCtx.fillText('SENSE. MOVE. RESPOND.   ·   4WD ROVER & INTERACTIVE E-PAPER DEMOS', 48, 186);
+
+      const bannerTex = new THREE.CanvasTexture(bannerCanvas);
+      const backWall = new THREE.Mesh(
+        new THREE.BoxGeometry(5.6, 1.25, 0.08),
+        [darkMetal, darkMetal, darkMetal, darkMetal, new THREE.MeshBasicMaterial({ map: bannerTex }), darkMetal]
+      );
+      backWall.position.set(0.65, 2.55, -3.15);
+      boothGroup.add(backWall);
+
+      const postMat = darkMetal;
+      [-1.95, 3.25].forEach(function (px) {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.6, 16), postMat);
+        post.position.set(px, 1.32, -3.15);
+        boothGroup.add(post);
+      });
+
+      // =====================================================================
+      // ROVER ASSEMBLY (Subsystems 01, 02, 03 + Chassis)
+      // =====================================================================
+      const roverGroup = new THREE.Group();
+      roverGroup.position.set(-0.05, 0.12, 0);
+      scene.add(roverGroup);
+
+      // Chassis Base
+      const chassisGroup = new THREE.Group();
+      roverGroup.add(chassisGroup);
+
+      const baseBody = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.34, 2.38), darkMetal);
+      baseBody.position.set(0, 0.48, 0);
+      chassisGroup.add(baseBody);
+
+      const upperDeck = new THREE.Mesh(new THREE.BoxGeometry(1.54, 0.22, 1.98), armorMat);
+      upperDeck.position.set(0, 0.72, -0.05);
+      chassisGroup.add(upperDeck);
+
+      const sideStripL = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.05, 1.65), tealGlowMat);
+      sideStripL.position.set(-0.89, 0.56, 0);
+      chassisGroup.add(sideStripL);
+      const sideStripR = sideStripL.clone();
+      sideStripR.position.x = 0.89;
+      chassisGroup.add(sideStripR);
+
+      // Front bumper & rear light
+      const bumper = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.18, 0.18), aluminumMat);
+      bumper.position.set(0, 0.4, 1.24);
+      chassisGroup.add(bumper);
+
+      const headLight = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.06, 0.05), cyanGlowMat);
+      headLight.position.set(0, 0.54, 1.2);
+      chassisGroup.add(headLight);
+
+      const tailLight = new THREE.Mesh(
+        new THREE.BoxGeometry(1.08, 0.05, 0.04),
+        new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 1.4 })
+      );
+      tailLight.position.set(0, 0.52, -1.2);
+      chassisGroup.add(tailLight);
+
+      // 4 Articulated Wheels
+      const wheelPivots = [];
+      const wheelCoords = [
+        [-1.12, 0.39, 0.82],
+        [1.12, 0.39, 0.82],
+        [-1.12, 0.39, -0.82],
+        [1.12, 0.39, -0.82]
+      ];
+      wheelCoords.forEach(function (coord) {
+        const pivot = new THREE.Group();
+        pivot.position.set(coord[0], coord[1], coord[2]);
+
+        const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.39, 0.34, 32), rubberMat);
+        tire.rotation.z = Math.PI / 2;
+        pivot.add(tire);
+
+        const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.36, 20), aluminumMat);
+        rim.rotation.z = Math.PI / 2;
+        pivot.add(rim);
+
+        const glowSide = coord[0] > 0 ? 0.175 : -0.175;
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.018, 12, 32), tealGlowMat);
+        ring.rotation.y = Math.PI / 2;
+        ring.position.x = glowSide;
+        pivot.add(ring);
+
+        // Cross spokes so spinning is clearly visible
+        const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.42, 0.05), darkMetal);
+        spoke.position.x = glowSide + (coord[0] > 0 ? 0.01 : -0.01);
+        pivot.add(spoke);
+        const spoke2 = spoke.clone();
+        spoke2.rotation.x = Math.PI / 2;
+        pivot.add(spoke2);
+
+        roverGroup.add(pivot);
+        wheelPivots.push(pivot);
+
+        // Suspension strut linking hub to chassis
+        const strut = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.14), aluminumMat);
+        strut.position.set(coord[0] * 0.84, 0.44, coord[2]);
+        chassisGroup.add(strut);
+      });
+
+      // SUBSYSTEM 03: Embedded Carrier & ISP PCB
+      const pcbGroup = new THREE.Group();
+      pcbGroup.position.set(0, 0.78, -0.05);
+      roverGroup.add(pcbGroup);
+
+      const pcbBoard = new THREE.Mesh(
+        new THREE.BoxGeometry(1.22, 0.05, 1.48),
+        new THREE.MeshStandardMaterial({ color: 0x065f46, metalness: 0.35, roughness: 0.45 })
+      );
+      pcbGroup.add(pcbBoard);
+
+      const socChip = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.09, 0.42), darkMetal);
+      socChip.position.set(0, 0.06, 0);
+      pcbGroup.add(socChip);
+
+      const heatsink = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.12, 0.38), aluminumMat);
+      heatsink.position.set(0, 0.14, 0);
+      pcbGroup.add(heatsink);
+
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.85, roughness: 0.25 });
+      [-0.48, 0.48].forEach(function (rx) {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 1.15), goldMat);
+        rail.position.set(rx, 0.04, 0);
+        pcbGroup.add(rail);
+      });
+
+      // SUBSYSTEM 02: Vision & Custom Optics Module
+      const opticsGroup = new THREE.Group();
+      opticsGroup.position.set(0, 0.68, 1.02);
+      roverGroup.add(opticsGroup);
+
+      const opticsHousing = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.3, 0.34), armorMat);
+      opticsGroup.add(opticsHousing);
+
+      const opticBeams = [];
+      [-0.24, 0.24].forEach(function (lx) {
+        const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.22, 24), darkMetal);
+        barrel.rotation.x = Math.PI / 2;
+        barrel.position.set(lx, 0, 0.2);
+        opticsGroup.add(barrel);
+
+        const lensGlass = new THREE.Mesh(
+          new THREE.CircleGeometry(0.085, 24),
+          new THREE.MeshStandardMaterial({
+            color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.9, metalness: 0.9, roughness: 0.08
+          })
+        );
+        lensGlass.position.set(lx, 0, 0.312);
+        opticsGroup.add(lensGlass);
+
+        // Optical axis alignment guide line (Active Alignment <= 0.5 mrad)
+        const bGeo = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(lx, 0, 0.32),
+          new THREE.Vector3(lx, 0, 2.35)
+        ]);
+        const bMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18 });
+        const beam = new THREE.Line(bGeo, bMat);
+        opticsGroup.add(beam);
+        opticBeams.push(beam);
+      });
+
+      // SUBSYSTEM 01: Laser Sensing & LiDAR Turret
+      const lidarGroup = new THREE.Group();
+      lidarGroup.position.set(0, 0.96, -0.05);
+      roverGroup.add(lidarGroup);
+
+      const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.54, 0.2, 32), darkMetal);
+      lidarGroup.add(pedestal);
+
+      const lidarSpinner = new THREE.Group();
+      lidarSpinner.position.y = 0.22;
+      lidarGroup.add(lidarSpinner);
+
+      const turretCore = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.38, 0.28, 32), aluminumMat);
+      lidarSpinner.add(turretCore);
+
+      const sensorBand = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.09, 32), cyanGlowMat);
+      sensorBand.position.y = 0.02;
+      lidarSpinner.add(sensorBand);
+
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.36, 0.06, 32), darkMetal);
+      cap.position.y = 0.16;
+      lidarSpinner.add(cap);
+
+      // Sweeping LiDAR fan cone + floor scan pulse
+      const scanFan = new THREE.Mesh(
+        new THREE.ConeGeometry(2.45, 0.35, 32, 1, true, 0, Math.PI * 0.45),
+        new THREE.MeshBasicMaterial({
+          color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.16, depthWrite: false
+        })
+      );
+      scanFan.rotation.x = Math.PI / 2;
+      scanFan.rotation.z = -Math.PI * 0.225;
+      scanFan.position.y = 0.02;
+      lidarSpinner.add(scanFan);
+
+      const scanPulse = new THREE.Mesh(
+        new THREE.RingGeometry(0.95, 1.04, 64),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.45, depthWrite: false })
+      );
+      scanPulse.rotation.x = -Math.PI / 2;
+      scanPulse.position.set(0, 0.04, 0);
+      roverGroup.add(scanPulse);
+
+      // LiDAR radial point cloud
+      const cloudCount = 140;
+      const cloudPos = new Float32Array(cloudCount * 3);
+      for (let i = 0; i < cloudCount; i++) {
+        const ang = (i / cloudCount) * Math.PI * 2;
+        const rad = 1.9 + Math.sin(ang * 5) * 0.35 + ((i * 17) % 10) * 0.09;
+        cloudPos[i * 3] = Math.cos(ang) * rad;
+        cloudPos[i * 3 + 1] = 0.3 + ((i * 13) % 7) * 0.11;
+        cloudPos[i * 3 + 2] = Math.sin(ang) * rad;
+      }
+      const cloudGeo = new THREE.BufferGeometry();
+      cloudGeo.setAttribute('position', new THREE.BufferAttribute(cloudPos, 3));
+      const cloudMat = new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.06, transparent: true, opacity: 0.0 });
+      const pointCloud = new THREE.Points(cloudGeo, cloudMat);
+      roverGroup.add(pointCloud);
+
+      // Exploded alignment guide lines (dashed)
+      const dashGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0.72, -0.05),
+        new THREE.Vector3(0, 2.38, -0.05)
+      ]);
+      const dashMat = new THREE.LineDashedMaterial({ color: 0x2dd4bf, dashSize: 0.12, gapSize: 0.08, transparent: true, opacity: 0 });
+      const axisLine = new THREE.Line(dashGeo, dashMat);
+      axisLine.computeLineDistances();
+      roverGroup.add(axisLine);
+
+      // =====================================================================
+      // SUBSYSTEM 04: Interactive Low-Power E-Paper Display Kiosk
+      // =====================================================================
+      const kioskGroup = new THREE.Group();
+      kioskGroup.position.set(2.38, 0.12, -0.52);
+      kioskGroup.rotation.y = -0.38;
+      scene.add(kioskGroup);
+
+      const kioskBase = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.08, 0.65), darkMetal);
+      kioskBase.position.y = 0.04;
+      kioskGroup.add(kioskBase);
+
+      const kioskPole = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.38, 0.12), aluminumMat);
+      kioskPole.position.set(0, 0.73, -0.1);
+      kioskGroup.add(kioskPole);
+
+      const panelGroup = new THREE.Group();
+      panelGroup.position.set(0, 1.62, 0);
+      panelGroup.rotation.x = -0.16;
+      kioskGroup.add(panelGroup);
+
+      const bezel = new THREE.Mesh(new THREE.BoxGeometry(1.36, 1.88, 0.09), armorMat);
+      panelGroup.add(bezel);
+
+      const epCanvas = document.createElement('canvas');
+      epCanvas.width = 512;
+      epCanvas.height = 720;
+      const epCtx = epCanvas.getContext('2d');
+      const epTex = new THREE.CanvasTexture(epCanvas);
+
+      function drawEPaper(modeLabel, modeIndex) {
+        epCtx.fillStyle = '#f1f5f9';
+        epCtx.fillRect(0, 0, 512, 720);
+
+        // Top Header Band
+        epCtx.fillStyle = '#0f172a';
+        epCtx.fillRect(0, 0, 512, 118);
+        epCtx.fillStyle = '#38bdf8';
+        epCtx.font = 'bold 20px ui-monospace, monospace';
+        epCtx.fillText('IADIY × IntelliGienic', 32, 46);
+        epCtx.fillStyle = '#ffffff';
+        epCtx.font = 'bold 34px system-ui, sans-serif';
+        epCtx.fillText('CES 2027 HMI', 32, 92);
+        epCtx.fillStyle = '#14b8a6';
+        epCtx.font = 'bold 18px ui-monospace, monospace';
+        epCtx.fillText('BOOTH 52171', 344, 46);
+
+        // Active Mode Block
+        epCtx.fillStyle = '#e2e8f0';
+        epCtx.fillRect(28, 148, 456, 74);
+        epCtx.fillStyle = '#0f766e';
+        epCtx.fillRect(28, 148, 10, 74);
+        epCtx.fillStyle = '#475569';
+        epCtx.font = 'bold 16px ui-monospace, monospace';
+        epCtx.fillText('ACTIVE DEMO STATE', 54, 178);
+        epCtx.fillStyle = '#0f172a';
+        epCtx.font = 'bold 24px ui-monospace, monospace';
+        epCtx.fillText(modeLabel, 54, 208);
+
+        // Stylized Rover Diagram Lines
+        epCtx.strokeStyle = '#0f172a';
+        epCtx.lineWidth = 3;
+        epCtx.strokeRect(28, 250, 456, 200);
+        epCtx.fillStyle = '#0f172a';
+        epCtx.font = 'bold 16px ui-monospace, monospace';
+        epCtx.fillText('OPTICAL ALIGNMENT TELEMETRY', 48, 282);
+        for (let b = 0; b < 10; b++) {
+          const barH = 35 + ((b * 19 + modeIndex * 23) % 78);
+          epCtx.fillStyle = b % 2 === 0 ? '#0284c7' : '#0f766e';
+          epCtx.fillRect(54 + b * 41, 412 - barH, 26, barH);
+        }
+        epCtx.strokeStyle = '#94a3b8';
+        epCtx.lineWidth = 2;
+        epCtx.beginPath();
+        epCtx.moveTo(46, 414);
+        epCtx.lineTo(466, 414);
+        epCtx.stroke();
+
+        // Metrics Summary
+        epCtx.fillStyle = '#0f172a';
+        epCtx.font = 'bold 20px ui-monospace, monospace';
+        epCtx.fillText('MFG & QA DUAL-ENGINE', 32, 498);
+        epCtx.fillStyle = '#334155';
+        epCtx.font = 'bold 22px ui-monospace, monospace';
+        epCtx.fillText('Active Alignment  <= 0.5 mrad', 32, 538);
+        epCtx.fillText('Process Cpk       >= 1.33', 32, 574);
+        epCtx.fillText('First Pass Yield  >= 98.5%', 32, 610);
+
+        // Footer
+        epCtx.fillStyle = '#0f172a';
+        epCtx.fillRect(0, 650, 512, 70);
+        epCtx.fillStyle = '#94a3b8';
+        epCtx.font = 'bold 16px ui-monospace, monospace';
+        epCtx.fillText('LOW-POWER E-PAPER · SUNLIGHT READABLE', 32, 691);
+
+        epTex.needsUpdate = true;
+      }
+
+      const epScreen = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.22, 1.72),
+        new THREE.MeshBasicMaterial({ map: epTex })
+      );
+      epScreen.position.z = 0.048;
+      panelGroup.add(epScreen);
+
+      // =====================================================================
+      // CAMERA ORBIT, PRESETS & INTERACTION
+      // =====================================================================
+      const presets = [
+        {
+          label: '01｜BOOTH SHOWCASE', status: 'STATUS: BOOTH SHOWCASE ACTIVE',
+          theta: 0.62, phi: 1.07, radius: 7.35, target: [0.5, 0.9, -0.2],
+          explode: 0, lidar: 0.25, drive: 0
+        },
+        {
+          label: '02｜LIDAR SCANNING', status: 'STATUS: LIDAR POINT-CLOUD SWEEP',
+          theta: 0.36, phi: 0.84, radius: 5.75, target: [-0.05, 0.92, -0.05],
+          explode: 0, lidar: 1.0, drive: 0
+        },
+        {
+          label: '03｜EXPLODED OPTICS', status: 'STATUS: SUBSYSTEM EXPLODED VIEW',
+          theta: 0.82, phi: 1.01, radius: 6.75, target: [0.05, 1.32, 0.05],
+          explode: 1.0, lidar: 0.3, drive: 0
+        },
+        {
+          label: '04｜4WD AUTONOMOUS', status: 'STATUS: 4WD ROVER DRIVE ACTIVE',
+          theta: -0.66, phi: 1.24, radius: 5.65, target: [-0.05, 0.62, 0.15],
+          explode: 0, lidar: 0.55, drive: 1.0
+        }
+      ];
+
+      let activeMode = 0;
+      let theta = presets[0].theta, targetTheta = presets[0].theta;
+      let phi = presets[0].phi, targetPhi = presets[0].phi;
+      let radius = presets[0].radius, targetRadius = presets[0].radius;
+      const curTarget = new THREE.Vector3().fromArray(presets[0].target);
+      const goalTarget = new THREE.Vector3().fromArray(presets[0].target);
+
+      let explodeFactor = 0, lidarFactor = 0.25, driveFactor = 0;
+      let userDragged = false;
+      let dragging = false;
+      let lastX = 0, lastY = 0;
+
+      drawEPaper(presets[0].label, 0);
+
+      function updateModeButtons() {
+        const btns = document.querySelectorAll('[data-ces-mode]');
+        btns.forEach(function (btn) {
+          const idx = Number(btn.getAttribute('data-ces-mode'));
+          if (idx === activeMode) {
+            btn.className = 'px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-sky-500/25 border-sky-400 text-white shadow-sm';
+          } else {
+            btn.className = 'px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-slate-900/80 border-slate-600/80 text-slate-300 hover:border-sky-400/60 hover:text-white';
+          }
+        });
+        const statusEl = document.getElementById('ces-stage-status');
+        if (statusEl) statusEl.textContent = presets[activeMode].status;
+        const legendEl = document.getElementById('ces-explode-legend');
+        if (legendEl) {
+          if (activeMode === 2) legendEl.classList.remove('hidden');
+          else legendEl.classList.add('hidden');
+        }
+      }
+
+      function setMode(idx) {
+        const p = presets[idx] || presets[0];
+        activeMode = idx;
+        userDragged = false;
+        targetTheta = p.theta;
+        targetPhi = p.phi;
+        targetRadius = p.radius;
+        goalTarget.fromArray(p.target);
+        drawEPaper(p.label, idx);
+        updateModeButtons();
+      }
+      window.setCESMode = setMode;
+
+      const modeBtns = document.querySelectorAll('[data-ces-mode]');
+      const btnHandlers = [];
+      modeBtns.forEach(function (btn) {
+        const handler = function () { setMode(Number(btn.getAttribute('data-ces-mode'))); };
+        btn.addEventListener('click', handler);
+        btnHandlers.push([btn, handler]);
+      });
+
+      function onPointerDown(e) {
+        dragging = true;
+        userDragged = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+      }
+      function onPointerMove(e) {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        targetTheta -= dx * 0.007;
+        targetPhi = Math.max(0.22, Math.min(1.42, targetPhi - dy * 0.006));
+      }
+      function onPointerUp() { dragging = false; }
+      function onWheel(e) {
+        e.preventDefault();
+        targetRadius = Math.max(3.6, Math.min(12.2, targetRadius + e.deltaY * 0.0045));
+      }
+
+      const dom = renderer.domElement;
+      dom.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+      dom.addEventListener('wheel', onWheel, { passive: false });
+
+      // Resize observer
+      const resizeObserver = new ResizeObserver(function () {
+        const nw = container.clientWidth || 1;
+        const nh = container.clientHeight || 1;
+        camera.aspect = nw / nh;
+        camera.updateProjectionMatrix();
+        renderer.setSize(nw, nh);
+      });
+      resizeObserver.observe(container);
+
+      // Render loop
+      let rafId = 0;
+      let prevTime = performance.now();
+      let elapsed = 0;
+
+      function animate(now) {
+        rafId = requestAnimationFrame(animate);
+        const dt = Math.min((now - prevTime) * 0.001, 0.05);
+        prevTime = now;
+        elapsed += dt;
+
+        const p = presets[activeMode];
+        const lerpRate = Math.min(1, dt * 4.5);
+
+        explodeFactor += (p.explode - explodeFactor) * lerpRate;
+        lidarFactor += (p.lidar - lidarFactor) * lerpRate;
+        driveFactor += (p.drive - driveFactor) * lerpRate;
+
+        if (!userDragged && activeMode === 0) {
+          targetTheta += dt * 0.08;
+        }
+
+        theta += (targetTheta - theta) * Math.min(1, dt * 5.2);
+        phi += (targetPhi - phi) * Math.min(1, dt * 5.2);
+        radius += (targetRadius - radius) * Math.min(1, dt * 5.2);
+        curTarget.lerp(goalTarget, Math.min(1, dt * 5.0));
+
+        camera.position.set(
+          curTarget.x + radius * Math.sin(phi) * Math.sin(theta),
+          curTarget.y + radius * Math.cos(phi),
+          curTarget.z + radius * Math.sin(phi) * Math.cos(theta)
+        );
+        camera.lookAt(curTarget);
+
+        // Animate LiDAR turret & scanning sweep
+        lidarSpinner.rotation.y += dt * (1.8 + lidarFactor * 5.2);
+        scanFan.material.opacity = 0.08 + lidarFactor * 0.24;
+        const pulsePhase = (elapsed * (0.65 + lidarFactor * 0.8)) % 1;
+        const pulseScale = 0.85 + pulsePhase * (1.8 + lidarFactor * 1.1);
+        scanPulse.scale.set(pulseScale, pulseScale, 1);
+        scanPulse.material.opacity = (1 - pulsePhase) * (0.28 + lidarFactor * 0.35);
+        cloudMat.opacity = lidarFactor * 0.88;
+        pointCloud.rotation.y -= dt * 0.35;
+
+        // Exploded offsets
+        pcbGroup.position.y = 0.78 + explodeFactor * 0.56;
+        opticsGroup.position.set(0, 0.68 + explodeFactor * 0.38, 1.02 + explodeFactor * 0.78);
+        lidarGroup.position.y = 0.96 + explodeFactor * 1.24;
+        kioskGroup.position.x = 2.38 + explodeFactor * 0.48;
+        dashMat.opacity = explodeFactor * 0.85;
+        opticBeams.forEach(function (beam) {
+          beam.material.opacity = 0.14 + explodeFactor * 0.46 + lidarFactor * 0.22;
+        });
+
+        // 4WD Drive animation
+        if (driveFactor > 0.01) {
+          wheelPivots.forEach(function (wp) { wp.rotation.x += dt * 7.5 * driveFactor; });
+          roverGroup.position.y = 0.12 + Math.sin(elapsed * 14) * 0.018 * driveFactor;
+        } else {
+          roverGroup.position.y = 0.12;
+        }
+        trackBars.forEach(function (bar) {
+          bar.material.opacity = driveFactor * 0.55;
+          if (driveFactor > 0.01) {
+            bar.position.z -= dt * 4.2 * driveFactor;
+            if (bar.position.z < -5.8) bar.position.z += 12.6;
+          }
+        });
+
+        renderer.render(scene, camera);
+      }
+
+      rafId = requestAnimationFrame(animate);
+
+      // Register cleanup
+      window.__cesShowcaseCleanup = function () {
+        cancelAnimationFrame(rafId);
+        resizeObserver.disconnect();
+        dom.removeEventListener('pointerdown', onPointerDown);
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        dom.removeEventListener('wheel', onWheel);
+        btnHandlers.forEach(function (pair) { pair[0].removeEventListener('click', pair[1]); });
+        scene.traverse(function (obj) {
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) {
+            if (Array.isArray(obj.material)) obj.material.forEach(function (m) { if (m.map) m.map.dispose(); m.dispose(); });
+            else { if (obj.material.map) obj.material.map.dispose(); obj.material.dispose(); }
+          }
+        });
+        renderer.dispose();
+        window.__cesShowcaseCleanup = null;
+      };
+    }
     function setCESMode(mode) {
       cesState.mode = mode;
       cesState.targetExplode = (mode === 'explode') ? 1 : 0;
