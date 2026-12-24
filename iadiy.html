@@ -946,11 +946,12 @@
       `;
     }
 
-    // =========================================================================
-    // CHAPTER 02: 個人定位、核心優勢與三階段導入規劃
+   // =========================================================================
+    // CHAPTER 02: 個人定位、核心驗證實力與三階段導入規劃
     // =========================================================================
     function page02HTML() {
       return `
+        <!-- Core Positioning -->
         <div class="bg-gradient-to-r from-brand-navy via-slate-900 to-brand-blue text-white rounded-2xl p-7 shadow-lg space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="px-3 py-1 text-xs font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40 rounded">
@@ -959,7 +960,7 @@
             <span class="text-sm font-mono text-emerald-300">數學學士 × 金融資訊碩士 × 全端 AI 系統架構</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug">
-            市面上不缺會拉圖表的 BI，缺的是「懂計量統計檢定、又能獨立把後端接通到前端」的實戰單兵。
+            市面上不缺會拉圖表的 BI，缺的是「懂計量統計檢定、又能把關整條自動化數據鏈」的實戰單兵。
           </h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
             <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4">
@@ -980,6 +981,58 @@
           </div>
         </div>
 
+        <!-- NEW: 4+1 Execution Process Verifier (Core Soft Power) -->
+        <div class="bg-white border-2 border-brand-blue/30 rounded-2xl p-7 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
+            <div>
+              <span class="section-pill bg-blue-100 text-brand-blue">CORE SOFT POWER｜核心治理定位：4+1 數據鏈驗證哲學</span>
+              <h3 class="text-2xl font-semibold text-slate-900 mt-1">我的真實價值：不讓機器人與 AI 亂跑，擔任全流程「執行過程驗證者」</h3>
+            </div>
+            <span class="text-sm font-mono font-semibold text-brand-teal">Automation × Human Verification</span>
+          </div>
+
+          <p class="text-lg text-slate-700 leading-relaxed">
+            全數位化環境下，從資料匯入、即時報表到 AI 解讀皆可高度自動化；但<strong>自動化絕不等於放任系統「自己隨便檢定」</strong>。我建構的是四層自動化數據產線，而我自身的核心軟實力，就是坐鎮中樞、確認每一個自動化節點都走在正確軌道上：
+          </p>
+
+          <!-- 4 Automated Pipeline Nodes -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 interactive-grid">
+            <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-slate-700">
+              <div class="text-xs font-mono font-bold text-slate-500 mb-1">STEP 01｜自動稽核入庫</div>
+              <div class="text-lg font-semibold text-slate-900">全自動 ETL 與防呆</div>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">全數位化數據自動執行格式清洗與異常稽核，確認無誤後自動寫入核心資料庫。</p>
+            </div>
+            <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-brand-blue">
+              <div class="text-xs font-mono font-bold text-brand-blue mb-1">STEP 02｜即時視覺化</div>
+              <div class="text-lg font-semibold text-slate-900">自動生成即時報表</div>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">數據入庫即自動觸發更新，即時產出各維度營運看板，徹底告別月底手工結算。</p>
+            </div>
+            <div class="interactive-card teal-accent rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-brand-teal">
+              <div class="text-xs font-mono font-bold text-brand-teal mb-1">STEP 03｜區間科學檢定</div>
+              <div class="text-lg font-semibold text-slate-900">選定期間量化驗算</div>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">針對決策所需的特定區間，執行平穩性、迴歸與共整合等量化檢定，過濾短期噪音。</p>
+            </div>
+            <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-sky-500">
+              <div class="text-xs font-mono font-bold text-sky-600 mb-1">STEP 04｜AI 商業解讀</div>
+              <div class="text-lg font-semibold text-slate-900">完整結果交給 AI</div>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">將經過驗算的「整份完整量化結果」交由 AI 轉譯為商業洞察，完成端到端工作流。</p>
+            </div>
+          </div>
+
+          <!-- +1 Verifier Highlight Box -->
+          <div class="bg-gradient-to-r from-brand-navy to-slate-900 text-white rounded-xl p-5 border border-sky-500/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-amber-300 tracking-wider">
+                <span>★ +1 核心中樞｜EXECUTION PROCESS VERIFIER（執行過程驗證者）</span>
+              </div>
+              <p class="text-base text-slate-100 leading-relaxed">
+                機器人與 AI 跑得再快，若沒人確認它在幹嘛、做得對不對，只會把錯誤快速放大。<strong>我扮演的是整條數據鏈「每一個節點的正確性把關者」</strong>——從源頭資料口徑、報表邏輯、統計檢定前提，到最終 AI 解讀的商業合理性，層層驗證把關，確保交付給胡總的每一份決策報告都<strong>精準、可追溯、敢拍板</strong>。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Phase Roadmap -->
         <div class="space-y-4">
           <div class="px-1">
             <span class="section-pill bg-teal-100 text-teal-900">EXECUTION ROADMAP｜入職三階段推進規劃</span>
@@ -1035,7 +1088,6 @@
         </div>
       `;
     }
-
    // =========================================================================
     // CHAPTER 03: 具體執行技術說明書（硬核規格 × 權威背書 × 白話文解讀）
     // =========================================================================
