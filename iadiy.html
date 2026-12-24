@@ -1036,24 +1036,35 @@
       `;
     }
 
-    // =========================================================================
-    // CHAPTER 03: 具體執行技術說明書（核心決戰頁）
+   // =========================================================================
+    // CHAPTER 03: 具體執行技術說明書（硬核規格 × 權威背書 × 白話文解讀）
     // =========================================================================
     function page03HTML() {
       return `
-        <div class="bg-slate-900 text-white rounded-2xl p-7 border border-slate-700 shadow-lg space-y-3">
+        <!-- Technical Manual Header + Authoritative Endorsement -->
+        <div class="bg-slate-900 text-white rounded-2xl p-7 border border-slate-700 shadow-lg space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="px-3 py-1 text-xs font-mono font-semibold bg-emerald-950 text-emerald-300 border border-emerald-700 rounded">
               ENGINEERING &amp; ECONOMETRICS SPECIFICATION MANUAL｜實作技術說明書
             </span>
-            <span class="text-xs font-mono text-sky-300">No Fluff・Production-Ready Architecture</span>
+            <span class="text-xs font-mono text-sky-300">硬核工程規格 × 老闆一眼看懂的白話轉譯</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight">
-            四大模組底層施工規格：從資料表正規化、廣告遞延歸因、計量檢定到確定性 AI 管線
+            四大模組底層施工規格：從資料清洗、廣告歸因、計量檢定到確定性 AI 管線
           </h3>
           <p class="text-lg text-slate-300 leading-relaxed">
-            本章節直接交代入職後每一層的具體資料結構、演算法模型、統計檢定前提與工程介面，作為與胡總及貴司資訊工程團隊直接對焦的技術藍本。
+            真正的專家不是把簡單的事情講得很複雜，而是能用最嚴謹的底層技術算出真相，再用最直白的話讓決策者敢下決定。以下每一項規格皆附上<strong>「實作順序、為何要做、怎麼判斷結果與白話舉例」</strong>。
           </p>
+
+          <!-- Authoritative Endorsement Banner -->
+          <div class="bg-gradient-to-r from-sky-950/90 to-teal-950/90 border border-sky-500/40 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-xs font-mono font-bold text-amber-300 tracking-wider">★ 實戰與學術雙重權威背書（非象牙塔理論）</div>
+              <div class="text-base text-slate-100 leading-relaxed">
+                本章採用的時間序列平穩性、共整合與異常偵測技術，正是 <strong>SSCI / SCI 國際頂尖期刊</strong>的黃金驗證標準，亦是 <strong>台積電（TSMC）等半導體大廠設備維修與良率工程師</strong> 用來監控機台漂移、預知保養（PdM）與抓出真實異常的實戰核心技術。
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- SPEC 01 -->
@@ -1092,6 +1103,27 @@ Dim_Product_Optics (sku_id, category[Laser/Optics/Sensor],
                 <li><strong class="text-slate-900">• 閘門三（爬蟲與異常值過濾）：</strong>對點擊率與單日詢盤量執行 <strong>IQR / Z-Score（|Z| &gt; 3）</strong> 偵測，自動標記惡意點擊、Bot 流量或內部測試單。</li>
                 <li><strong class="text-slate-900">• 閘門四（查詢效能優化）：</strong>建立 <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">Materialized Views</code>（實體化視圖）與複合索引，確保前端 BI 下鑽查詢維持毫秒級響應。</li>
               </ul>
+            </div>
+          </div>
+
+          <!-- Plain-Language Box 01 -->
+          <div class="bg-amber-50/90 border-2 border-amber-300/80 rounded-xl p-5 space-y-2.5">
+            <div class="flex items-center gap-2 text-base font-bold text-amber-900">
+              <span>💡 白話文解讀：這一步到底在做什麼？</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-base text-slate-800">
+              <div>
+                <strong class="text-amber-950 block mb-1">1. 先做什麼 → 最後做什麼</strong>
+                先收齊官網、廣告與訂單資料 → 再過濾掉爬蟲與填錯的假資料 → 最後分門別類存進乾淨的資料庫。
+              </div>
+              <div>
+                <strong class="text-amber-950 block mb-1">2. 為何要做 &amp; 如何判斷結果</strong>
+                避免「垃圾進、垃圾出」。只要隔離表沒有漏網之魚、且歐美日各國報表加總金額 100% 對得上財務帳，就代表地基合格。
+              </div>
+              <div>
+                <strong class="text-amber-950 block mb-1">3. 最簡單的白話舉例</strong>
+                就像高級餐廳的<strong>「中央廚房洗菜與農藥快篩」</strong>：先把爛菜葉（惡意點擊、測試單）挑掉、食材分類貼標籤，大廚（老闆）端上桌的報表才不會失真。
+              </div>
             </div>
           </div>
         </div>
@@ -1134,6 +1166,28 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
               </ul>
             </div>
           </div>
+
+          <!-- Plain-Language Box 02 -->
+          <div class="bg-blue-50/90 border-2 border-blue-300/80 rounded-xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-base font-bold text-blue-950">💡 白話文解讀：為什麼台積電工程師跟 SSCI 期刊都要用這套？</span>
+              <span class="text-xs font-mono font-semibold bg-blue-900 text-white px-2.5 py-1 rounded">先驗穩定 → 再看長期牽繩 → 最後調預算</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-base text-slate-800">
+              <div class="bg-white/80 rounded-lg p-3.5 border border-blue-200">
+                <strong class="text-brand-blue block mb-1">第一步：先做「遞延與飽和度」</strong>
+                <p class="text-sm leading-relaxed"><strong>為何要做：</strong>海外買家看廣告不會當天就下單。<br><strong>白話舉例：</strong>就像<strong>「吃補藥或做健身」</strong>，今天投的廣告，藥效會持續 3～6 週；但如果吃過量（飽和區），多花的錢就是浪費。看曲線何時變平，就知道該把錢挪去別的國家。</p>
+              </div>
+              <div class="bg-white/80 rounded-lg p-3.5 border border-blue-200">
+                <strong class="text-brand-blue block mb-1">第二步：再做「ADF 平穩檢定」</strong>
+                <p class="text-sm leading-relaxed"><strong>如何判斷：</strong>看 <strong>p 值是否小於 0.05</strong>。小於就代表數據穩定。<br><strong>白話舉例：</strong>就像台積電看機台震動——正常震動像<strong>「拉開會彈回來的橡皮筋（均值回歸）」</strong>；如果不平穩，代表機台漂移或市場變天了，絕對不能拿舊公式硬算。</p>
+              </div>
+              <div class="bg-white/80 rounded-lg p-3.5 border border-blue-200">
+                <strong class="text-brand-blue block mb-1">第三步：最後做「共整合檢定」</strong>
+                <p class="text-sm leading-relaxed"><strong>如何判斷：</strong>檢定通過代表有長期關係，沒過代表脫鉤。<br><strong>白話舉例：</strong>就像<strong>「主人遛狗」</strong>——狗（廣告費）跟主人（營收）各自會跑，但中間有條牽繩。只要牽繩還在，短期掉單不用慌；一旦牽繩斷了，就代表競品搶單或產品失效，必須立刻止血。</p>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- SPEC 03 -->
@@ -1171,6 +1225,25 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
               </p>
             </div>
           </div>
+
+          <!-- Plain-Language Box 03 -->
+          <div class="bg-teal-50/90 border-2 border-teal-300/80 rounded-xl p-5 space-y-2.5">
+            <div class="text-base font-bold text-teal-950">💡 白話文解讀：為什麼不能直接把 Excel 丟給 ChatGPT / AI 算？</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-base text-slate-800">
+              <div>
+                <strong class="text-teal-950 block mb-1">1. 先做什麼 → 最後做什麼</strong>
+                先用程式（計算機）算出 100% 精準數字 → 再把結果交給 AI 寫成重點摘要 → 最後由胡總與主管一鍵確認拍板。
+              </div>
+              <div>
+                <strong class="text-teal-950 block mb-1">2. 為何要做 &amp; 如何判斷結果</strong>
+                AI 很會寫文章，但「心算」常會編造數字。這套架構能讓帳目誤差為 0%，同時把每月 API 費用壓到最低。
+              </div>
+              <div>
+                <strong class="text-teal-950 block mb-1">3. 最簡單的白話舉例</strong>
+                就像<strong>「會計師先用電腦算好精準財報，再交給特助整理成 3 分鐘口頭簡報」</strong>，絕不會讓特助自己拿筆亂猜營收數字。
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- SPEC 04 -->
@@ -1182,7 +1255,7 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
             <h5 class="text-xl font-semibold text-white">四、前端互動戰情室 × 與現有資訊工程師之無縫介面</h5>
             <ul class="space-y-2 text-base text-slate-200">
               <li><strong class="text-sky-300">• 輕量高互動前端：</strong>採用 HTML5 / Tailwind CSS / Vue / ECharts，直接對接唯讀 API，讓胡總在電腦或平板隨時下鑽「國別 → 渠道 → 產品線（雷射／光學／感應器）→ 詢盤轉換」。</li>
-              <li><strong class="text-teal-300">• 清晰工程分工：</strong>不干擾現有工程師之核心系統與底層維運，我方僅需取得 <strong>Read-Only SQL View / RESTful API</strong> 權限，即可獨立完成資料中台、統計建模與前端戰情室交付。</li>
+              <li><strong class="text-teal-300">• 清晰工程分工（白話版）：</strong>不碰、不改現有工程師的核心系統，我只需要一條<strong>「唯讀水管（Read-Only View / API）」</strong>把資料接出來，就能獨立把戰情室與分析系統建好，零衝突、零風險。</li>
             </ul>
           </div>
 
@@ -1201,7 +1274,6 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
         </div>
       `;
     }
-
     window.onload = function() {
       goToPage(0);
     };
