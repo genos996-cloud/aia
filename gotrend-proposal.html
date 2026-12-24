@@ -309,10 +309,10 @@
       {
         code: '08',
         badge: 'PART 08',
-        navTitle: '技術總結｜Gemini Minis',
-        navSub: '7×24 執行者・人工終審・明年商轉',
-        title: '第八部分｜技術總結：Gemini Minis 助理架構',
-        subtitle: 'AI 高效執行、同仁確認絕對正確性——企業隔離並預計明年全球商轉'
+        navTitle: '技術總結｜兌現 QCDS',
+        navSub: '雙軌軟體・Gemini Minis・人工終審',
+        title: '第八部分｜技術總結：雙軌架構 × Gemini Minis 兌現 QCDS',
+        subtitle: '確定性底座守品質與帳務、AI 高效執行省工時、同仁 100% 終審放行'
       }
     ];
 
@@ -1499,30 +1499,38 @@
       `;
     }
 
-    // =========================================================================
-    // PART 08: 技術落地總結｜Gemini Minis 企業級 7×24 數位助理架構
+   // =========================================================================
+    // PART 08: 技術總結｜雙軌軟體架構 × Gemini Minis 兌現高創 QCDS
     // =========================================================================
     function page08HTML() {
-      const supportItems = [
+      const qcdsMatrix = [
         {
-          category: '跨表彙整與數據整理',
-          how: '自動讀取核准資料夾內之鼎新匯出表、業務進度與原料報價，依預設規則完成清洗與統計初稿。',
-          benefit: '消滅每週重複貼整與核表工時，同仁直接聚焦數字覆核與異常判讀。'
+          code: 'Q',
+          label: '品質 Quality',
+          badgeClass: 'bg-blue-100 text-brand-blue',
+          tech: '確定性底座（L1 產品知識庫、跨廠異常履歷）× Minis 自動歸檔品質回報、比對 FAE 歷史不良案例並標示待查核項。',
+          impact: '加速中和總部與廣州／廣西廠區追溯防呆，守住車用與大電流電感零規格偏差品質。'
         },
         {
-          category: '商務文件與信件歸檔',
-          how: '透過專屬信箱與資料夾工作流，將詢價單、規格書、送樣紀錄與品質回報依客戶與料號自動歸檔。',
-          benefit: '免除人工分類耗時，確保跨部門調閱資料一致、整齊有序。'
+          code: 'C',
+          label: '成本 Cost',
+          badgeClass: 'bg-teal-100 text-teal-900',
+          tech: '確定性腳本（鼎新匯出表清洗、BOM 原料波動與呆滯料看板）× Minis 承接六部門跨表彙整與週月報初稿。',
+          impact: '提早防堵原料漲價侵蝕毛利與庫存積壓；既有編制下每月保守騰出 120～400 小時產能。'
         },
         {
-          category: '標準回覆與報告初稿',
-          how: '依據高創「確定性產品知識庫」與核准範本，先期完成多語規格說明、常規報價初稿、評量題庫與週月報草稿。',
-          benefit: '同仁由從零撰寫轉為「逐項確認正確性與潤飾」，更快且品質更高。'
+          code: 'D',
+          label: '交期 Delivery',
+          badgeClass: 'bg-slate-200 text-slate-900',
+          tech: 'L2 抗流動代理底盤 × Minis 透過專屬信箱自動收件歸檔、產出常規報價初稿，並全天候巡檢訂單交期、送樣與應收帳款節點。',
+          impact: '大幅壓縮詢價到報價反應週期；遇人員請假或流動空窗時，前線營運依然穩定不斷鏈。'
         },
         {
-          category: '進度追蹤與異常預警',
-          how: '全天候檢視訂單交期、樣品追蹤、應收帳款到期與 BOM 單價異動，觸及條件即主動推送警示予窗口。',
-          benefit: '取代人工逐筆巡檢，將事後補救升級為事前確認與精準管控。'
+          code: 'S',
+          label: '服務 Service',
+          badgeClass: 'bg-emerald-100 text-emerald-900',
+          tech: '第三階段現代視覺型錄（採購前 UI/UX）× Minis 依核准知識庫快速生成多語規格說明、應用指南與替代料號檢索初稿。',
+          impact: '讓全球買家於採購前直觀看見高創替代美日大廠之優勢，加速 FAE 支援並拉高 Design-in 成交率。'
         }
       ];
 
@@ -1531,15 +1539,15 @@
         <div class="bg-gradient-to-r from-brand-navy via-slate-900 to-brand-blue text-white rounded-2xl p-7 sm:p-8 shadow-lg border border-slate-700/80 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="px-3 py-1 text-xs font-mono font-semibold uppercase tracking-widest bg-sky-500/20 text-sky-300 border border-sky-400/40 rounded">
-              TECHNOLOGY ANCHOR &amp; QUALITY ASSURANCE｜技術落地與品質總結
+              TECHNOLOGY &amp; QCDS CLOSURE｜技術總結與價值收網
             </span>
-            <span class="text-sm font-mono text-emerald-300">技術有所本・預計明年（2027）全球正式商轉</span>
+            <span class="text-sm font-mono text-emerald-300">雙軌軟體底座・預計明年（2027）全球正式商轉</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug">
-            Gemini Minis 是替同仁省時的「7×24 高效執行者」，所有最終產出的絕對正確性，100% 由人確認把關。
+            以「確定性軟體底座 × Gemini Minis」雙軌架構，把前七章藍圖直接兌現為高創的 QCDS 競爭力。
           </h3>
           <p class="text-xl text-slate-100 leading-relaxed">
-            前七章藍圖的核心技術底座即為新一代企業級數位助理 <strong class="font-semibold text-sky-300">Gemini Minis</strong>。它以具獨立工作空間與受控權限的<strong class="font-semibold text-white">「7×24 時時在線隱形助理職員」</strong>進入辦公室，專責承擔高重複前置執行作業；<strong class="font-semibold text-sky-300 underline decoration-sky-400 underline-offset-4">旨在消滅冗餘執行工時、同步提升產出品質，並以強制人工終審杜絕任何幻覺錯誤流入交付。</strong>
+            導入 AI 並非單純添購聊天工具，而是建構一套<strong class="font-semibold text-white">「底層零誤差運算 × 上層 7×24 數位執行 × 同仁 100% 終審確認」</strong>的企業軟體架構。所有規格、帳務與知識由確定性系統守住絕對準確，重複性跨表與文書作業由新一代企業助理 <strong class="font-semibold text-sky-300">Gemini Minis</strong> 承接，<strong class="font-semibold text-sky-300 underline decoration-sky-400 underline-offset-4">最終全數匯聚於品質、成本、交期與服務（QCDS）四項客戶評鑑指標。</strong>
           </p>
         </div>
 
@@ -1555,24 +1563,39 @@
             助理負責「高效執行省工時」，同仁掌握「絕對正確性確認權」
           </h4>
           <p class="text-lg text-emerald-950/90 leading-relaxed">
-            在高創運作架構中，Gemini Minis 定位明確——它是<strong>替所有同仁省下繁瑣工時的「執行者」</strong>，而非越權決策或直接對外發話的取代者。<strong>每一份報表、規格初稿、報價文件與分析摘要，最終皆須由權責同仁確認資訊絕對正確後方得交付。</strong>透過「AI 執行減負 × 人工終審確認」，不僅消滅冗餘執行所需工時，更讓同仁將省下的精力用於提升產出品質，從制度上確保<strong>完全沒有任何 AI 幻覺或推論錯誤成為最終交付的可能</strong>。
+            在高創運作架構中，Gemini Minis 定位明確——它是<strong>替所有同仁省下繁瑣工時的「執行者」</strong>，而非越權決策或直接對外發話的取代者。<strong>每一份報表、規格初稿、報價文件與異常摘要，最終皆須由權責同仁確認絕對正確後方得交付。</strong>透過「AI 執行減負 × 人工終審確認」，不僅消滅冗餘工時，更從制度上確保<strong>完全沒有任何 AI 幻覺或推論錯誤流入最終交付</strong>。
           </p>
         </div>
 
-        <!-- ZONE 1: HOW IT ENTERS THE OFFICE -->
-        <div class="bg-white border-2 border-slate-200 rounded-2xl p-7 shadow-sm space-y-5">
+        <!-- ZONE 1: DUAL-TRACK ARCHITECTURE & 4-STEP VERIFICATION LOOP -->
+        <div class="bg-white border-2 border-slate-200 rounded-2xl p-7 shadow-sm space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
             <div>
-              <span class="section-pill bg-blue-100 text-brand-blue">ZONE 01｜辦公室執行定位與覆核閉環</span>
-              <h4 class="text-2xl font-semibold text-slate-900 mt-1">7×24 全時執行前置作業，每項成果必經人工終審</h4>
+              <span class="section-pill bg-blue-100 text-brand-blue">ZONE 01｜雙軌軟體架構與覆核閉環</span>
+              <h4 class="text-2xl font-semibold text-slate-900 mt-1">確定性系統守底線 × Gemini Minis 7×24 全時執行</h4>
             </div>
-            <span class="px-3 py-1 text-xs font-mono font-semibold bg-emerald-100 text-emerald-800 rounded-md">執行者（AI）× 確認者（同仁）</span>
+            <span class="px-3 py-1 text-xs font-mono font-semibold bg-emerald-100 text-emerald-800 rounded-md">底層零容錯 × 執行者（AI）× 確認者（同仁）</span>
           </div>
 
-          <p class="text-lg text-slate-700 leading-relaxed">
-            Gemini Minis 可配置<strong class="font-semibold text-slate-900">獨立數位職員身分、專屬信箱與受控雲端資料夾工作流</strong>，支援多工並行。所有交付任務皆嚴格依循四階段閉環，兼顧速度與零失誤：
-          </p>
+          <!-- Dual-Track Architecture Cards -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 interactive-grid">
+            <div class="interactive-card rounded-xl p-5 border-l-8 border-l-brand-navy bg-slate-50/70">
+              <div class="text-xs font-mono font-semibold text-slate-500 mb-1">TRACK A｜確定性軟體底座（零幻覺・單一資料源）</div>
+              <h5 class="text-xl font-semibold text-slate-900 mb-2">ERP 外掛整合 × 知識庫 × 規則運算</h5>
+              <p class="text-base text-slate-700 leading-relaxed">
+                串接鼎新 ERP 唯讀匯出、L1 產品知識庫、跨廠品質履歷與 BOM／P&amp;L 預警規則。所有電氣規格、報價底價與財務金額皆由<strong class="font-semibold text-slate-900">確定性公式與受控資料庫</strong>掌控，不交由語言模型自由推算。
+              </p>
+            </div>
+            <div class="interactive-card teal-accent rounded-xl p-5 border-l-8 border-l-brand-teal bg-teal-50/40">
+              <div class="text-xs font-mono font-semibold text-brand-teal mb-1">TRACK B｜Gemini Minis 協作層（7×24 數位職員）</div>
+              <h5 class="text-xl font-semibold text-slate-900 mb-2">獨立信箱 × 受控資料夾 × 跨部多工並行</h5>
+              <p class="text-base text-slate-700 leading-relaxed">
+                以<strong class="font-semibold text-slate-900">獨立數位身分、專屬信箱與授權資料夾</strong>進入日常工作流，專責承接重複性整理、歸檔、初稿撰擬與異常巡檢；同仁僅需像交辦助理般審閱放行，零程式門檻即可落地。
+              </p>
+            </div>
+          </div>
 
+          <!-- 4-Step Verification Loop -->
           <div class="grid grid-cols-1 md:grid-cols-4 gap-4 interactive-grid">
             <div class="interactive-card rounded-xl p-5 bg-slate-50/80">
               <div class="text-xs font-mono font-semibold text-brand-blue mb-1.5">STEP 01｜自動觸發</div>
@@ -1583,9 +1606,9 @@
             </div>
             <div class="interactive-card rounded-xl p-5 bg-slate-50/80">
               <div class="text-xs font-mono font-semibold text-brand-blue mb-1.5">STEP 02｜消滅冗餘</div>
-              <h5 class="text-lg font-semibold text-slate-900 mb-2">依核准知識產出初稿</h5>
+              <h5 class="text-lg font-semibold text-slate-900 mb-2">依確定性知識產出初稿</h5>
               <p class="text-base text-slate-700 leading-relaxed">
-                讀取該部門核准知識庫與規則，迅速完成跨表整理、歸檔與文件初稿，替同仁省下重複工時。
+                讀取該部門核准知識庫與規則，迅速完成跨表清洗、歸檔與文件初稿，替同仁省下重複工時。
               </p>
             </div>
             <div class="interactive-card teal-accent rounded-xl p-5 bg-slate-50/80">
@@ -1605,11 +1628,14 @@
           </div>
         </div>
 
-        <!-- ZONE 2: CONCRETE SUPPORT CAPABILITIES TABLE -->
+        <!-- ZONE 2: SOFTWARE & AI ALIGNED DIRECTLY TO QCDS -->
         <div class="space-y-4">
-          <div class="px-1">
-            <span class="section-pill bg-teal-100 text-teal-900">ZONE 02｜進入高創後穩定支援之四大日常事務</span>
-            <h4 class="text-2xl font-semibold text-slate-900 mt-1">承接標準化執行作業，讓同仁省時專注品質</h4>
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div>
+              <span class="section-pill bg-teal-100 text-teal-900">ZONE 02｜技術對齊經營：軟體架構兌現 QCDS</span>
+              <h4 class="text-2xl font-semibold text-slate-900 mt-1">從「省行政工時」升級為「搶大廠訂單」的四張計分卡</h4>
+            </div>
+            <span class="text-sm font-mono text-slate-500">首尾呼應第 1 章：敬天愛人・QCDS・每天進一步</span>
           </div>
 
           <div class="bg-white border-2 border-slate-200 rounded-2xl overflow-hidden shadow-sm">
@@ -1617,17 +1643,22 @@
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="bg-brand-navy text-white text-base">
-                    <th class="py-4 px-5 font-semibold w-60">穩定支援作業類別</th>
-                    <th class="py-4 px-5 font-semibold">Gemini Minis 辦公室執行方式</th>
-                    <th class="py-4 px-5 font-semibold w-80">減省工時 × 品質提升成效</th>
+                    <th class="py-4 px-5 font-semibold w-52">QCDS 核心指標</th>
+                    <th class="py-4 px-5 font-semibold">確定性軟體底座 × Gemini Minis 辦公室執行方式</th>
+                    <th class="py-4 px-5 font-semibold w-80">高創實質經營效益（省時 × 提質）</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-200 text-base">
-                  ${supportItems.map((item, i) => `
+                  ${qcdsMatrix.map((item, i) => `
                     <tr class="${i % 2 === 0 ? 'bg-white' : 'bg-slate-50/80'} hover:bg-blue-50/50 transition">
-                      <td class="py-4 px-5 font-semibold text-brand-blue align-top">${item.category}</td>
-                      <td class="py-4 px-5 text-slate-700 align-top leading-relaxed">${item.how}</td>
-                      <td class="py-4 px-5 text-slate-900 font-medium align-top leading-relaxed">${item.benefit}</td>
+                      <td class="py-4 px-5 align-top">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg font-semibold ${item.badgeClass}">
+                          <span class="font-mono font-bold">${item.code}</span>
+                          <span>${item.label}</span>
+                        </span>
+                      </td>
+                      <td class="py-4 px-5 text-slate-700 align-top leading-relaxed">${item.tech}</td>
+                      <td class="py-4 px-5 text-slate-900 font-medium align-top leading-relaxed">${item.impact}</td>
                     </tr>
                   `).join('')}
                 </tbody>
@@ -1649,7 +1680,7 @@
                 <span class="px-2.5 py-0.5 text-xs font-mono font-semibold bg-slate-900 text-white rounded">SECURITY PILLAR 01</span>
                 <h5 class="text-xl font-semibold text-slate-900 mt-3 mb-2">企業帳號：不可用於訓練</h5>
                 <p class="text-base text-slate-700 leading-relaxed">
-                  採用<strong class="font-semibold text-slate-900">企業級商業授權帳號</strong>，具明確隱私合約條款——研發參數、報價單、供應商成本與財報<strong class="font-semibold text-brand-blue">絕不被原廠擷取用於外部模型訓練</strong>，屬於高度可信之企業級工具。
+                  採用<strong class="font-semibold text-slate-900">企業級商業授權帳號</strong>，具明確隱私合約條款——磁路設計、報價底價、供應商成本與財報<strong class="font-semibold text-brand-blue">絕不被原廠擷取用於外部模型訓練</strong>，核心智財留存專屬安全邊界。
                 </p>
               </div>
               <div class="mt-4 pt-3 border-t border-slate-200 text-sm font-mono font-semibold text-slate-700">
@@ -1662,7 +1693,7 @@
                 <span class="px-2.5 py-0.5 text-xs font-mono font-semibold bg-teal-700 text-white rounded">SECURITY PILLAR 02</span>
                 <h5 class="text-xl font-semibold text-slate-900 mt-3 mb-2">資訊隔離：各部互不干涉</h5>
                 <p class="text-base text-slate-700 leading-relaxed">
-                  內建嚴格<strong class="font-semibold text-slate-900">權限沙盒與資訊隔離</strong>。研發、業務、財務與品保各自獨立運作，助理僅存取授權範圍，<strong class="font-semibold text-brand-teal">各部門彼此不互相存取或干涉</strong>，完整符合內控稽核。
+                  內建嚴格<strong class="font-semibold text-slate-900">權限沙盒與資訊隔離</strong>。研發、業務、財務與品保各自獨立運作，助理僅存取被明確授權之資料夾，<strong class="font-semibold text-brand-teal">各部門彼此不互相存取或干涉</strong>，完整符合內控稽核。
                 </p>
               </div>
               <div class="mt-4 pt-3 border-t border-slate-200 text-sm font-mono font-semibold text-teal-800">
@@ -1698,19 +1729,19 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-7 space-y-3">
-              <h4 class="text-2xl font-semibold text-white">為何現在啟動規劃，正是搶占先機的最佳時點？</h4>
+              <h4 class="text-2xl font-semibold text-white">為何現在啟動整備，正是搶占先機的最佳時點？</h4>
               <p class="text-lg text-slate-200 leading-relaxed">
-                Gemini Minis 預計於<strong class="text-sky-300 font-semibold">明年（2027 年）在全球正式上線商轉</strong>。企業能否於商轉首日即刻收穫回報，關鍵在<strong class="text-white font-semibold">前置整備是否到位</strong>——包括確定性知識庫整建、六部門標準流程梳理，以及「AI 執行、人工確認」0→1 協作習慣建立。
+                Gemini Minis 預計於<strong class="text-sky-300 font-semibold">明年（2027 年）在全球正式上線商轉</strong>。企業能否於商轉首日即刻轉化為實質 QCDS 優勢，關鍵在<strong class="text-white font-semibold">前置整備是否到位</strong>——包含確定性產品知識庫整建、六部門標準流程梳理，以及「AI 執行、人工確認」0→1 協作習慣建立。
               </p>
               <p class="text-lg text-slate-200 leading-relaxed">
-                此刻由專職 AI 專案經理進駐打好基礎，待明年全球商轉啟動時，高創即可無縫銜接，在嚴謹人工把關下發揮省時提質效益，成為支撐全球成長的長期優勢。
+                此刻由專職 AI 專案經理進駐打好軟體與流程地基，前期投入完全不浪費；待明年全球商轉啟動時，高創即可無縫升級，在嚴謹人工把關下放大省時提質複利，成為支撐全球成長的長期護城河。
               </p>
             </div>
 
             <div class="lg:col-span-5 bg-slate-800/90 border border-slate-700 rounded-xl p-6 space-y-4">
               <div class="text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">NEXT STEP｜建議後續推進方式</div>
               <p class="text-base text-slate-200 leading-relaxed">
-                本規劃書依高創現行組織配置與產業定位擬定。為確保首階段執行完全貼合貴司最迫切目標，誠摯建議安排 <strong class="text-white">30 分鐘面對面交流</strong>，鎖定蔡總最優先推動之 1～2 個部門切口，即可迅速展開盤點與落地。
+                本規劃書依高創現行組織配置與 QCDS 產業定位擬定。為確保首階段執行完全貼合貴司最迫切目標，誠摯建議安排 <strong class="text-white">30 分鐘面對面交流</strong>，鎖定蔡總最優先推動之 1～2 個部門切口，即可迅速展開盤點與落地。
               </p>
               <div class="pt-3 border-t border-slate-700 flex items-center justify-between text-sm">
                 <span class="text-slate-400">規劃提案人</span>
