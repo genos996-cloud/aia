@@ -207,7 +207,7 @@
       </div>
     </div>
 
-    <!-- 4-Chapter Navigation List -->
+    <!-- 5-Chapter Navigation List -->
     <nav id="navList" class="flex-1 overflow-y-auto py-4 space-y-2"></nav>
 
     <!-- Bottom Footer Hint -->
@@ -246,7 +246,7 @@
         <button id="prevBtn" onclick="changePage(-1)" class="px-4 py-2 rounded-lg border-2 border-slate-300 hover:border-brand-blue hover:text-brand-blue text-slate-700 font-medium text-base transition disabled:opacity-30">
           ← 上一章
         </button>
-        <span id="pageCounter" class="font-mono text-lg font-semibold text-slate-800 px-2">01 / 04</span>
+        <span id="pageCounter" class="font-mono text-lg font-semibold text-slate-800 px-2">01 / 05</span>
         <button id="nextBtn" onclick="changePage(1)" class="px-4 py-2 rounded-lg bg-brand-blue hover:bg-blue-800 text-white font-medium text-base shadow-sm transition disabled:opacity-30">
           下一章 →
         </button>
@@ -293,6 +293,14 @@
         navSub: 'ETL・歸因・ADF/共整合・AI快路徑',
         title: '第三章｜具體執行技術說明書（Engineering & Econometrics Spec）',
         subtitle: '從資料倉儲正規化、B2B 廣告遞延歸因、計量經濟檢定到確定性 AI 工作流之完整施工規格'
+      },
+      {
+        code: '04',
+        badge: 'CHAPTER 04',
+        navTitle: '第四章｜半自動數據與 AI 流程',
+        navSub: 'AI雙重定位・五階段管線・人機分工',
+        title: '第四章｜半自動確定性數據與 AI 決策流程',
+        subtitle: '確定性系統打底 × 科學檢定把關 × AI 輔助開發與解讀（固定月費・零 API 變動成本・100% 無幻覺）'
       }
     ];
 
@@ -389,6 +397,7 @@
         case 1: return page01HTML();
         case 2: return page02HTML();
         case 3: return page03HTML();
+        case 4: return page04HTML();
       }
     }
 
@@ -1613,7 +1622,7 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
               <h5 class="text-xl font-semibold text-slate-900">杜絕假性迴歸，驗證長期均衡</h5>
               <ul class="space-y-2 text-base text-slate-700">
                 <li><strong>1. ADF 單根平穩性檢定：</strong>先驗營收與廣告序列是否為 <strong>I(0) 平穩</strong>或 <strong>I(1) 非平穩</strong>（α = 0.05）。確認平穩序列具備<strong>均值回歸特性</strong>，避免對非平穩資料直接跑 OLS 產生假性高 R²。</li>
-                <li><strong>2. Engle-Granger 共整合檢定與 ECM：</strong>若兩序列同為 I(1)，檢驗殘差 ûₜ 是否平穩；若存在共整合，進一步以<strong>誤差修正模型（ECM）</strong>觀測偏離均衡後的修正速度——精準區分「短期投放波動」與「市場結構性脫鉤」。</li>
+                <li><strong>2. Engle-Granger 共整合檢定與 ECM：</strong>若兩序列同為 I(1)，檢驗殘差 ûₜ 是否平穩；若存在共整合，進一步以<strong>誤差修正模型（ECM）</strong>觀測偏離均衡後的修正速度——精準區分「短期投放波動」與「市場結構性脫鉤」。</li>
                 <li><strong>3. 嚴格迴歸診斷與內生性防呆：</strong>導入季節性虛擬變數與匯率控制變數，必驗 <strong>VIF &lt; 5</strong>（排除共線性）、<strong>Durbin-Watson</strong>（序列相關）與異質變異數檢定，絕不把「同步相關」草率包裝成「因果導致」。</li>
               </ul>
             </div>
@@ -1721,6 +1730,239 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
             </div>
             <div class="text-sm font-mono font-semibold text-emerald-900 pt-3 border-t border-emerald-200">
               郭奕正（Genos Kuo）｜期待與胡總深入對焦
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // CHAPTER 04: 半自動確定性數據與 AI 決策流程（定稿整合版）
+    // =========================================================================
+    function page04HTML() {
+      return `
+        <!-- Core Philosophy Hero -->
+        <div class="bg-gradient-to-r from-brand-navy via-slate-900 to-brand-blue text-white rounded-2xl p-7 sm:p-8 shadow-lg border border-slate-700/80 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 text-xs font-mono font-semibold uppercase tracking-widest bg-sky-500/20 text-sky-300 border border-sky-400/40 rounded">
+              SEMI-AUTOMATED DETERMINISTIC PIPELINE｜核心設計哲學
+            </span>
+            <span class="text-sm font-mono text-emerald-300">固定月費・零 API 變動成本・100% 無幻覺</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug">
+            確定性系統打底 × 科學檢定把關 × AI 輔助開發與解讀
+          </h3>
+          <p class="text-xl font-normal text-slate-100 leading-relaxed">
+            本架構旨在將公司的廣告與商業數據，從「人工搬運、主觀推估」升級為「自動流轉、科學驗證」。底層邏輯全數以確定性程式鎖定，系統定型後<strong class="font-semibold text-sky-300">不改不壞、零重複錯誤</strong>；AI 端僅採常規月費方案運作，無需額外按量計費 API 支出。只要前端數據稽核與維護維持正確，即可確保輸出 <strong class="font-semibold text-emerald-300">100% 無幻覺</strong>，將人力資源完整留給高價值的商業判斷。
+          </p>
+        </div>
+
+        <!-- Section 1: Dual Role of AI -->
+        <div class="bg-white border-2 border-brand-blue/30 rounded-2xl p-7 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
+            <div>
+              <span class="section-pill bg-blue-100 text-brand-blue">SECTION 01｜DUAL ROLE OF AI</span>
+              <h3 class="text-2xl font-semibold text-slate-900 mt-1">一、AI 在本架構中的雙重定位</h3>
+            </div>
+            <span class="text-sm font-mono font-semibold text-brand-teal">嚴格界定 AI 使用邊界</span>
+          </div>
+
+          <p class="text-lg text-slate-700 leading-relaxed">
+            本流程嚴格界定 AI 的使用邊界，不讓模型直接接觸原始髒資料或執行底層運算，僅由 AI 承擔最具效率的兩項職能：
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 interactive-grid">
+            <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-brand-blue bg-slate-50/70">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-blue-100 text-brand-blue rounded">ROLE 01｜開發端賦能</span>
+                <span class="text-xs font-mono text-slate-500">Custom System Dev</span>
+              </div>
+              <h4 class="text-xl font-semibold text-slate-900 mb-2">1. 系統客製化開發</h4>
+              <p class="text-base text-slate-700 leading-relaxed">
+                協助快速建置與迭代符合公司實際業務邏輯的稽核腳本、資料庫結構與前端戰情室，大幅縮短開發與客製化週期。
+              </p>
+            </div>
+
+            <div class="interactive-card teal-accent rounded-2xl p-6 border-t-8 border-t-brand-teal bg-slate-50/70">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-teal-100 text-teal-900 rounded">ROLE 02｜決策端解讀</span>
+                <span class="text-xs font-mono text-slate-500">Objective Advisory</span>
+              </div>
+              <h4 class="text-xl font-semibold text-slate-900 mb-2">2. 檢定結果客觀解讀</h4>
+              <p class="text-base text-slate-700 leading-relaxed">
+                在底層程式完成統計檢定後，將收斂且具客觀依據的檢定結果交由 AI 閱讀，轉譯為管理層可直接採納的商業建議。
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-xl p-5 border border-sky-500/40">
+            <div class="text-xs font-mono font-bold text-amber-300 tracking-wider mb-1.5">
+              ★ 成本控管與零幻覺核心原則
+            </div>
+            <p class="text-base text-slate-100 leading-relaxed">
+              上述兩項環節<strong class="text-sky-300">皆以常規月費方案即可運作，無需負擔任何按量計費的 API 費用</strong>。由於所有運算皆於確定性系統內完成，AI 僅依據客觀檢定結果進行解讀，能做到 <strong class="text-emerald-300">100% 無幻覺</strong>；整套系統的準確度核心，完全取決於<strong class="text-amber-300">前期數據稽核與維護的正確性</strong>。
+            </p>
+          </div>
+        </div>
+
+        <!-- Section 2: 5-Stage End-to-End Pipeline -->
+        <div class="space-y-4">
+          <div class="px-1">
+            <span class="section-pill bg-teal-100 text-teal-900">SECTION 02｜END-TO-END PIPELINE</span>
+            <h3 class="text-2xl font-semibold text-slate-900 mt-1">二、五階段端到端作業管線</h3>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 interactive-grid">
+            <!-- Stage 1 -->
+            <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-amber-500 lg:col-span-2 bg-amber-50/30">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-amber-100 text-amber-900 rounded">STAGE 01｜系統準確度的核心關鍵</span>
+                <span class="text-xs font-mono text-slate-500">Data Sourcing &amp; Audit</span>
+              </div>
+              <h4 class="text-xl font-semibold text-slate-900 mb-3">階段 1｜源頭盤點與自動稽核</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base text-slate-700">
+                <div>
+                  <strong class="text-slate-900">• 做法：</strong>鎖定 Google Ads、Meta、LinkedIn、官網流量與 B2B 詢價單，建立統一欄位標準；資料入庫前由 Python 程式自動稽核，精準攔截重複點擊、遺漏值與異常髒資料並隔離修正。
+                </div>
+                <div>
+                  <strong class="text-slate-900">• 價值：</strong>從源頭杜絕「垃圾進、垃圾出」，確保數據維護的正確性，建立管理層可完全信任的單一真實數據源（SSOT）。
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-brand-navy">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-slate-200 text-slate-800 rounded">STAGE 02</span>
+                <span class="text-xs font-mono text-slate-500">Normalized RDBMS</span>
+              </div>
+              <h4 class="text-xl font-semibold text-slate-900 mb-3">階段 2｜資料庫正規化入庫</h4>
+              <ul class="space-y-2 text-base text-slate-700">
+                <li><strong class="text-slate-900">• 做法：</strong>通過稽核的正確資料直接寫入關聯式資料庫，透過正規化設計與主外鍵關聯，讓跨渠道、跨產品線的紀錄緊密咬合。</li>
+                <li><strong class="text-slate-900">• 價值：</strong>純工程邏輯穩定運行，將散落於各平台與個人電腦的靜態 Excel，轉化為公司永久可追溯的自有數據資產。</li>
+              </ul>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-brand-blue">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-blue-100 text-brand-blue rounded">STAGE 03</span>
+                <span class="text-xs font-mono text-slate-500">Auto-BI Dashboard</span>
+              </div>
+              <h4 class="text-xl font-semibold text-slate-900 mb-3">階段 3｜前端戰情室即時視覺化</h4>
+              <ul class="space-y-2 text-base text-slate-700">
+                <li><strong class="text-slate-900">• 做法：</strong>採前後端分離開發，前端戰情室直連資料庫，依據管理指標即時渲染圖表，實現所見即所得。</li>
+                <li><strong class="text-slate-900">• 價值：</strong>資料一入庫，戰報一鍵即時生成。徹底省去傳統分析師每日「下載 CSV → 貼進 Excel → 截圖製作週報」的低效工時。</li>
+              </ul>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="interactive-card teal-accent rounded-2xl p-6 border-t-8 border-t-brand-teal">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-teal-100 text-teal-900 rounded">STAGE 04</span>
+                <span class="text-xs font-mono text-slate-500">Statistical Testing Lab</span>
+              </div>
+              <h4 class="text-xl font-semibold text-slate-900 mb-3">階段 4｜科學數據檢定室</h4>
+              <ul class="space-y-2 text-base text-slate-700">
+                <li><strong class="text-slate-900">• 做法：</strong>系統內建獨立的統計檢定模組。針對商業假設（例如：CES 展後特定產品線的詢價成長是否具顯著性、不同海外市場的投放差異），直接執行模型運算，輸出區間範圍、檢定參數與結果。</li>
+                <li><strong class="text-slate-900">• 價值：</strong>拒絕「看圖說故事」。每一筆預算調整皆有客觀的統計顯著性作為依據，避免公司受短期隨機波動誤導而浪費行銷支出。</li>
+              </ul>
+            </div>
+
+            <!-- Stage 5 -->
+            <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-sky-500">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-sky-100 text-sky-900 rounded">STAGE 05</span>
+                <span class="text-xs font-mono text-slate-500">Deterministic AI Advisory</span>
+              </div>
+              <h4 class="text-xl font-semibold text-slate-900 mb-3">階段 5｜確定性 AI 決策輔助</h4>
+              <ul class="space-y-2 text-base text-slate-700">
+                <li><strong class="text-slate-900">• 做法：</strong>僅將階段 4「已通過科學檢定」的客觀數據與參數結果提供給 AI，由其彙整並產出結構化的商業解讀與優化方向。</li>
+                <li><strong class="text-slate-900">• 價值：</strong>以乾淨數據鎖死 AI 輸出邊界，實現 100% 無幻覺的策略輔助，將統計結果快速轉化為可執行的管理行動方案。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Human-in-the-Loop Matrix -->
+        <div class="bg-white border-2 border-slate-200 rounded-2xl p-7 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
+            <div>
+              <span class="section-pill bg-slate-200 text-slate-900">SECTION 03｜HUMAN-IN-THE-LOOP GOVERNANCE</span>
+              <h3 class="text-2xl font-semibold text-slate-900 mt-1">三、核心人機分工矩陣</h3>
+            </div>
+            <span class="text-sm font-mono font-semibold text-brand-blue">重複運算交給程式 × 商業方向留給人</span>
+          </div>
+
+          <p class="text-base text-slate-700">
+            系統刻意設計為「半自動」而非盲目全自動——將重複運算交給程式，將商業方向與品質把關留給人：
+          </p>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-brand-navy text-white text-sm font-mono">
+                  <th class="py-3.5 px-5 w-1/5">作業環節</th>
+                  <th class="py-3.5 px-5 w-2/5">系統自動承擔（Machine）</th>
+                  <th class="py-3.5 px-5 w-2/5">人類核心節點（Human）</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-base text-slate-700 bg-white">
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="py-4 px-5 font-semibold text-slate-900">1. 數據入庫</td>
+                  <td class="py-4 px-5">排程抓取、異常過濾、正規化寫入資料庫</td>
+                  <td class="py-4 px-5"><strong class="text-brand-blue">稽核維護：</strong>確認商業規則變更、覆核異常警示以維持正確性</td>
+                </tr>
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="py-4 px-5 font-semibold text-slate-900">2. 視覺呈現</td>
+                  <td class="py-4 px-5">即時更新儀表板、跨維度圖表聯動、一鍵出報表</td>
+                  <td class="py-4 px-5"><strong class="text-brand-blue">指標定義：</strong>決定符合公司現階段目標的關鍵 KPI</td>
+                </tr>
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="py-4 px-5 font-semibold text-slate-900">3. 科學檢定</td>
+                  <td class="py-4 px-5">執行統計運算、跑完模型並輸出區間與檢定參數</td>
+                  <td class="py-4 px-5"><strong class="text-brand-teal">假設選定：</strong>決定驗證的商業問題、模型與時間區間</td>
+                </tr>
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="py-4 px-5 font-semibold text-slate-900">4. 商業決策</td>
+                  <td class="py-4 px-5">AI 依檢定結果產出 100% 無幻覺的客觀解讀草案</td>
+                  <td class="py-4 px-5"><strong class="text-brand-teal">最終拍板：</strong>結合市場現況、預算與公司戰略做出最終決策</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section 4: Three Practical Advantages -->
+        <div class="space-y-4">
+          <div class="px-1">
+            <span class="section-pill bg-emerald-100 text-emerald-900">SECTION 04｜ENTERPRISE VALUE &amp; ROI</span>
+            <h3 class="text-2xl font-semibold text-slate-900 mt-1">四、架構導入的三大實務優勢</h3>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 interactive-grid">
+            <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-brand-blue">
+              <div class="text-xs font-mono font-semibold text-brand-blue mb-2">ADVANTAGE 01｜COST CONTROL</div>
+              <h4 class="text-xl font-semibold text-slate-900 mb-2">固定月費、零 API 變動成本</h4>
+              <p class="text-base text-slate-700 leading-relaxed">
+                清洗、入庫、儀表板與統計檢定全數於確定性系統內完成；AI 的系統開發與結果解讀僅需常規月費方案，無需任何按量計費 API 支出，長期維運成本完全可控。
+              </p>
+            </div>
+
+            <div class="interactive-card teal-accent rounded-2xl p-6 border-t-8 border-t-brand-teal">
+              <div class="text-xs font-mono font-semibold text-brand-teal mb-2">ADVANTAGE 02｜ZERO BUS FACTOR</div>
+              <h4 class="text-xl font-semibold text-slate-900 mb-2">系統定型穩定，消除個人黑箱</h4>
+              <p class="text-base text-slate-700 leading-relaxed">
+                架構乾淨透明，不再依賴特定人員電腦裡的「手工 Excel」。規則定型後即可長期穩定運行，不因人員異動而中斷，成為公司可長可久的數位基礎設施。
+              </p>
+            </div>
+
+            <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-slate-900">
+              <div class="text-xs font-mono font-semibold text-slate-700 mb-2">ADVANTAGE 03｜SCALABLE LEVERAGE</div>
+              <h4 class="text-xl font-semibold text-slate-900 mb-2">跨部門平行複製，發揮精實人力效益</h4>
+              <p class="text-base text-slate-700 leading-relaxed">
+                此作業管線不僅適用於廣告數據分析，未來可直接平行複製至業務端（B2B 詢價轉換追蹤）、產品端（CES 展後客戶回饋分析）與內部營運管理，以最精實的人力配置，支撐全公司的數據決策需求。
+              </p>
             </div>
           </div>
         </div>
