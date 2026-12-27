@@ -60,8 +60,8 @@
         
         <!-- 通用大標題 -->
         <div class="text-center mb-6 border-b border-slate-100 pb-5">
-            <h1 class="text-2xl font-bold text-slate-800 tracking-tight">線上課程｜免費報名</h1>
-            <p class="text-sm text-slate-500 mt-1.5">請填寫學員資料並選擇場次，完成後將為您安排上課通知！</p>
+            <h1 class="text-2xl font-bold text-slate-800 tracking-tight">線上課程｜報名表單</h1>
+            <p class="text-sm text-slate-500 mt-1.5">請填寫學員資料、選擇場次並完成核帳，送出後將為您安排上課通知！</p>
         </div>
 
         <form id="signup-form" class="space-y-6" onsubmit="submitForm(event)">
@@ -84,7 +84,6 @@
                     <option value="Facebook 粉絲專頁">Facebook 粉絲專頁</option>
                     <option value="Google 官方網站">Google 官方網站</option>
                     <option value="Line 官方社群">Line 官方社群</option>
-                    
                 </select>
             </div>
 
@@ -135,6 +134,24 @@
                     <p class="text-xs text-slate-500 mb-3">系統將根據您上方選擇的年級，自動列出專屬可報名的場次：</p>
                     <div id="dynamic-sessions-container" class="space-y-2">
                         <span class="text-xs text-slate-400">請先上方選擇「目前就讀年級」，即可載入對應場次...</span>
+                    </div>
+                </div>
+
+                <!-- 💰 核帳資訊區（對齊 lead_registrations 的 paid_amount 與 bank_last_5） -->
+                <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-4 shadow-sm">
+                    <div class="flex items-center gap-1.5 border-b border-amber-200/70 pb-2">
+                        <span class="text-base">💳</span>
+                        <h3 class="text-sm font-bold text-amber-900">轉帳核帳資訊</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm text-slate-700 mb-1.5 font-semibold">轉帳金額 <span class="text-rose-500">*</span></label>
+                            <input type="number" id="paid-amount" required min="0" inputmode="numeric" class="w-full input-field rounded-lg px-4 py-3 text-[16px] font-mono" placeholder="例如：500">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-slate-700 mb-1.5 font-semibold">轉帳帳號末五碼 <span class="text-rose-500">*</span></label>
+                            <input type="text" id="bank-last-5" required maxlength="5" inputmode="numeric" class="w-full input-field rounded-lg px-4 py-3 text-[16px] font-mono" placeholder="請輸入後 5 碼">
+                        </div>
                     </div>
                 </div>
 
@@ -214,6 +231,20 @@
         let globalSessions = []; 
         let globalGradeSettings = []; 
         let isFormSubmitted = false;
+
+        // 📋 支援動態文案內的「複製帳號」按鈕
+        function copyAccount() {
+            const acc = '069035007539';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(acc).then(() => {
+                    alert('✅ 已複製國泰世華帳號：069-035-007-539');
+                }).catch(() => {
+                    prompt('請長按複製帳號：', acc);
+                });
+            } else {
+                prompt('請長按複製帳號：', acc);
+            }
+        }
 
         // 🛡️ 頁面防誤關保護
         window.addEventListener('beforeunload', (e) => {
@@ -355,6 +386,19 @@
                 return; 
             }
 
+            const paidAmountRaw = document.getElementById('paid-amount').value.trim();
+            const bankLast5 = document.getElementById('bank-last-5').value.trim();
+            if (paidAmountRaw === '' || isNaN(Number(paidAmountRaw))) {
+                alert('⚠️ 請填寫正確的轉帳金額！');
+                document.getElementById('paid-amount').focus();
+                return;
+            }
+            if (!bankLast5) {
+                alert('⚠️ 請填寫轉帳帳號末五碼！');
+                document.getElementById('bank-last-5').focus();
+                return;
+            }
+
             const q1Result = getCheckedValuesString('q1', 'q1-other-check', 'q1-other-text');
             const q2Result = getCheckedValuesString('q2', 'q2-other-check', 'q2-other-text');
             
@@ -373,6 +417,7 @@
             const email = document.getElementById('email').value.trim();
             const school = document.getElementById('school').value.trim();
             const finalGrade = document.getElementById('grade').value;
+            const paidAmount = parseInt(paidAmountRaw, 10) || 0;
             
             let referrer = null;
             if (document.getElementById('is-referred').checked) {
@@ -393,8 +438,8 @@
                     q2_hopes: q2Result,
                     referrer_name: referrer,
                     booked_sessions: bookedArr,
-                    paid_amount: 0,
-                    bank_last_5: null,
+                    paid_amount: paidAmount,
+                    bank_last_5: bankLast5,
                     shipping_address: null
                 };
 
@@ -405,10 +450,12 @@
                 if (insertError) throw insertError;
 
                 await supabaseClient.from('tickets').insert({
+                    ticket_id: crypto.randomUUID(),
                     line_user_id: uid,
-                    issue_category: "免費課程報名",
-                    description: `【免費課程報名】\n學生：${name} (${finalGrade})\n電話：${phone}\n信箱：${email}\n場次：${bookedArr.join('、')}`,
-                    status: "待處理"
+                    issue_type: "線上課程報名",
+                    course_intent: bookedArr.join('、'),
+                    description: `【線上課程報名】\n學生：${name} (${finalGrade})\n電話：${phone}\n信箱：${email}\n金額：$${paidAmount}（末五碼：${bankLast5}）\n場次：${bookedArr.join('、')}`,
+                    status: "Open"
                 });
 
                 isFormSubmitted = true;
@@ -420,7 +467,7 @@
                         </div>
                         <h2 class="text-2xl font-bold text-slate-800 mb-3">報名完成！</h2>
                         <p class="text-sm text-slate-500 leading-relaxed mb-4">
-                            已收到您的報名資料，直播課程連結與相關通知將透過信箱與 LINE 發送給您！
+                            已收到您的報名與核帳資料，直播課程連結與講義下載資訊將透過信箱與 LINE 發送給您！
                         </p>
                         <p class="text-xs text-slate-400">現在您可以直接安心關閉本視窗並返回 LINE。</p>
                     </div>
