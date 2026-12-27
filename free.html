@@ -443,20 +443,12 @@
                     shipping_address: null
                 };
 
+                // ✅ 僅寫入直播報名表，絕不寫入 tickets（正式課程／教材寄送系統）
                 const { error: insertError } = await supabaseClient
                     .from('lead_registrations')
                     .insert(payload);
 
                 if (insertError) throw insertError;
-
-                await supabaseClient.from('tickets').insert({
-                    ticket_id: crypto.randomUUID(),
-                    line_user_id: uid,
-                    issue_type: "線上課程報名",
-                    course_intent: bookedArr.join('、'),
-                    description: `【線上課程報名】\n學生：${name} (${finalGrade})\n電話：${phone}\n信箱：${email}\n金額：$${paidAmount}（末五碼：${bankLast5}）\n場次：${bookedArr.join('、')}`,
-                    status: "Open"
-                });
 
                 isFormSubmitted = true;
 
