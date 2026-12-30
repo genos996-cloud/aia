@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>創客應用技術（IADIY）CES 2027 3D 展間 × 數據與 AI 系統架構書 — 郭奕正</title>
+  <title>郭奕正 Genos Kuo｜企業數據治理 × 確定性 AI 系統架構與 3D 互動展演</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -165,8 +165,8 @@
   <!-- Mobile Header -->
   <div class="lg:hidden bg-brand-navy text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-800 shrink-0 z-30">
     <div>
-      <div class="text-xs font-mono text-sky-400 tracking-wider">IADIY｜創客應用技術有限公司</div>
-      <div class="text-lg font-semibold">CES 2027 3D × 數據與 AI 架構書</div>
+      <div class="text-xs font-mono text-sky-400 tracking-wider">GENOS KUO｜全端系統架構 × AI 應用導入</div>
+      <div class="text-lg font-semibold">企業數據與 AI 決策架構書</div>
     </div>
     <button onclick="toggleSidebar()" class="px-4 py-2 rounded-lg bg-slate-800 text-sm font-medium border border-slate-700">
       章節導覽 ☰
@@ -180,29 +180,29 @@
     <div class="p-6 border-b border-slate-800">
       <div class="flex items-center justify-between mb-3">
         <span class="px-2.5 py-1 text-xs font-mono font-medium uppercase tracking-widest bg-sky-950 text-sky-300 border border-sky-700/60 rounded">
-          WEBGL + DATA SPEC
+          SYSTEM BLUEPRINT
         </span>
         <span class="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>呈 胡總經理 鈞閱
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>READY TO DEPLOY
         </span>
       </div>
 
       <div class="text-sm font-normal text-slate-400 mb-1">
-        創客應用技術有限公司｜IADIY
+        企業級數據決策與數位轉型解決方案
       </div>
       <h1 class="text-2xl font-semibold text-white tracking-tight leading-snug mb-4">
-        數據分析與 AI 應用架構書
-        <span class="block text-base font-normal text-sky-300 mt-1">CES 2027 3D 展演 × AI + BI 實作規格</span>
+        企業數據與 AI 應用架構書
+        <span class="block text-base font-normal text-sky-300 mt-1">WebGL 3D 數位孿生 × 確定性 AI + BI 實作規格</span>
       </h1>
 
       <!-- Author Badge -->
       <div class="bg-slate-900/95 border border-slate-700/80 rounded-xl p-4 flex items-center justify-between">
         <div>
-          <div class="text-xs text-slate-400">提案人｜計量分析 × 系統架構</div>
+          <div class="text-xs text-slate-400">系統架構師｜計量分析 × AI 應用導入</div>
           <div class="text-xl font-semibold text-white mt-0.5">郭奕正 <span class="text-sm font-normal text-sky-300 ml-1">Genos Kuo</span></div>
         </div>
         <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-teal-950 text-teal-300 border border-teal-700 rounded-md">
-          12/30 世貿面談
+          PORTFOLIO
         </span>
       </div>
     </div>
@@ -217,7 +217,7 @@
         <span class="text-sky-300 font-mono">鍵盤 ↑↓←→ 換頁</span>
       </div>
       <div class="text-slate-400">
-        從 WebGL 3D 產品視覺化，到計量經濟與確定性 AI 落地。
+        從瀏覽器原生 3D 互動展演，到計量經濟與確定性 AI 商業落地。
       </div>
     </div>
   </aside>
@@ -229,14 +229,14 @@
     <header class="bg-white/95 backdrop-blur border-b border-slate-200 px-8 py-5 flex flex-wrap items-center justify-between gap-4 shrink-0 shadow-sm z-10">
       <div class="flex items-center space-x-4">
         <span id="pageBadge" class="px-3.5 py-1.5 text-sm font-mono font-semibold bg-brand-blue text-white rounded-lg shadow-sm">
-          CES 2027 3D
+          3D WEBGL DEMO
         </span>
         <div>
           <h2 id="pageTitle" class="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
-            特展序章｜IADIY × IntelliGienic CES 2027 WebGL 3D 實機展間
+            特展序章｜WebGL 3D 數位孿生與產品互動展演原型
           </h2>
           <p id="pageSubtitle" class="text-base font-normal text-slate-600 mt-0.5">
-            Venetian Expo Booth 52171｜4WD Rover 自主感測車 × 低功耗互動電子紙（Sense. Move. Respond.）
+            瀏覽器原生 Three.js 實作｜自主感測載具 × 低功耗互動電子紙 HMI（全端視覺化與數位展示力實證）
           </p>
         </div>
       </div>
@@ -264,27 +264,27 @@
     const pages = [
       {
         code: '00',
-        badge: 'CES 2027 3D',
-        navTitle: '特展｜CES 2027 3D 實機展間',
-        navSub: '4WD Rover・LiDAR・互動電子紙',
-        title: '特展序章｜IADIY × IntelliGienic CES 2027 WebGL 3D 實機展間',
-        subtitle: 'Venetian Expo Booth 52171｜4WD Rover 自主感測車 × 低功耗互動電子紙（Sense. Move. Respond.）'
+        badge: '3D WEBGL DEMO',
+        navTitle: '特展｜WebGL 3D 互動展間',
+        navSub: '數位孿生・模組拆解・動態模擬',
+        title: '特展序章｜WebGL 3D 數位孿生與產品互動展演原型',
+        subtitle: '瀏覽器原生 Three.js 實作｜自主感測載具 × 低功耗互動電子紙 HMI（全端視覺化與數位展示力實證）'
       },
       {
         code: '01',
         badge: 'CHAPTER 01',
-        navTitle: '第一章｜創客需求與職務校準',
-        navSub: '商城直購 × JDM・九大任務四軸',
-        title: '第一章｜洞悉創客需求：九大任務重組與職務校準',
-        subtitle: '對齊 IADIY 商城直購 × JDM 全球商模，回應胡總核心戰略期待'
+        navTitle: '第一章｜商業痛點與四軸架構',
+        navSub: '打破資料孤島・數據價值鏈四模組',
+        title: '第一章｜企業營運痛點診斷與四軸數據架構',
+        subtitle: '不止於報表整理與系統維運，而是為企業建構「數據底座 × 量化歸因 × AI 決策引擎」'
       },
       {
         code: '02',
         badge: 'CHAPTER 02',
-        navTitle: '第二章｜個人定位與導入規劃',
-        navSub: '4+1 驗證機制・三階段推進規劃',
-        title: '第二章｜個人定位、數據治理驗證機制與三階段導入規劃',
-        subtitle: '以「計量經濟科學把關 × 執行過程驗證者 × 全端架構」落實數據決策落地'
+        navTitle: '第二章｜治理機制與三階段藍圖',
+        navSub: '4+1 驗證機制・12 週落地規劃',
+        title: '第二章｜專業定位、4+1 數據治理驗證與三階段導入藍圖',
+        subtitle: '以「計量經濟科學把關 × 執行過程驗證者 × 全端架構」確保數據專案如期交付並產生實質回報'
       },
       {
         code: '03',
@@ -292,12 +292,12 @@
         navTitle: '第三章｜技術實作說明書（核心）',
         navSub: 'ETL・歸因・ADF/共整合・AI快路徑',
         title: '第三章｜具體執行技術說明書（Engineering & Econometrics Spec）',
-        subtitle: '從資料倉儲正規化、B2B 廣告遞延歸因、計量經濟檢定到確定性 AI 工作流之完整施工規格'
+        subtitle: '從資料倉儲正規化、跨期廣告歸因、計量經濟檢定到確定性 AI 工作流之完整施工規格與白話解讀'
       },
       {
         code: '04',
         badge: 'CHAPTER 04',
-        navTitle: '第四章｜半自動數據與 AI 流程',
+        navTitle: '第四章｜半自動確定性 AI 流程',
         navSub: 'AI雙重定位・五階段管線・人機分工',
         title: '第四章｜半自動確定性數據與 AI 決策流程',
         subtitle: '確定性系統打底 × 科學檢定把關 × AI 輔助開發與解讀（固定月費・零 API 變動成本・100% 無幻覺）'
@@ -324,14 +324,14 @@
       document.getElementById('sidebar').classList.toggle('-translate-x-full');
     }
 
-    function stopCESWebGL() {
-      if (typeof window.__cesShowcaseCleanup === 'function') {
-        window.__cesShowcaseCleanup();
+    function stopWebGLShowcase() {
+      if (typeof window.__twinShowcaseCleanup === 'function') {
+        window.__twinShowcaseCleanup();
       }
     }
 
     function goToPage(idx) {
-      stopCESWebGL();
+      stopWebGLShowcase();
       currentPage = idx;
       const sb = document.getElementById('sidebar');
       if (!sb.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
@@ -352,7 +352,7 @@
       bindCardSpotlights();
 
       if (currentPage === 0) {
-        requestAnimationFrame(() => mountCES2027Showcase('ces-webgl-stage'));
+        requestAnimationFrame(() => mountDigitalTwinShowcase('twin-webgl-stage'));
       }
     }
 
@@ -402,150 +402,150 @@
     }
 
     // =========================================================================
-    // CHAPTER 00: CES 2027 WebGL 3D 實機展間（精準校準定稿版）
+    // CHAPTER 00: WebGL 3D 數位孿生互動展間（個人作品集通用版）
     // =========================================================================
     function page00HTML() {
       return `
         <!-- WebGL 3D Interactive Stage Card -->
         <div class="relative bg-[#050c18] rounded-2xl overflow-hidden shadow-xl border border-slate-700/80">
           <!-- WebGL Canvas Mount Container -->
-          <div id="ces-webgl-stage" class="w-full h-[460px] sm:h-[520px] cursor-grab active:cursor-grabbing select-none relative"></div>
+          <div id="twin-webgl-stage" class="w-full h-[460px] sm:h-[520px] cursor-grab active:cursor-grabbing select-none relative"></div>
 
           <!-- Top-Left Overlay -->
           <div class="pointer-events-none absolute top-4 left-4 sm:top-5 sm:left-5 space-y-1.5 max-w-[66%]">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 rounded">
-                LIVE WEBGL DEMO
+                LIVE WEBGL PROTOTYPE
               </span>
               <span class="text-xs font-mono text-slate-300 tracking-wide">
-                IADIY × IntelliGienic｜CES 2027
+                GENOS KUO｜3D DIGITAL TWIN LAB
               </span>
             </div>
             <div class="text-xs font-mono text-sky-300/90 tracking-wider">
-              JAN 6–9 · LAS VEGAS · VENETIAN EXPO <strong class="text-white">BOOTH 52171</strong>
+              THREE.JS PROCEDURAL 3D · <strong class="text-white">ZERO-PLUGIN BROWSER ENGINE</strong>
             </div>
             <div class="text-[11px] font-mono text-teal-300 tracking-[0.18em] uppercase pt-0.5">
-              Sense. Move. Respond.
+              Visualize. Inspect. Interact.
             </div>
             <h3 class="text-lg sm:text-2xl font-semibold text-white tracking-tight leading-snug">
-              4WD Rover &amp; Interactive E-Paper Demos
+              自主感測載具 × 互動電子紙 3D 展演原型
             </h3>
             <p class="text-xs text-slate-400">
-              拖曳滑鼠 360° 檢視光電整合結構・滾輪縮放視角
+              拖曳滑鼠 360° 檢視硬體結構與光電模組・滾輪縮放視角・點選下方切換四種互動模式
             </p>
           </div>
 
-          <!-- Top-Right MFG & QA Badge -->
+          <!-- Top-Right Technical Telemetry Badge -->
           <div class="pointer-events-none hidden sm:block absolute top-5 right-5 bg-slate-900/80 backdrop-blur-md border border-sky-400/30 rounded-xl px-4 py-2.5 text-right">
-            <div class="text-[10px] font-mono text-slate-400 tracking-widest uppercase">MFG &amp; QA Dual-Engine</div>
-            <div class="text-sm font-mono font-semibold text-sky-300 mt-0.5">Active Alignment ≤ 0.5 mrad</div>
-            <div class="text-xs font-mono text-emerald-300">Cpk ≥ 1.33 · FPY ≥ 98.5%</div>
+            <div class="text-[10px] font-mono text-slate-400 tracking-widest uppercase">Interactive Render Spec</div>
+            <div class="text-sm font-mono font-semibold text-sky-300 mt-0.5">Single-File WebGL Engine</div>
+            <div class="text-xs font-mono text-emerald-300">60 FPS · Dynamic Canvas HMI</div>
           </div>
 
           <!-- Exploded Mode Subsystem Legend (auto-shown in Mode 03) -->
-          <div id="ces-explode-legend" class="pointer-events-none hidden absolute right-4 bottom-20 sm:right-5 sm:bottom-16 bg-slate-950/85 backdrop-blur-md border border-teal-400/40 rounded-xl p-3 space-y-1 text-[11px] font-mono text-slate-200">
+          <div id="twin-explode-legend" class="pointer-events-none hidden absolute right-4 bottom-20 sm:right-5 sm:bottom-16 bg-slate-950/85 backdrop-blur-md border border-teal-400/40 rounded-xl p-3 space-y-1 text-[11px] font-mono text-slate-200">
             <div class="text-teal-300 font-semibold mb-1">EXPLODED SUBSYSTEMS</div>
-            <div><span class="text-sky-400">▲ 01</span> Laser Sensing &amp; LiDAR</div>
-            <div><span class="text-emerald-400">● 02</span> Embedded Carrier &amp; ISP PCB</div>
-            <div><span class="text-cyan-300">▶ 03</span> Vision &amp; Custom Optics</div>
-            <div><span class="text-slate-300">■ 04</span> 4WD Chassis + E-Paper HMI</div>
+            <div><span class="text-sky-400">▲ 01</span> LiDAR 雷射掃描感測層</div>
+            <div><span class="text-emerald-400">● 02</span> 邊緣運算載板與核心 PCB</div>
+            <div><span class="text-cyan-300">▶ 03</span> 雙目機器視覺與光學模組</div>
+            <div><span class="text-slate-300">■ 04</span> 四驅底盤 × 聯動電子紙看板</div>
           </div>
 
           <!-- Bottom Bar: Mode Controls & Status -->
           <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <button type="button" data-ces-mode="0" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-sky-500/25 border-sky-400 text-white shadow-sm">
-                01｜CES 展台全景
+              <button type="button" data-twin-mode="0" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-sky-500/25 border-sky-400 text-white shadow-sm">
+                01｜展台全景巡覽
               </button>
-              <button type="button" data-ces-mode="1" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-slate-900/80 border-slate-600/80 text-slate-300 hover:border-sky-400/60 hover:text-white">
-                02｜LiDAR 雷射掃描
+              <button type="button" data-twin-mode="1" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-slate-900/80 border-slate-600/80 text-slate-300 hover:border-sky-400/60 hover:text-white">
+                02｜LiDAR 點雲掃描
               </button>
-              <button type="button" data-ces-mode="2" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-slate-900/80 border-slate-600/80 text-slate-300 hover:border-teal-400/60 hover:text-white">
-                03｜光電模組爆炸拆解
+              <button type="button" data-twin-mode="2" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-slate-900/80 border-slate-600/80 text-slate-300 hover:border-teal-400/60 hover:text-white">
+                03｜結構爆炸拆解
               </button>
-              <button type="button" data-ces-mode="3" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-slate-900/80 border-slate-600/80 text-slate-300 hover:border-emerald-400/60 hover:text-white">
-                04｜4WD 行駛動態
+              <button type="button" data-twin-mode="3" class="px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-slate-900/80 border-slate-600/80 text-slate-300 hover:border-emerald-400/60 hover:text-white">
+                04｜4WD 動態行駛
               </button>
             </div>
             <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700/80 text-[11px] font-mono text-emerald-300">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span id="ces-stage-status">STATUS: BOOTH SHOWCASE ACTIVE</span>
+              <span id="twin-stage-status">STATUS: 360° DIGITAL TWIN ACTIVE</span>
             </div>
           </div>
         </div>
 
-        <!-- Architecture & Subsystem Specs Card (Exact Alignment with iadiy.com) -->
+        <!-- Commercial Value & Capabilities Card -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-5">
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
             <div class="space-y-1">
               <span class="section-pill bg-blue-100 text-brand-blue">
-                IADIY JDM PLATFORM｜ONE-STOP OPTOELECTRONIC INTEGRATION
+                INTERACTIVE 3D DIGITAL TWIN｜全端視覺化與數位展示能力實證
               </span>
               <h3 class="text-2xl font-semibold text-slate-900 mt-1">
-                Custom Optoelectronic &amp; Embedded System Engineering
+                將複雜產品與技術規格，轉化為「打開瀏覽器就能互動」的商務利器
               </h3>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-300 rounded">
-                Taiwan R&amp;D · Strict NDA
+                Single-File WebGL · 免裝軟體
               </span>
               <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-teal-50 text-teal-900 border border-teal-200 rounded">
-                Built to ISO 13485 &amp; IATF 16949 Standards · 48h Feasibility SLA
+                商務提案 · 國際展會 · 產品官網通用
               </span>
             </div>
           </div>
 
           <p class="text-lg text-slate-700 leading-relaxed">
-            對齊 IADIY 官網旗艦整合架構：將<strong>機器視覺、雷射感測（LiDAR）、邊緣運算（Edge AI）與超低功耗戶外可視電子紙</strong>整合於單一平台，依 ISO 13485 與 IATF 16949 標準建置，從 Day-1 DFM（可製造性設計）一路支援至多區供應鏈量產。此互動式 3D 展間亦驗證前端數位展示能力，可將精密硬體架構轉化為<strong>直覺、具說服力之採購前與展會互動體驗</strong>。
+            許多企業擁有極強的硬體研發、設備製造或空間方案，但在對外提案與線上行銷時，仍只能依賴靜態簡報或冗長規格表，導致海外買家與非技術決策者難以快速理解價值。此互動式 3D 展間展示我的<strong>快速原型開發與前端視覺化能力</strong>——無需昂貴的外包遊戲引擎，僅以輕量級單檔網頁即可將精密設備、感測動態與即時數據面板整合於瀏覽器中，直接提升<strong>售前溝通效率與品牌專業度</strong>。
           </p>
 
-          <!-- 4 Core Subsystems -->
+          <!-- 4 Core Highlights -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 interactive-grid">
             <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-brand-blue">
-              <div class="text-xs font-mono font-bold text-brand-blue mb-1">SUBSYSTEM 01</div>
-              <h4 class="text-lg font-semibold text-slate-900">Laser Sensing &amp; LiDAR</h4>
+              <div class="text-xs font-mono font-bold text-brand-blue mb-1">FEATURE 01</div>
+              <h4 class="text-lg font-semibold text-slate-900">360° 數位孿生巡覽</h4>
               <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                ToF 測距、雷射測距儀與線雷射模組，支援精準空間測距、環境感知與自主避障應用。
+                支援滑鼠拖曳旋轉、滾輪縮放與自動運鏡，讓客戶在電腦或平板上零距離檢視產品外觀與空間配置。
               </p>
             </div>
             <div class="interactive-card teal-accent rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-brand-teal">
-              <div class="text-xs font-mono font-bold text-brand-teal mb-1">SUBSYSTEM 02</div>
-              <h4 class="text-lg font-semibold text-slate-900">Vision &amp; Custom Optics</h4>
+              <div class="text-xs font-mono font-bold text-brand-teal mb-1">FEATURE 02</div>
+              <h4 class="text-lg font-semibold text-slate-900">感測點雲動態模擬</h4>
               <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                MIPI / USB / 熱成像與非球面光學鏡頭（Aspherical Lenses），主動對準（Active Alignment）光軸精度 ≤ 0.5 mrad。
+                將抽象的雷射測距、空間感測或運作範圍，轉化為直覺的掃描波紋與 3D 點雲動畫，一眼看懂核心賣點。
               </p>
             </div>
             <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-slate-800">
-              <div class="text-xs font-mono font-bold text-slate-600 mb-1">SUBSYSTEM 03</div>
-              <h4 class="text-lg font-semibold text-slate-900">Embedded Carrier &amp; ISP</h4>
+              <div class="text-xs font-mono font-bold text-slate-600 mb-1">FEATURE 03</div>
+              <h4 class="text-lg font-semibold text-slate-900">一鍵結構爆炸拆解</h4>
               <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                ARM / RISC-V 載板、Linux 系統與 Edge AI 邊緣運算架構，提供低延遲影像處理與即時控制響應，智能芯科技將感測資料就地解算為空間座標，閉環驅動 4WD 巡檢與避障。
+                平滑展開感測層、核心運算載板、光學模組與驅動底盤，協助業務向決策者快速講解內部工藝與差異化優勢。
               </p>
             </div>
             <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-sky-500">
-              <div class="text-xs font-mono font-bold text-sky-600 mb-1">SUBSYSTEM 04</div>
-              <h4 class="text-lg font-semibold text-slate-900">Low-Power E-Paper</h4>
+              <div class="text-xs font-mono font-bold text-sky-600 mb-1">FEATURE 04</div>
+              <h4 class="text-lg font-semibold text-slate-900">即時聯動數據看板</h4>
               <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                陽光下清晰可視（Sunlight-Readable）戶外互動 HMI 顯示器，兼具超低功耗與長時穩定運作特性。
+                右側互動電子紙螢幕隨操作模式即時重繪遙測圖表，展現「3D 視覺場景 × 即時營運數據」雙向串接的擴充潛力。
               </p>
             </div>
           </div>
 
-          <!-- End-to-End Workflow & Service Commitments Strip -->
+          <!-- Delivery Workflow Strip -->
           <div class="bg-slate-900 text-white rounded-xl px-5 py-3.5 border border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2.5 text-sm font-medium">
-              <span class="text-slate-200"><span class="font-mono text-sky-400 font-semibold">01</span> Hardware Sourcing</span>
+              <span class="text-slate-200"><span class="font-mono text-sky-400 font-semibold">01</span> 商業場景拆解</span>
               <span class="text-slate-500">→</span>
-              <span class="text-slate-200"><span class="font-mono text-teal-400 font-semibold">02</span> System Integration</span>
+              <span class="text-slate-200"><span class="font-mono text-teal-400 font-semibold">02</span> 3D 互動原型建置</span>
               <span class="text-slate-500">→</span>
-              <span class="text-slate-200"><span class="font-mono text-emerald-400 font-semibold">03</span> Volume Production</span>
+              <span class="text-slate-200"><span class="font-mono text-emerald-400 font-semibold">03</span> 串接企業數據與官網上線</span>
             </div>
             <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300">
-              <span><strong class="text-white">1:1</strong> Dedicated Contact</span>
+              <span><strong class="text-white">Zero Plugin</strong> 瀏覽器直開</span>
               <span class="text-slate-600">|</span>
-              <span><strong class="text-sky-300">48h</strong> Feasibility SLA</span>
+              <span><strong class="text-sky-300">Lightweight</strong> 單檔好部署</span>
               <span class="text-slate-600">|</span>
-              <span><strong class="text-emerald-300">100%</strong> IP &amp; NDA Protection</span>
+              <span><strong class="text-emerald-300">API Ready</strong> 可接即時資料流</span>
             </div>
           </div>
         </div>
@@ -553,33 +553,33 @@
     }
 
     // =========================================================================
-    // CES 2027 WebGL 3D ENGINE: 4WD Rover + LiDAR + Exploded View + E-Paper Kiosk
+    // WEBGL 3D ENGINE: 4WD Rover + LiDAR + Exploded View + Interactive E-Paper
     // =========================================================================
-    function mountCES2027Showcase(containerId) {
-      const id = containerId || 'ces-webgl-stage';
+    function mountDigitalTwinShowcase(containerId) {
+      const id = containerId || 'twin-webgl-stage';
       const container = document.getElementById(id);
       if (!container) return;
 
-      if (typeof window.__cesShowcaseCleanup === 'function') {
-        window.__cesShowcaseCleanup();
+      if (typeof window.__twinShowcaseCleanup === 'function') {
+        window.__twinShowcaseCleanup();
       }
 
       if (window.THREE) {
-        bootCESScene(window.THREE, container);
+        bootDigitalTwinScene(window.THREE, container);
         return;
       }
 
-      let script = document.querySelector('script[data-ces-three]');
+      let script = document.querySelector('script[data-twin-three]');
       if (!script) {
         script = document.createElement('script');
         script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-        script.setAttribute('data-ces-three', '1');
+        script.setAttribute('data-twin-three', '1');
         document.head.appendChild(script);
       }
       script.addEventListener('load', function onLoad() {
         script.removeEventListener('load', onLoad);
         if (document.body.contains(container) && window.THREE) {
-          bootCESScene(window.THREE, container);
+          bootDigitalTwinScene(window.THREE, container);
         }
       });
       script.addEventListener('error', function () {
@@ -589,7 +589,7 @@
       });
     }
 
-    function bootCESScene(THREE, container) {
+    function bootDigitalTwinScene(THREE, container) {
       const width = container.clientWidth || 960;
       const height = container.clientHeight || 500;
 
@@ -654,20 +654,20 @@
         color: 0x2dd4bf, emissive: 0x14b8a6, emissiveIntensity: 1.4, roughness: 0.2, metalness: 0.1
       });
 
-      // Floor grid & Venetian Expo Booth 52171 plinth
+      // Floor grid & showcase plinth
       const grid = new THREE.GridHelper(30, 30, 0x0ea5e9, 0x0f2744);
       grid.position.y = -0.02;
       scene.add(grid);
 
-      const boothGroup = new THREE.Group();
-      scene.add(boothGroup);
+      const stageGroup = new THREE.Group();
+      scene.add(stageGroup);
 
       const plinthOuter = new THREE.Mesh(
         new THREE.CylinderGeometry(3.45, 3.7, 0.14, 64),
         new THREE.MeshStandardMaterial({ color: 0x0b1628, metalness: 0.55, roughness: 0.4 })
       );
       plinthOuter.position.set(0.55, 0.05, -0.1);
-      boothGroup.add(plinthOuter);
+      stageGroup.add(plinthOuter);
 
       const plinthRim = new THREE.Mesh(
         new THREE.TorusGeometry(3.44, 0.025, 16, 96),
@@ -675,7 +675,7 @@
       );
       plinthRim.rotation.x = Math.PI / 2;
       plinthRim.position.set(0.55, 0.13, -0.1);
-      boothGroup.add(plinthRim);
+      stageGroup.add(plinthRim);
 
       const innerRing = new THREE.Mesh(
         new THREE.RingGeometry(1.88, 1.93, 64),
@@ -683,9 +683,9 @@
       );
       innerRing.rotation.x = -Math.PI / 2;
       innerRing.position.set(0, 0.125, 0);
-      boothGroup.add(innerRing);
+      stageGroup.add(innerRing);
 
-      // Subtle motion track dashes (visible in Drive mode)
+      // Motion track dashes (visible in Drive mode)
       const trackGroup = new THREE.Group();
       const trackBars = [];
       for (let i = 0; i < 14; i++) {
@@ -703,7 +703,7 @@
       }
       scene.add(trackGroup);
 
-      // Back Booth Sign Banner
+      // Back Showcase Sign Banner (Personal Portfolio Branded)
       const bannerCanvas = document.createElement('canvas');
       bannerCanvas.width = 1024;
       bannerCanvas.height = 220;
@@ -719,13 +719,13 @@
       bCtx.strokeRect(10, 10, 1004, 200);
       bCtx.fillStyle = '#38bdf8';
       bCtx.font = 'bold 26px ui-monospace, monospace';
-      bCtx.fillText('IADIY × IntelliGienic   |   CES 2027 LAS VEGAS', 48, 72);
+      bCtx.fillText('GENOS KUO   |   FULL-STACK AI & DATA ARCHITECTURE', 48, 72);
       bCtx.fillStyle = '#ffffff';
-      bCtx.font = 'bold 58px system-ui, sans-serif';
-      bCtx.fillText('VENETIAN EXPO · BOOTH 52171', 48, 142);
+      bCtx.font = 'bold 54px system-ui, sans-serif';
+      bCtx.fillText('3D DIGITAL TWIN SHOWCASE', 48, 142);
       bCtx.fillStyle = '#2dd4bf';
       bCtx.font = '600 22px ui-monospace, monospace';
-      bCtx.fillText('SENSE. MOVE. RESPOND.   ·   4WD ROVER & INTERACTIVE E-PAPER DEMOS', 48, 186);
+      bCtx.fillText('VISUALIZE. INSPECT. INTERACT.   ·   4WD ROVER & E-PAPER HMI', 48, 186);
 
       const bannerTex = new THREE.CanvasTexture(bannerCanvas);
       const backWall = new THREE.Mesh(
@@ -733,16 +733,16 @@
         [darkMetal, darkMetal, darkMetal, darkMetal, new THREE.MeshBasicMaterial({ map: bannerTex }), darkMetal]
       );
       backWall.position.set(0.65, 2.55, -3.15);
-      boothGroup.add(backWall);
+      stageGroup.add(backWall);
 
       [-1.95, 3.25].forEach(function (px) {
         const post = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.6, 16), darkMetal);
         post.position.set(px, 1.32, -3.15);
-        boothGroup.add(post);
+        stageGroup.add(post);
       });
 
       // =====================================================================
-      // ROVER ASSEMBLY (Subsystems 01, 02, 03 + Chassis)
+      // ROVER ASSEMBLY (LiDAR, Optics, Embedded PCB, 4WD Chassis)
       // =====================================================================
       const roverGroup = new THREE.Group();
       roverGroup.position.set(-0.05, 0.12, 0);
@@ -822,7 +822,7 @@
         chassisGroup.add(strut);
       });
 
-      // SUBSYSTEM 03: Embedded Carrier & ISP PCB
+      // Embedded Carrier & Core PCB
       const pcbGroup = new THREE.Group();
       pcbGroup.position.set(0, 0.78, -0.05);
       roverGroup.add(pcbGroup);
@@ -848,7 +848,7 @@
         pcbGroup.add(rail);
       });
 
-      // SUBSYSTEM 02: Vision & Custom Optics Module
+      // Vision & Optics Module
       const opticsGroup = new THREE.Group();
       opticsGroup.position.set(0, 0.68, 1.02);
       roverGroup.add(opticsGroup);
@@ -882,7 +882,7 @@
         opticBeams.push(beam);
       });
 
-      // SUBSYSTEM 01: Laser Sensing & LiDAR Turret
+      // Laser Sensing & LiDAR Turret
       const lidarGroup = new THREE.Group();
       lidarGroup.position.set(0, 0.96, -0.05);
       roverGroup.add(lidarGroup);
@@ -949,7 +949,7 @@
       roverGroup.add(axisLine);
 
       // =====================================================================
-      // SUBSYSTEM 04: Interactive Low-Power E-Paper Display Kiosk
+      // Interactive Low-Power E-Paper Display Kiosk
       // =====================================================================
       const kioskGroup = new THREE.Group();
       kioskGroup.position.set(2.38, 0.12, -0.52);
@@ -986,13 +986,13 @@
         epCtx.fillRect(0, 0, 512, 118);
         epCtx.fillStyle = '#38bdf8';
         epCtx.font = 'bold 20px ui-monospace, monospace';
-        epCtx.fillText('IADIY × IntelliGienic', 32, 46);
+        epCtx.fillText('GENOS KUO · STUDIO', 32, 46);
         epCtx.fillStyle = '#ffffff';
         epCtx.font = 'bold 34px system-ui, sans-serif';
-        epCtx.fillText('CES 2027 HMI', 32, 92);
+        epCtx.fillText('DIGITAL TWIN HMI', 32, 92);
         epCtx.fillStyle = '#14b8a6';
         epCtx.font = 'bold 18px ui-monospace, monospace';
-        epCtx.fillText('BOOTH 52171', 344, 46);
+        epCtx.fillText('LIVE DEMO', 368, 46);
 
         epCtx.fillStyle = '#e2e8f0';
         epCtx.fillRect(28, 148, 456, 74);
@@ -1010,7 +1010,7 @@
         epCtx.strokeRect(28, 250, 456, 200);
         epCtx.fillStyle = '#0f172a';
         epCtx.font = 'bold 16px ui-monospace, monospace';
-        epCtx.fillText('OPTICAL ALIGNMENT TELEMETRY', 48, 282);
+        epCtx.fillText('REAL-TIME TELEMETRY STREAM', 48, 282);
         for (let b = 0; b < 10; b++) {
           const barH = 35 + ((b * 19 + modeIndex * 23) % 78);
           epCtx.fillStyle = b % 2 === 0 ? '#0284c7' : '#0f766e';
@@ -1025,18 +1025,18 @@
 
         epCtx.fillStyle = '#0f172a';
         epCtx.font = 'bold 20px ui-monospace, monospace';
-        epCtx.fillText('MFG & QA DUAL-ENGINE', 32, 498);
+        epCtx.fillText('SYSTEM ARCHITECTURE SPECS', 32, 498);
         epCtx.fillStyle = '#334155';
-        epCtx.font = 'bold 22px ui-monospace, monospace';
-        epCtx.fillText('Active Alignment  <= 0.5 mrad', 32, 538);
-        epCtx.fillText('Process Cpk       >= 1.33', 32, 574);
-        epCtx.fillText('First Pass Yield  >= 98.5%', 32, 610);
+        epCtx.font = 'bold 21px ui-monospace, monospace';
+        epCtx.fillText('Engine      Three.js WebGL', 32, 538);
+        epCtx.fillText('Deployment  Single-File HTML', 32, 574);
+        epCtx.fillText('Telemetry   60 FPS Synced', 32, 610);
 
         epCtx.fillStyle = '#0f172a';
         epCtx.fillRect(0, 650, 512, 70);
         epCtx.fillStyle = '#94a3b8';
         epCtx.font = 'bold 16px ui-monospace, monospace';
-        epCtx.fillText('LOW-POWER E-PAPER · SUNLIGHT READABLE', 32, 691);
+        epCtx.fillText('INTERACTIVE E-PAPER · ZERO PLUGIN DEMO', 32, 691);
 
         epTex.needsUpdate = true;
       }
@@ -1053,7 +1053,7 @@
       // =====================================================================
       const presets = [
         {
-          label: '01｜BOOTH SHOWCASE', status: 'STATUS: BOOTH SHOWCASE ACTIVE',
+          label: '01｜FULL SHOWCASE', status: 'STATUS: 360° DIGITAL TWIN ACTIVE',
           theta: 0.62, phi: 1.07, radius: 7.35, target: [0.5, 0.9, -0.2],
           explode: 0, lidar: 0.25, drive: 0
         },
@@ -1063,12 +1063,12 @@
           explode: 0, lidar: 1.0, drive: 0
         },
         {
-          label: '03｜EXPLODED OPTICS', status: 'STATUS: SUBSYSTEM EXPLODED VIEW',
+          label: '03｜EXPLODED VIEW', status: 'STATUS: MODULAR EXPLODED INSPECTION',
           theta: 0.82, phi: 1.01, radius: 6.75, target: [0.05, 1.32, 0.05],
           explode: 1.0, lidar: 0.3, drive: 0
         },
         {
-          label: '04｜4WD AUTONOMOUS', status: 'STATUS: 4WD ROVER DRIVE ACTIVE',
+          label: '04｜4WD MOTION', status: 'STATUS: 4WD AUTONOMOUS DRIVE ACTIVE',
           theta: -0.66, phi: 1.24, radius: 5.65, target: [-0.05, 0.62, 0.15],
           explode: 0, lidar: 0.55, drive: 1.0
         }
@@ -1089,18 +1089,18 @@
       drawEPaper(presets[0].label, 0);
 
       function updateModeButtons() {
-        const btns = document.querySelectorAll('[data-ces-mode]');
+        const btns = document.querySelectorAll('[data-twin-mode]');
         btns.forEach(function (btn) {
-          const idx = Number(btn.getAttribute('data-ces-mode'));
+          const idx = Number(btn.getAttribute('data-twin-mode'));
           if (idx === activeMode) {
             btn.className = 'px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-sky-500/25 border-sky-400 text-white shadow-sm';
           } else {
             btn.className = 'px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition bg-slate-900/80 border-slate-600/80 text-slate-300 hover:border-sky-400/60 hover:text-white';
           }
         });
-        const statusEl = document.getElementById('ces-stage-status');
+        const statusEl = document.getElementById('twin-stage-status');
         if (statusEl) statusEl.textContent = presets[activeMode].status;
-        const legendEl = document.getElementById('ces-explode-legend');
+        const legendEl = document.getElementById('twin-explode-legend');
         if (legendEl) {
           if (activeMode === 2) legendEl.classList.remove('hidden');
           else legendEl.classList.add('hidden');
@@ -1118,12 +1118,12 @@
         drawEPaper(p.label, idx);
         updateModeButtons();
       }
-      window.setCESMode = setMode;
+      window.setTwinMode = setMode;
 
-      const modeBtns = document.querySelectorAll('[data-ces-mode]');
+      const modeBtns = document.querySelectorAll('[data-twin-mode]');
       const btnHandlers = [];
       modeBtns.forEach(function (btn) {
-        const handler = function () { setMode(Number(btn.getAttribute('data-ces-mode'))); };
+        const handler = function () { setMode(Number(btn.getAttribute('data-twin-mode'))); };
         btn.addEventListener('click', handler);
         btnHandlers.push([btn, handler]);
       });
@@ -1234,7 +1234,7 @@
 
       rafId = requestAnimationFrame(animate);
 
-      window.__cesShowcaseCleanup = function () {
+      window.__twinShowcaseCleanup = function () {
         cancelAnimationFrame(rafId);
         resizeObserver.disconnect();
         dom.removeEventListener('pointerdown', onPointerDown);
@@ -1250,87 +1250,87 @@
           }
         });
         renderer.dispose();
-        window.__cesShowcaseCleanup = null;
+        window.__twinShowcaseCleanup = null;
       };
     }
 
     // =========================================================================
-    // CHAPTER 01: 洞悉創客需求與職務校準（潤飾定稿版）
+    // CHAPTER 01: 企業營運痛點診斷與四軸數據架構
     // =========================================================================
     function page01HTML() {
       return `
         <div class="bg-gradient-to-r from-brand-navy via-slate-900 to-brand-blue text-white rounded-2xl p-7 sm:p-8 shadow-lg border border-slate-700/80 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="px-3 py-1 text-xs font-mono font-semibold uppercase tracking-widest bg-sky-500/20 text-sky-300 border border-sky-400/40 rounded">
-              TO: MR. HU｜GENERAL MANAGER OF IADIY
+              ENTERPRISE DIAGNOSIS｜企業成長的核心瓶頸
             </span>
-            <span class="text-sm font-mono text-emerald-300">雷射・光學・感測模組｜商城直購 × JDM 全球 B2B</span>
+            <span class="text-sm font-mono text-emerald-300">B2B 專案 × 品牌電商 × 跨渠道營運通用架構</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug">
-            不止於報表整理與網站維運，而是建構「數據底座 × 轉換歸因 × AI 決策引擎」。
+            不止於報表整理與工具導入，而是為企業建構「數據底座 × 轉換歸因 × AI 決策引擎」。
           </h3>
           <p class="text-xl font-normal text-slate-100 leading-relaxed">
-            創客應用技術（IADIY）以「硬體商城直購」與「JDM 客製專案開發」雙軌並行，將高精密光電與感測技術推向全球市場。這類高技術門檻、長評估週期的 B2B 營運，真正的瓶頸從來不是缺乏資料，而是<strong class="font-semibold text-sky-300">數位渠道流量（搜尋／廣告／官網商城）、JDM 專案詢盤與後端訂單數據彼此割裂</strong>——當資料無法貫通，決策層便難以用客觀統計驗證「每一分行銷預算與跨區獲客投入，究竟帶來多少真實訂單與邊際回報」。
+            多數成長型企業在擴大營運時，真正的瓶頸從來不是「缺少資料」，而是<strong class="font-semibold text-sky-300">前端數位渠道流量（搜尋／廣告／官網）、中段業務詢盤與 CRM，以及後端訂單和財務帳目彼此割裂</strong>——當資料散落於各部門的手工 Excel 與不同平台，決策層便難以用客觀統計驗證「每一分行銷預算、每一項專案投入，究竟帶來多少真實訂單與邊際利潤」。
           </p>
           <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="text-xs font-mono text-sky-400">ROLE CALIBRATION｜職務真實定位校準</div>
-              <div class="text-xl font-semibold text-white mt-0.5">AI 數據分析師 ／ 企業數據與 AI 應用規劃師（AI + BI + 系統整合）</div>
+              <div class="text-xs font-mono text-sky-400">CORE VALUE PROPOSITION｜個人服務與角色定位</div>
+              <div class="text-xl font-semibold text-white mt-0.5">全端系統架構分析師 ／ 企業數據與 AI 應用導入顧問（AI + BI + 流程自動化）</div>
             </div>
             <span class="px-3 py-1 text-xs font-mono font-semibold bg-emerald-950 text-emerald-300 border border-emerald-700 rounded">
-              核心交付：以量化實證驅動高層戰略決策
+              核心交付：以問題導向交付可用系統，用量化實證驅動決策
             </span>
           </div>
         </div>
 
         <div class="space-y-4">
           <div class="px-1">
-            <span class="section-pill bg-blue-100 text-brand-blue">REQUIREMENT ARCHITECTURE｜九大任務重組為四大核心模組</span>
-            <h3 class="text-2xl font-semibold text-slate-900 mt-1">將招募需求收斂為由下而上的「數據價值鏈」</h3>
+            <span class="section-pill bg-blue-100 text-brand-blue">SOLUTION ARCHITECTURE｜由下而上的四大核心模組</span>
+            <h3 class="text-2xl font-semibold text-slate-900 mt-1">將零散的數位轉型需求，收斂為可複製、可驗證的「數據價值鏈」</h3>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 interactive-grid">
             <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-brand-navy">
               <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-slate-200 text-slate-800 rounded">MODULE 01｜對應原項 7、8</span>
+                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-slate-200 text-slate-800 rounded">MODULE 01｜地基建置</span>
                 <span class="text-xs font-mono text-slate-500">Data Governance &amp; DB</span>
               </div>
               <h4 class="text-2xl font-semibold text-slate-900 mb-2">數據底座與品質治理</h4>
               <p class="text-lg text-slate-700 leading-relaxed">
-                建置並維護企業核心資料庫，導入自動化資料品質監控（Data Quality Gates）與異常攔截規則。確保前端 BI 看板與 AI 模型讀取的每一筆數據，皆維持<strong>高準確性、完整性與單一真實口徑</strong>，從源頭杜絕報表數字打架與決策誤判。
+                建置並維護企業核心關聯式資料庫，導入自動化資料品質監控（Data Quality Gates）與異常攔截規則。確保前端 BI 看板與 AI 模型讀取的每一筆數據，皆維持<strong>高準確性、完整性與單一真實口徑（SSOT）</strong>，從源頭杜絕各部門報表數字打架。
               </p>
             </div>
 
             <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-brand-blue">
               <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-blue-100 text-brand-blue rounded">MODULE 02｜對應原項 3、4、5、9</span>
+                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-blue-100 text-brand-blue rounded">MODULE 02｜商業量化</span>
                 <span class="text-xs font-mono text-slate-500">BI &amp; Quantitative Analytics</span>
               </div>
               <h4 class="text-2xl font-semibold text-slate-900 mb-2">商業量化分析與決策洞察</h4>
               <p class="text-lg text-slate-700 leading-relaxed">
-                執行端到端 ETL 清洗加工、計量建模與趨勢預測，打造即時互動式決策看板（BI）。深入診斷全球市場之<strong>數位行銷歸因與廣告遞延效應，並兼顧官網商城維運與轉換漏斗優化</strong>，讓每一份分析都直接指向可執行的獲客改善方案。
+                執行端到端 ETL 清洗加工、計量建模與趨勢預測，打造即時互動式管理戰情室（BI）。深入診斷跨區域與跨渠道之<strong>行銷歸因、廣告遞延效應與轉換漏斗瓶頸</strong>，讓每一份分析報告都直接指向可執行的營收優化方案。
               </p>
             </div>
 
             <div class="interactive-card teal-accent rounded-2xl p-6 border-t-8 border-t-brand-teal">
               <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-teal-100 text-teal-900 rounded">MODULE 03｜對應原項 1、2</span>
+                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-teal-100 text-teal-900 rounded">MODULE 03｜AI 落地</span>
                 <span class="text-xs font-mono text-slate-500">AI Engineering &amp; Integration</span>
               </div>
-              <h4 class="text-2xl font-semibold text-slate-900 mb-2">AI 應用系統建置與導入</h4>
+              <h4 class="text-2xl font-semibold text-slate-900 mb-2">確定性 AI 工作流建置與導入</h4>
               <p class="text-lg text-slate-700 leading-relaxed">
-                建構低維運成本的企業 AI 應用環境（將 MIS 聚焦於資料流與 AI 系統整合，而非傳統硬體修繕）。持續評估前沿工具並封裝為<strong>「確定性程式＋LLM」混合工作流</strong>，在可控成本與零幻覺前提下，協助各部門穩定導入自動化。
+                為企業規劃低維運成本、不綁架高額算力的 AI 應用環境。將生成式 AI 封裝為<strong>「確定性程式＋LLM 語意轉譯」混合工作流</strong>，在可控預算與零算術幻覺的前提下，讓行銷、業務、財會與營運團隊穩定享受到自動化效益。
               </p>
             </div>
 
             <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-slate-600">
               <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-slate-200 text-slate-800 rounded">MODULE 04｜對應原項 6</span>
+                <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-slate-200 text-slate-800 rounded">MODULE 04｜組織賦能</span>
                 <span class="text-xs font-mono text-slate-500">Cross-Functional Enablement</span>
               </div>
-              <h4 class="text-2xl font-semibold text-slate-900 mb-2">跨部門業務賦能與需求對接</h4>
+              <h4 class="text-2xl font-semibold text-slate-900 mb-2">跨部門業務賦能與系統對接</h4>
               <p class="text-lg text-slate-700 leading-relaxed">
-                作為技術研發與前線商業之間的轉譯樞紐，將業務、行銷與管理層的營運痛點，轉化為明確的資料規格與系統介面。透過標準 <strong>API / SQL View</strong> 與內部工程及技術團隊協同交付，確保分析洞察能真正落地並支援第一線業務。
+                扮演商業端與技術端之間的轉譯樞紐：透過現場需求訪談，將業務、財務與管理層的日常痛點拆解為清晰的資料規格，並以標準 <strong>API / 唯讀視圖</strong>與企業既有系統無縫銜接，確保工具「做得出、好上手、真的省時間」。
               </p>
             </div>
           </div>
@@ -1347,7 +1347,7 @@
               <span class="text-slate-200"><span class="font-mono text-emerald-400 font-semibold">04</span> 賦能前線業務</span>
             </div>
             <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 rounded">
-              招募原項 1–9 全數覆蓋
+              跨產業適用・模組化彈性導入
             </span>
           </div>
         </div>
@@ -1355,7 +1355,7 @@
     }
 
     // =========================================================================
-    // CHAPTER 02: 個人定位、數據治理驗證機制與三階段導入規劃
+    // CHAPTER 02: 專業定位、4+1 數據治理驗證機制與三階段導入藍圖
     // =========================================================================
     function page02HTML() {
       return `
@@ -1363,12 +1363,12 @@
         <div class="bg-gradient-to-r from-brand-navy via-slate-900 to-brand-blue text-white rounded-2xl p-7 shadow-lg space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="px-3 py-1 text-xs font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40 rounded">
-              CANDIDATE POSITIONING｜專業定位與核心優勢
+              ARCHITECT POSITIONING｜專業定位與核心優勢
             </span>
             <span class="text-sm font-mono text-emerald-300">數學學士 × 金融資訊碩士 × 全端 AI 系統架構</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug">
-            結合計量經濟驗證、全端資料管線建置與確定性 AI 治理，確保企業數據決策具備高度精準性與可信度。
+            結合計量經濟驗證、全端資料管線建置與確定性 AI 治理，讓企業每一筆數據決策都經得起檢驗。
           </h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
             <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4">
@@ -1379,17 +1379,17 @@
             <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4">
               <div class="text-xs font-mono text-teal-400 mb-1">EDGE 02｜全端資料管線整合</div>
               <div class="text-lg font-semibold text-white">端到端獨立交付能力</div>
-              <div class="text-base text-slate-300 mt-1">涵蓋 SQL/Supabase 資料倉儲設計、Python 自動化 ETL 至前端互動戰情室，大幅縮短跨部門開發週期。</div>
+              <div class="text-base text-slate-300 mt-1">從需求訪談、SQL/Supabase 倉儲設計、Python 自動化 ETL 到前端互動戰情室一條龍打通，大幅縮短跨部門開發週期。</div>
             </div>
             <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4">
               <div class="text-xs font-mono text-emerald-400 mb-1">EDGE 03｜確定性 AI 混合架構</div>
               <div class="text-lg font-semibold text-white">零算術幻覺治理落地</div>
-              <div class="text-base text-slate-300 mt-1">採取「Python/SQL 確定性運算 × LLM 語意轉譯」分工，確保決策戰報精準可控且維運成本極低。</div>
+              <div class="text-base text-slate-300 mt-1">採取「Python/SQL 確定性運算 × LLM 語意轉譯」分工，確保決策戰報精準可控、好用易懂且長期維運成本極低。</div>
             </div>
           </div>
         </div>
 
-        <!-- 4+1 Execution Process Verifier (Formal Executive Tone) -->
+        <!-- 4+1 Execution Process Verifier -->
         <div class="bg-white border-2 border-brand-blue/30 rounded-2xl p-7 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
             <div>
@@ -1400,7 +1400,7 @@
           </div>
 
           <p class="text-lg text-slate-700 leading-relaxed">
-            在全數位化營運環境下，資料採集、報表生成至 AI 解讀皆可建構為高度自動化管線；然而，自動化系統若缺乏嚴格的邏輯校驗與前提審查，將導致底層誤差於決策端倍數放大。因此，本職位之核心價值在於建構四層自動化數據鏈，並於中樞執行全節點正確性驗證：
+            在高度數位化的營運環境中，資料採集、報表生成至 AI 解讀皆可建構為自動化管線；然而，自動化系統若缺乏嚴格的邏輯校驗與前提審查，底層誤差只會在決策端被倍數放大。因此，我的核心價值在於建構四層自動化數據鏈，並於中樞執行全節點正確性把關：
           </p>
 
           <!-- 4 Automated Pipeline Nodes -->
@@ -1408,22 +1408,22 @@
             <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-slate-700">
               <div class="text-xs font-mono font-bold text-slate-500 mb-1">LAYER 01｜自動稽核入庫</div>
               <div class="text-lg font-semibold text-slate-900">全自動 ETL 與品質防呆</div>
-              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">針對全數位化數據執行自動化格式清洗與異常稽核，通過驗證後寫入核心資料庫。</p>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">針對跨平台營運數據執行自動化格式清洗與異常稽核，通過驗證後寫入核心資料庫。</p>
             </div>
             <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-brand-blue">
               <div class="text-xs font-mono font-bold text-brand-blue mb-1">LAYER 02｜即時視覺化</div>
               <div class="text-lg font-semibold text-slate-900">即時性戰情報表生成</div>
-              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">資料入庫即自動觸發視圖更新，即時產出各維度營運看板，消除人工結算時間差。</p>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">資料入庫即自動觸發視圖更新，即時產出各維度營運看板，消除人工結算與彙整時間差。</p>
             </div>
             <div class="interactive-card teal-accent rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-brand-teal">
               <div class="text-xs font-mono font-bold text-brand-teal mb-1">LAYER 03｜區間科學檢定</div>
               <div class="text-lg font-semibold text-slate-900">選定期間量化模型驗算</div>
-              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">依據決策需求選定特定區間，執行平穩性、迴歸與共整合等計量檢定，過濾短期噪音。</p>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">依據商業問題選定特定區間，執行平穩性、迴歸與共整合等計量檢定，過濾短期隨機噪音。</p>
             </div>
             <div class="interactive-card rounded-xl p-4 bg-slate-50/80 border-t-4 border-t-sky-500">
               <div class="text-xs font-mono font-bold text-sky-600 mb-1">LAYER 04｜AI 商業解讀</div>
               <div class="text-lg font-semibold text-slate-900">結構化數據語意轉譯</div>
-              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">將通過驗算之完整量化結果匯入 AI 模型進行商業解讀，輸出可執行之戰略建議。</p>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">將通過驗算之完整量化結果匯入 AI 模型進行商業解讀，輸出清晰可執行的管理建議。</p>
             </div>
           </div>
 
@@ -1434,7 +1434,7 @@
                 <span>★ +1 核心治理中樞｜EXECUTION PROCESS VERIFIER（執行過程驗證者）</span>
               </div>
               <p class="text-base text-slate-100 leading-relaxed">
-                數據分析師於自動化架構中之核心職責，係作為<strong>整條數據鏈各關鍵節點的正確性把關者</strong>——涵蓋源頭資料口徑校準、ETL 異常攔截、報表邏輯一致性、計量模型假定審查，以及最終 AI 輸出之商業合理性覆核，確保交付予管理層的每一份決策依據皆具備<strong>高度精準性、完全可追溯性與實務可執行性</strong>。
+                在自動化架構中，人類專家的不可替代性在於作為<strong>整條數據鏈各關鍵節點的正確性把關者</strong>——涵蓋源頭業務口徑校準、ETL 異常攔截、報表邏輯一致性、計量模型假定審查，以及最終 AI 輸出之商業合理性覆核，確保交付予管理層的每一份決策依據皆具備<strong>高度精準性、完全可追溯性與實務可執行性</strong>。
               </p>
             </div>
           </div>
@@ -1443,19 +1443,19 @@
         <!-- 3-Phase Roadmap -->
         <div class="space-y-4">
           <div class="px-1">
-            <span class="section-pill bg-teal-100 text-teal-900">EXECUTION ROADMAP｜入職三階段推進規劃</span>
-            <h3 class="text-2xl font-semibold text-slate-900 mt-1">以週為單位進行階段性交付，穩健落實數據價值變現</h3>
+            <span class="section-pill bg-teal-100 text-teal-900">EXECUTION ROADMAP｜標準化三階段導入藍圖（12 週落地）</span>
+            <h3 class="text-2xl font-semibold text-slate-900 mt-1">透過「訪談 → 規劃 → 設計 → 部署 → 試用 → 滾動修正」，以週為單位穩健交付價值</h3>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 interactive-grid">
             <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-brand-blue flex flex-col justify-between">
               <div>
-                <div class="text-xs font-mono font-semibold text-brand-blue mb-2">PHASE 01｜WEEK 1–4（資料盤點與築底）</div>
-                <h4 class="text-2xl font-semibold text-slate-900 mb-3">資料盤點與倉儲正規化</h4>
+                <div class="text-xs font-mono font-semibold text-brand-blue mb-2">PHASE 01｜WEEK 1–4（需求訪談與資料築底）</div>
+                <h4 class="text-2xl font-semibold text-slate-900 mb-3">流程盤點與倉儲正規化</h4>
                 <ul class="space-y-2.5 text-base text-slate-700">
-                  <li>• 全面盤點官網 GA4、Google Ads、SEO 與內部詢盤及訂單資料源。</li>
-                  <li>• 確立統一 UTM 歸因口徑與 Star Schema（Fact / Dim）核心資料架構。</li>
-                  <li>• 部署自動化 ETL 清洗管線與資料品質異常告警，取代人工報表整理。</li>
+                  <li>• 深入各部門訪談作業痛點，全面盤點官網 GA4、廣告平台、CRM 詢盤、訂單與財會資料源。</li>
+                  <li>• 確立統一歸因口徑與 Star Schema（Fact / Dim）核心資料架構。</li>
+                  <li>• 部署自動化 ETL 清洗管線與資料品質異常告警，取代高重複性人工報表整理。</li>
                 </ul>
               </div>
               <div class="mt-5 pt-3 border-t border-slate-200 text-sm font-mono font-semibold text-brand-blue">
@@ -1465,12 +1465,12 @@
 
             <div class="interactive-card teal-accent rounded-2xl p-6 border-t-8 border-t-brand-teal flex flex-col justify-between">
               <div>
-                <div class="text-xs font-mono font-semibold text-brand-teal mb-2">PHASE 02｜WEEK 5–8（量化建模與歸因）</div>
-                <h4 class="text-2xl font-semibold text-slate-900 mb-3">互動 BI 看板 × 計量檢定引擎</h4>
+                <div class="text-xs font-mono font-semibold text-brand-teal mb-2">PHASE 02｜WEEK 5–8（量化建模與看板上線）</div>
+                <h4 class="text-2xl font-semibold text-slate-900 mb-3">互動 BI 戰情室 × 計量檢定引擎</h4>
                 <ul class="space-y-2.5 text-base text-slate-700">
-                  <li>• 上線歐美日分區戰情儀表板，即時監控各產品線（雷射／光學／感應器）轉換漏斗。</li>
-                  <li>• 導入 Adstock 廣告遞延模型與邊際報酬分析，精準鎖定各市場預算配置水位。</li>
-                  <li>• 導入 Q-CORE 科學檢定模組（ADF / 共整合 / OLS）驗證行銷投入與營收長期均衡。</li>
+                  <li>• 上線跨市場／跨產品線戰情儀表板，即時掌握各渠道流量、轉換漏斗與毛利表現。</li>
+                  <li>• 導入 Adstock 廣告遞延模型與邊際報酬分析，精準鎖定各渠道與市場的預算甜蜜點。</li>
+                  <li>• 整合 Q-CORE 科學檢定模組（ADF / 共整合 / OLS）驗證行銷投入與營收的長期結構均衡。</li>
                 </ul>
               </div>
               <div class="mt-5 pt-3 border-t border-slate-200 text-sm font-mono font-semibold text-brand-teal">
@@ -1480,16 +1480,16 @@
 
             <div class="interactive-card rounded-2xl p-6 border-t-8 border-t-slate-900 flex flex-col justify-between">
               <div>
-                <div class="text-xs font-mono font-semibold text-slate-700 mb-2">PHASE 03｜WEEK 9–12（AI 賦能與擴散）</div>
-                <h4 class="text-2xl font-semibold text-slate-900 mb-3">AI 工作流封裝與跨部門落地</h4>
+                <div class="text-xs font-mono font-semibold text-slate-700 mb-2">PHASE 03｜WEEK 9–12（AI 賦能與滾動優化）</div>
+                <h4 class="text-2xl font-semibold text-slate-900 mb-3">AI 工作流封裝與跨部門擴散</h4>
                 <ul class="space-y-2.5 text-base text-slate-700">
-                  <li>• 串接 LLM API 與確定性 SQL 報表，自動產出週期性經營異常摘要與優化建議。</li>
-                  <li>• 建置光電產品規格 RAG 知識庫，輔助行銷端產出歐美日多語系技術內容與 SEO 頁面。</li>
-                  <li>• 與內部工程及技術團隊對接標準 API 規格，確保系統長期低成本且高穩定維運。</li>
+                  <li>• 結合確定性報表與 AI 解讀流程，自動產出週期性經營異常摘要與具體優化建議。</li>
+                  <li>• 建置企業專屬產品與業務知識庫（RAG），加速客服應答、行銷內容生成與跨部門協作。</li>
+                  <li>• 依據前線實際試用回饋滾動式微調，並對接標準 API 確保系統長期低成本穩定維運。</li>
                 </ul>
               </div>
               <div class="mt-5 pt-3 border-t border-slate-200 text-sm font-mono font-semibold text-slate-900">
-                階段交付物：AI 自動化戰報 + 跨部門工具箱
+                階段交付物：AI 決策戰報 + 跨部門效率工具箱
               </div>
             </div>
           </div>
@@ -1508,13 +1508,13 @@
             <span class="px-3 py-1 text-xs font-mono font-semibold bg-emerald-950 text-emerald-300 border border-emerald-700 rounded">
               ENGINEERING &amp; ECONOMETRICS SPECIFICATION MANUAL｜實作技術說明書
             </span>
-            <span class="text-xs font-mono text-sky-300">硬核工程規格 × 老闆一眼看懂的白話轉譯</span>
+            <span class="text-xs font-mono text-sky-300">硬核工程規格 × 決策者一眼看懂的白話轉譯</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight">
             四大模組底層施工規格：從資料清洗、廣告歸因、計量檢定到確定性 AI 管線
           </h3>
           <p class="text-lg text-slate-300 leading-relaxed">
-            真正的專家不是把簡單的事情講得很複雜，而是能用最嚴謹的底層技術算出真相，再用最直白的話讓決策者敢下決定。以下每一項規格皆附上<strong>「實作順序、為何要做、怎麼判斷結果與白話舉例」</strong>。
+            真正的專業不是把簡單的事情講得很複雜，而是能用最嚴謹的底層技術算出真相，再用最直白的話讓決策者敢拍板。以下每一項規格皆附上<strong>「實作順序、為何要做、怎麼判斷結果與白話舉例」</strong>。
           </p>
 
           <!-- Authoritative Endorsement Banner -->
@@ -1541,25 +1541,25 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-6 space-y-3">
               <div class="text-base font-semibold text-slate-900">1. 核心資料表正規化設計（Fact / Dim 分離）</div>
-              <div class="spec-code"><span class="text-sky-400">-- 事實表 1：跨國廣告與流量日彙總</span>
-Fact_Marketing_Daily (date_id, region_code[US/EU/JP],
-  channel, campaign_id, impressions, clicks, spend_usd,
+              <div class="spec-code"><span class="text-sky-400">-- 事實表 1：跨區域廣告與流量日彙總</span>
+Fact_Marketing_Daily (date_id, region_code,
+  channel, campaign_id, impressions, clicks, spend_amount,
   sessions, bounce_rate)
 
-<span class="text-sky-400">-- 事實表 2：B2B 官網詢盤與成交漏斗（utm/gclid 關聯）</span>
-Fact_B2B_Pipeline (inquiry_id, created_at, gclid_hash,
-  utm_source, sku_id, customer_country, quote_usd,
+<span class="text-sky-400">-- 事實表 2：商機詢盤與訂單轉換漏斗（utm/gclid 關聯）</span>
+Fact_Sales_Pipeline (order_or_lead_id, created_at, gclid_hash,
+  utm_source, sku_id, customer_segment, quote_amount,
   deal_status, closed_at)
 
-<span class="text-teal-400">-- 維度表：光電產品規格與毛利基準</span>
-Dim_Product_Optics (sku_id, category[Laser/Optics/Sensor],
-  wavelength_nm, power_mw, unit_bom_usd, target_margin_pct)</div>
+<span class="text-teal-400">-- 維度表：產品主檔與毛利結構基準</span>
+Dim_Product_Master (sku_id, product_line, category,
+  unit_cost, list_price, target_margin_pct)</div>
             </div>
 
             <div class="lg:col-span-6 space-y-3">
               <div class="text-base font-semibold text-slate-900">2. Python 自動化 ETL 與四層資料品質閘門（Data Quality Gates）</div>
               <ul class="space-y-2.5 text-base text-slate-700">
-                <li><strong class="text-slate-900">• 閘門一（口徑標準化）：</strong>以 Regex 清洗雜亂 UTM 參數（合併大小寫、修正誤拼），統一歐美日時區至 UTC+8 並對接每日基準匯率表。</li>
+                <li><strong class="text-slate-900">• 閘門一（口徑標準化）：</strong>以 Regex 清洗雜亂 UTM 參數（合併大小寫、修正誤拼），統一跨區時區至 UTC+8 並對接每日基準匯率表。</li>
                 <li><strong class="text-slate-900">• 閘門二（Schema 與空值攔截）：</strong>透過 <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">Pydantic</code> 強制驗證欄位型別，異常空值自動導入隔離表（Quarantine Table），絕不汙染主表。</li>
                 <li><strong class="text-slate-900">• 閘門三（爬蟲與異常值過濾）：</strong>對點擊率與單日詢盤量執行 <strong>IQR / Z-Score（|Z| &gt; 3）</strong> 偵測，自動標記惡意點擊、Bot 流量或內部測試單。</li>
                 <li><strong class="text-slate-900">• 閘門四（查詢效能優化）：</strong>建立 <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">Materialized Views</code>（實體化視圖）與複合索引，確保前端 BI 下鑽查詢維持毫秒級響應。</li>
@@ -1575,15 +1575,15 @@ Dim_Product_Optics (sku_id, category[Laser/Optics/Sensor],
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-base text-slate-800">
               <div>
                 <strong class="text-amber-950 block mb-1">1. 先做什麼 → 最後做什麼</strong>
-                先收齊官網、廣告與訂單資料 → 再過濾掉爬蟲與填錯的假資料 → 最後分門別類存進乾淨的資料庫。
+                先收齊官網、廣告、CRM 與訂單資料 → 再過濾掉爬蟲與填錯的假資料 → 最後分門別類存進乾淨的資料庫。
               </div>
               <div>
                 <strong class="text-amber-950 block mb-1">2. 為何要做 &amp; 如何判斷結果</strong>
-                避免「垃圾進、垃圾出」。只要隔離表沒有漏網之魚、且歐美日各國報表加總金額 100% 對得上財務帳，就代表地基合格。
+                避免「垃圾進、垃圾出」。只要隔離表沒有漏網之魚、且各市場報表加總金額 100% 對得上財務帳，就代表地基合格。
               </div>
               <div>
                 <strong class="text-amber-950 block mb-1">3. 最簡單的白話舉例</strong>
-                就像高級餐廳的<strong>「中央廚房洗菜與農藥快篩」</strong>：先把爛菜葉（惡意點擊、測試單）挑掉、食材分類貼標籤，大廚（老闆）端上桌的報表才不會失真。
+                就像高級餐廳的<strong>「中央廚房洗菜與農藥快篩」</strong>：先把爛菜葉（惡意點擊、重複測試單）挑掉、食材分類貼標籤，端給決策者的報表才不會失真。
               </div>
             </div>
           </div>
@@ -1593,27 +1593,27 @@ Dim_Product_Optics (sku_id, category[Laser/Optics/Sensor],
         <div class="bg-white border-2 border-brand-blue/30 rounded-2xl p-7 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
             <div>
-              <span class="section-pill bg-blue-100 text-brand-blue">SPEC 02｜B2B MARKETING ATTRIBUTION &amp; ECONOMETRICS ENGINE</span>
+              <span class="section-pill bg-blue-100 text-brand-blue">SPEC 02｜MARKETING ATTRIBUTION &amp; ECONOMETRICS ENGINE</span>
               <h4 class="text-2xl font-semibold text-slate-900 mt-1">二、高階廣告量化歸因與計量經濟科學檢定（核心護城河）</h4>
             </div>
             <span class="text-sm font-mono font-semibold text-brand-blue">Adstock・ADF Test・Engle-Granger・ECM</span>
           </div>
 
           <p class="text-base text-slate-700">
-            一般行銷分析師只看 Google Ads 後台的 Last-Click ROAS，但在 B2B 光電元件市場（客戶評估期長達數週至數月）會產生嚴重誤判。我的量化管線分兩層執行：
+            一般行銷分析只看廣告後台的 Last-Click ROAS，但在高單價產品或長評估週期市場（客戶從認識到成交動輒數週至數月）極易產生嚴重誤判。我的量化管線分兩層執行：
           </p>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 interactive-grid">
             <div class="interactive-card rounded-xl p-5 bg-slate-50/70 space-y-3">
               <div class="text-xs font-mono font-semibold text-brand-blue">LAYER A｜廣告遞延效應與邊際飽和度（MMM 思維）</div>
-              <h5 class="text-xl font-semibold text-slate-900">抓出歐美日各市場「預算甜蜜點」</h5>
+              <h5 class="text-xl font-semibold text-slate-900">抓出各市場與渠道的「預算甜蜜點」</h5>
               <div class="spec-code text-xs"><span class="text-sky-400"># 1. 廣告遞延效應 (Geometric Adstock)</span>
 Adstock(t) = Spend(t) + λ * Adstock(t-1)  <span class="text-slate-400"># λ ∈ [0,1]</span>
 
 <span class="text-sky-400"># 2. 邊際報酬遞減曲線 (Hill Saturation)</span>
 Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K 半飽和點</span></div>
               <p class="text-base text-slate-700 leading-relaxed">
-                <strong>商業決策意義：</strong>量化「這週投的廣告，對未來 3～6 週海外詢盤的殘餘拉抬力」，並計算各市場的<strong>邊際獲客成本（Marginal CAC）</strong>。當某市場曲線進入平坦飽和區（邊際 ROAS 跌破毛利底線），立即將預算動態移轉至尚在成長斜率區的市場或產品線。
+                <strong>商業決策意義：</strong>量化「這週投的廣告，對未來 3～6 週詢盤與訂單的殘餘拉抬力」，並計算各渠道的<strong>邊際獲客成本（Marginal CAC）</strong>。當某市場曲線進入平坦飽和區（邊際 ROAS 跌破毛利底線），立即將預算動態移轉至尚在成長斜率區的市場或產品線。
               </p>
             </div>
 
@@ -1623,7 +1623,7 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
               <ul class="space-y-2 text-base text-slate-700">
                 <li><strong>1. ADF 單根平穩性檢定：</strong>先驗營收與廣告序列是否為 <strong>I(0) 平穩</strong>或 <strong>I(1) 非平穩</strong>（α = 0.05）。確認平穩序列具備<strong>均值回歸特性</strong>，避免對非平穩資料直接跑 OLS 產生假性高 R²。</li>
                 <li><strong>2. Engle-Granger 共整合檢定與 ECM：</strong>若兩序列同為 I(1)，檢驗殘差 ûₜ 是否平穩；若存在共整合，進一步以<strong>誤差修正模型（ECM）</strong>觀測偏離均衡後的修正速度——精準區分「短期投放波動」與「市場結構性脫鉤」。</li>
-                <li><strong>3. 嚴格迴歸診斷與內生性防呆：</strong>導入季節性虛擬變數與匯率控制變數，必驗 <strong>VIF &lt; 5</strong>（排除共線性）、<strong>Durbin-Watson</strong>（序列相關）與異質變異數檢定，絕不把「同步相關」草率包裝成「因果導致」。</li>
+                <li><strong>3. 嚴格迴歸診斷與內生性防呆：</strong>導入季節性虛擬變數與外部控制變數，必驗 <strong>VIF &lt; 5</strong>（排除共線性）、<strong>Durbin-Watson</strong>（序列相關）與異質變異數檢定，絕不把「同步相關」草率包裝成「因果導致」。</li>
               </ul>
             </div>
           </div>
@@ -1637,7 +1637,7 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-base text-slate-800">
               <div class="bg-white/80 rounded-lg p-3.5 border border-blue-200">
                 <strong class="text-brand-blue block mb-1">第一步：先做「遞延與飽和度」</strong>
-                <p class="text-sm leading-relaxed"><strong>為何要做：</strong>海外買家看廣告不會當天就下單。<br><strong>白話舉例：</strong>就像<strong>「吃補藥或做健身」</strong>，今天投的廣告，藥效會持續 3～6 週；但如果吃過量（飽和區），多花的錢就是浪費。看曲線何時變平，就知道該把錢挪去別的國家。</p>
+                <p class="text-sm leading-relaxed"><strong>為何要做：</strong>高價值買家看到廣告不會當天就下單。<br><strong>白話舉例：</strong>就像<strong>「吃補藥或做健身」</strong>，今天投的廣告，藥效會持續 3～6 週；但如果吃過量（飽和區），多花的錢就是浪費。看曲線何時變平，就知道該把錢挪去別的渠道。</p>
               </div>
               <div class="bg-white/80 rounded-lg p-3.5 border border-blue-200">
                 <strong class="text-brand-blue block mb-1">第二步：再做「ADF 平穩檢定」</strong>
@@ -1656,9 +1656,9 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
             <div>
               <span class="section-pill bg-teal-100 text-teal-900">SPEC 03｜HYBRID AI ARCHITECTURE (DETERMINISTIC FAST-PATH + LLM)</span>
-              <h4 class="text-2xl font-semibold text-slate-900 mt-1">三、確定性混合 AI 架構：零算術幻覺、低 Token 成本、可稽核</h4>
+              <h4 class="text-2xl font-semibold text-slate-900 mt-1">三、確定性混合 AI 架構：零算術幻覺、極低成本、完全可稽核</h4>
             </div>
-            <span class="text-sm font-mono font-semibold text-brand-teal">Python/SQL Fast-Path × Gemini API × Strict JSON</span>
+            <span class="text-sm font-mono font-semibold text-brand-teal">Python/SQL Fast-Path × LLM Advisory × Strict JSON</span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 interactive-grid">
@@ -1674,7 +1674,7 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
               <div class="text-xs font-mono font-semibold text-brand-teal mb-1">LAYER 2｜語意推論與 RAG 層</div>
               <h5 class="text-lg font-semibold text-slate-900 mb-2">Strict JSON Schema 輸出</h5>
               <p class="text-base text-slate-700">
-                將確定性 JSON 餵入 LLM API（如 Gemini），強制約束輸出 Schema：自動產出「本週異常歸因 Top 3」、「預算調整建議」；並結合光電規格庫（RAG）輔助生成符合歐美日買家技術語境的 SEO 文案與 FAQ。
+                將確定性 JSON 餵入語言模型，強制約束輸出結構：自動產出「本週異常歸因 Top 3」與「預算調整建議」；並結合企業專屬知識庫（RAG）輔助生成符合品牌語境的客戶回覆、SEO 文案與 FAQ。
               </p>
             </div>
 
@@ -1682,22 +1682,22 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
               <div class="text-xs font-mono font-semibold text-slate-800 mb-1">LAYER 3｜人機覆核與自動推播</div>
               <h5 class="text-lg font-semibold text-slate-900 mb-2">Human-in-the-Loop 閘門</h5>
               <p class="text-base text-slate-700">
-                透過 Edge Functions / Cron Job 每週自動發送戰情摘要至主管信箱或通訊軟體；任何對外發布的網站改版或廣告預算異動，皆保留人工一鍵覆核閘門，確保商業安全與完全可追溯。
+                透過排程腳本或 Edge Functions 每週自動發送戰情摘要至主管信箱或通訊軟體；任何對外發布的內容、流程異動或預算調整，皆保留人工一鍵覆核閘門，確保商業安全與完全可追溯。
               </p>
             </div>
           </div>
 
           <!-- Plain-Language Box 03 -->
           <div class="bg-teal-50/90 border-2 border-teal-300/80 rounded-xl p-5 space-y-2.5">
-            <div class="text-base font-bold text-teal-950">💡 白話文解讀：為什麼不能直接把 Excel 丟給 ChatGPT / AI 算？</div>
+            <div class="text-base font-bold text-teal-950">💡 白話文解讀：為什麼不能直接把 Excel 丟給 AI 算？</div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-base text-slate-800">
               <div>
                 <strong class="text-teal-950 block mb-1">1. 先做什麼 → 最後做什麼</strong>
-                先用程式（計算機）算出 100% 精準數字 → 再把結果交給 AI 寫成重點摘要 → 最後由胡總與主管一鍵確認拍板。
+                先用程式（計算機）算出 100% 精準數字 → 再把結果交給 AI 寫成重點摘要 → 最後由決策者與主管一鍵確認拍板。
               </div>
               <div>
                 <strong class="text-teal-950 block mb-1">2. 為何要做 &amp; 如何判斷結果</strong>
-                AI 很會寫文章，但「心算」常會編造數字。這套架構能讓帳目誤差為 0%，同時把每月 API 費用壓到最低。
+                AI 很會寫文章，但「心算」常會編造數字。這套架構能讓帳目誤差為 0%，同時把每月工具費用壓到最低。
               </div>
               <div>
                 <strong class="text-teal-950 block mb-1">3. 最簡單的白話舉例</strong>
@@ -1711,25 +1711,25 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-7 bg-brand-navy text-white rounded-2xl p-6 space-y-3">
             <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40 rounded">
-              SPEC 04｜FRONTEND BI &amp; ENGINEERING INTERFACE
+              SPEC 04｜FRONTEND BI &amp; ZERO-FRICTION INTEGRATION
             </span>
-            <h5 class="text-xl font-semibold text-white">四、前端互動戰情室 × 與內部工程及技術團隊之無縫介面</h5>
+            <h5 class="text-xl font-semibold text-white">四、前端互動戰情室 × 與企業既有系統之零衝突介面</h5>
             <ul class="space-y-2 text-base text-slate-200">
-              <li><strong class="text-sky-300">• 輕量高互動前端：</strong>採用 HTML5 / Tailwind CSS / Vue / ECharts，直接對接唯讀 API，讓胡總在電腦或平板隨時下鑽「國別 → 渠道 → 產品線（雷射／光學／感應器）→ 詢盤轉換」。</li>
-              <li><strong class="text-teal-300">• 清晰工程分工（白話版）：</strong>不碰、不改內部核心系統，我只需要一條<strong>「唯讀水管（Read-Only View / API）」</strong>把資料接出來，就能獨立把戰情室與分析系統建好，零衝突、零風險。</li>
+              <li><strong class="text-sky-300">• 輕量高互動前端：</strong>採用 HTML5 / Tailwind CSS / Vue / ECharts，直接對接唯讀 API，讓管理層在電腦或平板隨時下鑽「區域 → 渠道 → 產品線 → 轉換與毛利」。</li>
+              <li><strong class="text-teal-300">• 清晰系統邊界（白話版）：</strong>不碰、不改企業既有的 ERP 或核心生產系統，只需要一條<strong>「唯讀水管（Read-Only View / API 或定期匯出）」</strong>把資料接出來，就能獨立把戰情室與分析系統建好，零衝突、零風險。</li>
             </ul>
           </div>
 
           <div class="lg:col-span-5 bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-6 flex flex-col justify-between">
             <div>
-              <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-emerald-700 text-white rounded">LIVE DEMO ON MAC MINI</span>
-              <h5 class="text-xl font-semibold text-emerald-950 mt-3 mb-2">現場實機驗證：直接看跑得動的系統</h5>
+              <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-emerald-700 text-white rounded">WORKING PROTOTYPE READY</span>
+              <h5 class="text-xl font-semibold text-emerald-950 mt-3 mb-2">實機驗證：直接看跑得動的系統</h5>
               <p class="text-base text-emerald-950/90 leading-relaxed">
-                今日面談現場即可透過 Mac mini 實機演示 <strong>Q-CORE 戰情中樞</strong> 與 <strong>科學檢定實驗室（OLS / ADF / 共整合）</strong>，驗證端到端資料管線與前端互動體驗；入職後只需將測試源切換為 IADIY 真實數據即可迅速上線。
+                所有核心模組皆已具備可即時展示之運作原型，包含 <strong>Q-CORE 戰情中樞</strong> 與 <strong>科學檢定實驗室（OLS / ADF / 共整合）</strong>，可現場驗證端到端資料管線與前端互動體驗；企業導入時只需對接真實資料源即可迅速上線。
               </p>
             </div>
             <div class="text-sm font-mono font-semibold text-emerald-900 pt-3 border-t border-emerald-200">
-              郭奕正（Genos Kuo）｜期待與胡總深入對焦
+              郭奕正（Genos Kuo）｜全端數據與 AI 應用架構師
             </div>
           </div>
         </div>
@@ -1737,7 +1737,7 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
     }
 
     // =========================================================================
-    // CHAPTER 04: 半自動確定性數據與 AI 決策流程（定稿整合版）
+    // CHAPTER 04: 半自動確定性數據與 AI 決策流程
     // =========================================================================
     function page04HTML() {
       return `
@@ -1753,7 +1753,7 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
             確定性系統打底 × 科學檢定把關 × AI 輔助開發與解讀
           </h3>
           <p class="text-xl font-normal text-slate-100 leading-relaxed">
-            本架構旨在將公司的廣告與商業數據，從「人工搬運、主觀推估」升級為「自動流轉、科學驗證」。底層邏輯全數以確定性程式鎖定，系統定型後<strong class="font-semibold text-sky-300">不改不壞、零重複錯誤</strong>；AI 端僅採常規月費方案運作，無需額外按量計費 API 支出。只要前端數據稽核與維護維持正確，即可確保輸出 <strong class="font-semibold text-emerald-300">100% 無幻覺</strong>，將人力資源完整留給高價值的商業判斷。
+            本架構旨在將企業的行銷、業務與營運數據，從「人工搬運、主觀推估」升級為「自動流轉、科學驗證」。底層邏輯全數以確定性程式鎖定，系統定型後<strong class="font-semibold text-sky-300">不改不壞、零重複錯誤</strong>；AI 端僅採常規月費方案運作，無需額外按量計費 API 支出。只要前端數據稽核與維護維持正確，即可確保輸出 <strong class="font-semibold text-emerald-300">100% 無幻覺</strong>，將人力資源完整留給高價值的商業判斷。
           </p>
         </div>
 
@@ -1768,7 +1768,7 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
           </div>
 
           <p class="text-lg text-slate-700 leading-relaxed">
-            本流程嚴格界定 AI 的使用邊界，不讓模型直接接觸原始髒資料或執行底層運算，僅由 AI 承擔最具效率的兩項職能：
+            本流程嚴格界定 AI 的使用邊界，不讓模型直接接觸原始髒資料或執行底層運算，僅由 AI 承擔最具槓桿效率的兩項職能：
           </p>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 interactive-grid">
@@ -1777,9 +1777,9 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
                 <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-blue-100 text-brand-blue rounded">ROLE 01｜開發端賦能</span>
                 <span class="text-xs font-mono text-slate-500">Custom System Dev</span>
               </div>
-              <h4 class="text-xl font-semibold text-slate-900 mb-2">1. 系統客製化開發</h4>
+              <h4 class="text-xl font-semibold text-slate-900 mb-2">1. 系統客製化快速開發</h4>
               <p class="text-base text-slate-700 leading-relaxed">
-                協助快速建置與迭代符合公司實際業務邏輯的稽核腳本、資料庫結構與前端戰情室，大幅縮短開發與客製化週期。
+                協助快速建置與迭代符合企業實際業務邏輯的稽核腳本、資料庫結構、表單工具與前端戰情室，將傳統動輒數月的客製開發週期壓縮至以週計算。
               </p>
             </div>
 
@@ -1790,7 +1790,7 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
               </div>
               <h4 class="text-xl font-semibold text-slate-900 mb-2">2. 檢定結果客觀解讀</h4>
               <p class="text-base text-slate-700 leading-relaxed">
-                在底層程式完成統計檢定後，將收斂且具客觀依據的檢定結果交由 AI 閱讀，轉譯為管理層可直接採納的商業建議。
+                在底層程式完成統計檢定後，將收斂且具客觀依據的檢定結果交由 AI 閱讀，轉譯為管理層一目了然、可直接採納執行的商業建議。
               </p>
             </div>
           </div>
@@ -1822,7 +1822,7 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
               <h4 class="text-xl font-semibold text-slate-900 mb-3">階段 1｜源頭盤點與自動稽核</h4>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base text-slate-700">
                 <div>
-                  <strong class="text-slate-900">• 做法：</strong>鎖定 Google Ads、Meta、LinkedIn、官網流量與 B2B 詢價單，建立統一欄位標準；資料入庫前由 Python 程式自動稽核，精準攔截重複點擊、遺漏值與異常髒資料並隔離修正。
+                  <strong class="text-slate-900">• 做法：</strong>整合各廣告平台（Google / Meta / LinkedIn）、官網流量、CRM 詢盤與內部訂單表單，建立統一欄位標準；資料入庫前由 Python 程式自動稽核，精準攔截重複資料、遺漏值與異常髒資料並隔離修正。
                 </div>
                 <div>
                   <strong class="text-slate-900">• 價值：</strong>從源頭杜絕「垃圾進、垃圾出」，確保數據維護的正確性，建立管理層可完全信任的單一真實數據源（SSOT）。
@@ -1838,8 +1838,8 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
               </div>
               <h4 class="text-xl font-semibold text-slate-900 mb-3">階段 2｜資料庫正規化入庫</h4>
               <ul class="space-y-2 text-base text-slate-700">
-                <li><strong class="text-slate-900">• 做法：</strong>通過稽核的正確資料直接寫入關聯式資料庫，透過正規化設計與主外鍵關聯，讓跨渠道、跨產品線的紀錄緊密咬合。</li>
-                <li><strong class="text-slate-900">• 價值：</strong>純工程邏輯穩定運行，將散落於各平台與個人電腦的靜態 Excel，轉化為公司永久可追溯的自有數據資產。</li>
+                <li><strong class="text-slate-900">• 做法：</strong>通過稽核的正確資料直接寫入關聯式資料庫，透過正規化設計與主外鍵關聯，讓跨渠道、跨產品線與客戶紀錄緊密咬合。</li>
+                <li><strong class="text-slate-900">• 價值：</strong>純工程邏輯穩定運行，將散落於各平台與個人電腦的靜態 Excel，轉化為企業永久可追溯的自有數據資產。</li>
               </ul>
             </div>
 
@@ -1852,7 +1852,7 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
               <h4 class="text-xl font-semibold text-slate-900 mb-3">階段 3｜前端戰情室即時視覺化</h4>
               <ul class="space-y-2 text-base text-slate-700">
                 <li><strong class="text-slate-900">• 做法：</strong>採前後端分離開發，前端戰情室直連資料庫，依據管理指標即時渲染圖表，實現所見即所得。</li>
-                <li><strong class="text-slate-900">• 價值：</strong>資料一入庫，戰報一鍵即時生成。徹底省去傳統分析師每日「下載 CSV → 貼進 Excel → 截圖製作週報」的低效工時。</li>
+                <li><strong class="text-slate-900">• 價值：</strong>資料一入庫，戰報一鍵即時生成。徹底省去傳統作業每日「下載 CSV → 貼進 Excel → 截圖製作週報」的低效工時。</li>
               </ul>
             </div>
 
@@ -1864,8 +1864,8 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
               </div>
               <h4 class="text-xl font-semibold text-slate-900 mb-3">階段 4｜科學數據檢定室</h4>
               <ul class="space-y-2 text-base text-slate-700">
-                <li><strong class="text-slate-900">• 做法：</strong>系統內建獨立的統計檢定模組。針對商業假設（例如：CES 展後特定產品線的詢價成長是否具顯著性、不同海外市場的投放差異），直接執行模型運算，輸出區間範圍、檢定參數與結果。</li>
-                <li><strong class="text-slate-900">• 價值：</strong>拒絕「看圖說故事」。每一筆預算調整皆有客觀的統計顯著性作為依據，避免公司受短期隨機波動誤導而浪費行銷支出。</li>
+                <li><strong class="text-slate-900">• 做法：</strong>系統內建獨立的統計檢定模組。針對商業假設（例如：大型行銷檔期或展會後特定產品線的成長是否具顯著性、不同市場的投放差異），直接執行模型運算，輸出區間範圍、檢定參數與結果。</li>
+                <li><strong class="text-slate-900">• 價值：</strong>拒絕「看圖說故事」。每一筆預算調整皆有客觀的統計顯著性作為依據，避免企業受短期隨機波動誤導而浪費行銷支出。</li>
               </ul>
             </div>
 
@@ -1895,7 +1895,7 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
           </div>
 
           <p class="text-base text-slate-700">
-            系統刻意設計為「半自動」而非盲目全自動——將重複運算交給程式，將商業方向與品質把關留給人：
+            系統刻意設計為「半自動」而非盲目全自動——將高重複性的清洗、計算與出表交給程式，將商業方向與品質把關留給人：
           </p>
 
           <div class="overflow-x-auto rounded-xl border border-slate-200">
@@ -1916,17 +1916,17 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
                 <tr class="hover:bg-slate-50 transition">
                   <td class="py-4 px-5 font-semibold text-slate-900">2. 視覺呈現</td>
                   <td class="py-4 px-5">即時更新儀表板、跨維度圖表聯動、一鍵出報表</td>
-                  <td class="py-4 px-5"><strong class="text-brand-blue">指標定義：</strong>決定符合公司現階段目標的關鍵 KPI</td>
+                  <td class="py-4 px-5"><strong class="text-brand-blue">指標定義：</strong>決定符合企業現階段營運目標的關鍵 KPI</td>
                 </tr>
                 <tr class="hover:bg-slate-50 transition">
                   <td class="py-4 px-5 font-semibold text-slate-900">3. 科學檢定</td>
                   <td class="py-4 px-5">執行統計運算、跑完模型並輸出區間與檢定參數</td>
-                  <td class="py-4 px-5"><strong class="text-brand-teal">假設選定：</strong>決定驗證的商業問題、模型與時間區間</td>
+                  <td class="py-4 px-5"><strong class="text-brand-teal">假設選定：</strong>決定要驗證的商業問題、模型與觀察時間區間</td>
                 </tr>
                 <tr class="hover:bg-slate-50 transition">
                   <td class="py-4 px-5 font-semibold text-slate-900">4. 商業決策</td>
                   <td class="py-4 px-5">AI 依檢定結果產出 100% 無幻覺的客觀解讀草案</td>
-                  <td class="py-4 px-5"><strong class="text-brand-teal">最終拍板：</strong>結合市場現況、預算與公司戰略做出最終決策</td>
+                  <td class="py-4 px-5"><strong class="text-brand-teal">最終拍板：</strong>結合市場現況、預算與企業戰略做出最終決策</td>
                 </tr>
               </tbody>
             </table>
@@ -1953,7 +1953,7 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
               <div class="text-xs font-mono font-semibold text-brand-teal mb-2">ADVANTAGE 02｜ZERO BUS FACTOR</div>
               <h4 class="text-xl font-semibold text-slate-900 mb-2">系統定型穩定，消除個人黑箱</h4>
               <p class="text-base text-slate-700 leading-relaxed">
-                架構乾淨透明，不再依賴特定人員電腦裡的「手工 Excel」。規則定型後即可長期穩定運行，不因人員異動而中斷，成為公司可長可久的數位基礎設施。
+                架構乾淨透明，不再依賴特定人員電腦裡的「手工 Excel」。規則定型後即可長期穩定運行，不因人員異動而中斷，成為企業可長可久的數位基礎設施。
               </p>
             </div>
 
@@ -1961,7 +1961,7 @@ Response = (Adstock^α) / (Adstock^α + K^α) <span class="text-slate-400"># K �
               <div class="text-xs font-mono font-semibold text-slate-700 mb-2">ADVANTAGE 03｜SCALABLE LEVERAGE</div>
               <h4 class="text-xl font-semibold text-slate-900 mb-2">跨部門平行複製，發揮精實人力效益</h4>
               <p class="text-base text-slate-700 leading-relaxed">
-                此作業管線不僅適用於廣告數據分析，未來可直接平行複製至業務端（B2B 詢價轉換追蹤）、產品端（CES 展後客戶回饋分析）與內部營運管理，以最精實的人力配置，支撐全公司的數據決策需求。
+                此作業管線不僅適用於行銷與廣告分析，未來可直接平行複製至業務端（商機與成交追蹤）、產品端（檔期與客戶回饋分析）與財會營運管理，以最精實的人力配置，支撐全公司的數據決策需求。
               </p>
             </div>
           </div>
