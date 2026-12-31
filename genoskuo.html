@@ -118,6 +118,19 @@
             box-shadow: 0 12px 24px -10px rgba(10, 186, 181, 0.45);
         }
 
+        /* Minimalist Hairline Language Toggle Button */
+        .btn-lang {
+            border: 1px solid rgba(15, 23, 42, 0.14);
+            color: var(--ink-obsidian);
+            background-color: #FFFFFF;
+            transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+        }
+        .btn-lang:hover {
+            border-color: var(--tiffany-accent);
+            background-color: var(--bg-tint);
+            color: var(--tiffany-accent);
+        }
+
         /* 3D WebGL Stage (Seamless White Canvas) */
         #crystal-stage {
             position: relative;
@@ -220,45 +233,67 @@
     <div class="tiffany-ribbon w-full fixed top-0 left-0 z-50"></div>
 
     <!-- ==========================================================================
-         Intuitive Sticky Header (Recruiter-First Direct Navigation)
+         Intuitive Sticky Header (Recruiter-First Direct Navigation + Lang Toggle)
          ========================================================================== -->
     <header class="sticky top-[4px] z-40 bg-white/95 backdrop-blur-md border-b border-[rgba(15,23,42,0.08)]">
         <div class="max-w-6xl mx-auto px-5 sm:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-4">
             <!-- Left: Clean Wordmark + Tiny 6px Tiffany Dot -->
             <a href="#top" class="inline-flex items-center gap-2.5 group shrink-0">
                 <span class="w-[6px] h-[6px] rounded-full bg-tiffany inline-block transition-transform duration-300 group-hover:scale-125"></span>
-                <span class="text-base sm:text-[17px] font-bold tracking-wider text-obsidian">郭奕正</span>
-                <span class="hidden lg:inline-block font-mono text-xs font-medium tracking-[0.22em] text-slatemuted uppercase ml-1">
+                <span data-i18n="brandName" class="text-base sm:text-[17px] font-bold tracking-wider text-obsidian">郭奕正</span>
+                <span data-i18n="brandSub" class="hidden lg:inline-block font-mono text-xs font-medium tracking-[0.22em] text-slatemuted uppercase ml-1">
                     GENOS KUO
                 </span>
             </a>
 
-            <!-- Desktop: Clear, Zero-Guessing Navigation -->
-            <nav aria-label="主要導覽" class="hidden md:flex items-center gap-6 lg:gap-8 text-[14.5px] font-medium text-slatecopy">
-                <a href="#philosophy" class="hover:text-obsidian transition-colors">合作理念</a>
-                <a href="#specs" class="hover:text-obsidian transition-colors">我能交付什麼</a>
-                <a href="#architecture" class="hover:text-obsidian transition-colors">架構實力</a>
-                <a href="#showcase" class="hover:text-obsidian transition-colors">實機與數據治理</a>
-                <a href="#credentials" class="hover:text-obsidian transition-colors">專案經歷</a>
-                <a href="#contact" class="btn-obsidian px-4 py-2 rounded-full text-[13.5px] font-medium tracking-wide">
+            <!-- Desktop: Clear, Zero-Guessing Navigation + Language Switch -->
+            <nav aria-label="主要導覽" class="hidden md:flex items-center gap-5 lg:gap-7 text-[14.5px] font-medium text-slatecopy">
+                <a href="#philosophy" data-i18n="navPhilosophy" class="hover:text-obsidian transition-colors whitespace-nowrap">合作理念</a>
+                <a href="#specs" data-i18n="navSpecs" class="hover:text-obsidian transition-colors whitespace-nowrap">我能交付什麼</a>
+                <a href="#architecture" data-i18n="navArchitecture" class="hover:text-obsidian transition-colors whitespace-nowrap">架構實力</a>
+                <a href="#showcase" data-i18n="navShowcase" class="hover:text-obsidian transition-colors whitespace-nowrap">實機與數據治理</a>
+                <a href="#credentials" data-i18n="navCredentials" class="hover:text-obsidian transition-colors whitespace-nowrap">專案經歷</a>
+
+                <!-- Single-Click Bilingual Toggle (Desktop) -->
+                <button type="button"
+                        onclick="toggleLanguage()"
+                        aria-label="切換語言 / Switch Language"
+                        class="btn-lang inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold tracking-wider shrink-0 cursor-pointer">
+                    <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M2 12h20"></path>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span class="lang-toggle-label">EN</span>
+                </button>
+
+                <a href="#contact" data-i18n="navContact" class="btn-obsidian px-4 py-2 rounded-full text-[13.5px] font-medium tracking-wide whitespace-nowrap">
                     聯絡約訪
                 </a>
             </nav>
 
-            <!-- Mobile: Primary Direct Contact Action -->
-            <a href="#contact" class="md:hidden btn-obsidian px-4 py-1.5 rounded-full text-xs font-medium tracking-wide shrink-0">
-                聯絡約訪
-            </a>
+            <!-- Mobile: Language Toggle + Primary Direct Contact Action -->
+            <div class="md:hidden flex items-center gap-2 shrink-0">
+                <button type="button"
+                        onclick="toggleLanguage()"
+                        aria-label="切換語言 / Switch Language"
+                        class="btn-lang inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-mono font-semibold tracking-wider cursor-pointer">
+                    <span class="lang-toggle-label">EN</span>
+                </button>
+                <a href="#contact" data-i18n="navContact" class="btn-obsidian px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide whitespace-nowrap">
+                    聯絡約訪
+                </a>
+            </div>
         </div>
 
         <!-- Mobile Quick-Jump Strip (1-Tap Access without Hidden Menus) -->
         <nav aria-label="行動版快速導覽" class="md:hidden border-t border-[rgba(15,23,42,0.06)] bg-white/95">
             <div class="flex items-center gap-5 px-5 py-2.5 overflow-x-auto no-scrollbar text-[13.5px] font-medium text-slatecopy whitespace-nowrap">
-                <a href="#philosophy" class="hover:text-obsidian transition-colors">合作理念</a>
-                <a href="#specs" class="hover:text-obsidian transition-colors">我能交付什麼</a>
-                <a href="#architecture" class="hover:text-obsidian transition-colors">架構實力</a>
-                <a href="#showcase" class="hover:text-obsidian transition-colors">實機與數據治理</a>
-                <a href="#credentials" class="hover:text-obsidian transition-colors">專案經歷</a>
+                <a href="#philosophy" data-i18n="navPhilosophy" class="hover:text-obsidian transition-colors">合作理念</a>
+                <a href="#specs" data-i18n="navSpecs" class="hover:text-obsidian transition-colors">我能交付什麼</a>
+                <a href="#architecture" data-i18n="navArchitecture" class="hover:text-obsidian transition-colors">架構實力</a>
+                <a href="#showcase" data-i18n="navShowcase" class="hover:text-obsidian transition-colors">實機與數據治理</a>
+                <a href="#credentials" data-i18n="navCredentials" class="hover:text-obsidian transition-colors">專案經歷</a>
             </div>
         </nav>
     </header>
@@ -279,16 +314,16 @@
                     <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
                         VIBE NATURAL LANGUAGE ENGINEER · AI ARCHITECT
                     </p>
-                    <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-bold text-obsidian leading-[1.28] tracking-tight">
+                    <h1 data-i18n="heroTitle" class="text-3xl sm:text-4xl lg:text-[40px] font-bold text-obsidian leading-[1.28] tracking-tight">
                         把複雜的企業痛點，直接做成跑得動的商業系統。
                     </h1>
                 </div>
 
                 <div class="space-y-4 text-[16px] leading-[1.85] text-slatecopy font-normal">
-                    <p>
+                    <p data-i18n-html="heroP1">
                         傳統軟體開發仰賴多人分工與逐行編碼，大量資源往往投入在跨角色的溝通與協作成本；AI 時代則催生了以系統架構為核心的<span class="font-semibold text-obsidian">「Vibe 自然語言工程師」</span>。這種新模式著重於化繁為簡，<span class="font-semibold text-obsidian">以終為始</span>先確立商業邏輯、資料勾稽與驗收藍圖，再透過自然語言精準調度 AI 與雲端工具作為數位團隊執行——從「人力堆疊」升級為<span class="font-semibold text-obsidian">「系統槓桿」</span>，為企業創造零斷層且高 ROI 的實質價值。
                     </p>
-                    <p>
+                    <p data-i18n-html="heroP2">
                         在<span class="font-semibold text-obsidian">零信任（Zero-Trust）</span>的人機協作紀律下，AI 的每一步產出皆須經過嚴格的流程驗證、邏輯防呆與邊界控管，確保系統精準交付正確結果。憑藉如此敏捷的交付節奏，能透過高頻率的專案落地快速累積多元作品與實戰經驗——從架構規劃、雲端部署到上線後直面真實營運場景，即時洞察細節並滾動式優化，讓系統持續貼近並驅動實際商業成長。
                     </p>
                 </div>
@@ -297,7 +332,7 @@
                 <div class="pt-2 flex flex-wrap items-center gap-3">
                     <a href="https://genos-career.netlify.app/" target="_blank" rel="noopener noreferrer"
                        class="btn-obsidian inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-[15.5px] font-medium tracking-wide">
-                        <span>專案計劃執行管理經歷</span>
+                        <span data-i18n="heroCta">專案計劃執行管理經歷</span>
                         <span class="font-mono text-sm">↗</span>
                     </a>
                 </div>
@@ -327,7 +362,7 @@
                             <span id="caption-desc">確定性程式處理常規，LLM 專注高價值決策判斷。</span>
                         </p>
                     </div>
-                    <p class="text-xs tracking-[0.12em] text-slatemuted">
+                    <p data-i18n="mobiusHint" class="text-xs tracking-[0.12em] text-slatemuted">
                         拖曳旋轉莫比烏斯環 · 點擊節點檢視架構視角
                     </p>
                 </div>
@@ -339,13 +374,13 @@
              ====================================================================== -->
         <section id="philosophy" class="scroll-mt-28 space-y-12 reveal">
             <div class="space-y-3 pb-7 border-b border-[rgba(15,23,42,0.08)]">
-                <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
+                <p data-i18n="sec01Eyebrow" class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
                     01 / CORE PHILOSOPHY · 合作理念
                 </p>
-                <h2 class="text-2xl sm:text-4xl font-bold text-obsidian tracking-tight leading-snug">
+                <h2 data-i18n="sec01Title" class="text-2xl sm:text-4xl font-bold text-obsidian tracking-tight leading-snug">
                     科技需求，始終來自於人。
                 </h2>
-                <p class="text-[17px] text-slatecopy">
+                <p data-i18n="sec01Sub" class="text-[17px] text-slatecopy">
                     給為營運成果負責的決策者——技術的價值不在炫技，而在團隊願意天天用、組織真正降本增效。
                 </p>
             </div>
@@ -359,10 +394,10 @@
                         <div class="flex items-center justify-between">
                             <span class="font-mono text-xs font-medium tracking-[0.18em] text-tiffany uppercase">01 / HUMAN-CENTRIC AI</span>
                         </div>
-                        <h3 class="text-lg sm:text-[19px] font-bold text-obsidian leading-relaxed">
+                        <h3 data-i18n="pillar1Title" class="text-lg sm:text-[19px] font-bold text-obsidian leading-relaxed">
                             人機協作：客製化打造企業真正想用的商轉系統
                         </h3>
-                        <p class="text-[16px] leading-[1.85] text-slatecopy">
+                        <p data-i18n-html="pillar1Body" class="text-[16px] leading-[1.85] text-slatecopy">
                             拒絕難以維運的展示玩具。從一線團隊的真實作業出發，透過 AI 人機協作打造<span class="font-semibold text-obsidian">讓人想主動使用、實質縮短工時、持續放大營運效率</span>的客製化商業系統——因為一切科技需求，始終來自於人。
                         </p>
                     </div>
@@ -374,10 +409,10 @@
                         <div class="flex items-center justify-between">
                             <span class="font-mono text-xs font-medium tracking-[0.18em] text-tiffany uppercase">02 / RELENTLESS SOLVING</span>
                         </div>
-                        <h3 class="text-lg sm:text-[19px] font-bold text-obsidian leading-relaxed">
+                        <h3 data-i18n="pillar2Title" class="text-lg sm:text-[19px] font-bold text-obsidian leading-relaxed">
                             以終為始：只要問題還存在，就極盡 AI 所能找出答案
                         </h3>
-                        <p class="text-[16px] leading-[1.85] text-slatecopy">
+                        <p data-i18n-html="pillar2Body" class="text-[16px] leading-[1.85] text-slatecopy">
                             不受限於傳統工具與舊流程框架。面對企業營運卡關、跨部門協作斷層與效率黑洞，持續以系統架構思維拆解並驗證解法，極盡 AI 與工程所能，<span class="font-semibold text-obsidian">讓問題真正減少存在。</span>
                         </p>
                     </div>
@@ -389,10 +424,10 @@
                         <div class="flex items-center justify-between">
                             <span class="font-mono text-xs font-medium tracking-[0.18em] text-tiffany uppercase">03 / DELIVERY DISCIPLINE</span>
                         </div>
-                        <h3 class="text-lg sm:text-[19px] font-bold text-obsidian leading-relaxed">
+                        <h3 data-i18n="pillar3Title" class="text-lg sm:text-[19px] font-bold text-obsidian leading-relaxed">
                             交付紀律：先做完、再做對、更要做好
                         </h3>
-                        <p class="text-[16px] leading-[1.85] text-slatecopy">
+                        <p data-i18n-html="pillar3Body" class="text-[16px] leading-[1.85] text-slatecopy">
                             務實控管專案落地節奏——<span class="font-semibold text-obsidian">第一步「做完」</span>確保系統如期上線跑起來；<span class="font-semibold text-obsidian">第二步「做對」</span>以真實營運數據校準商業邏輯與合規邊界；<span class="font-semibold text-obsidian">第三步「做好」</span>持續打磨體驗與效能。三步到位，才算真正交付。
                         </p>
                     </div>
@@ -406,13 +441,13 @@
              ====================================================================== -->
         <section id="specs" class="scroll-mt-28 space-y-12 reveal">
             <div class="space-y-4 pb-7 border-b border-[rgba(15,23,42,0.08)]">
-                <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
+                <p data-i18n="sec02Eyebrow" class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
                     02 / SOLUTION CATALOG · 我能交付什麼
                 </p>
-                <h2 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
+                <h2 data-i18n="sec02Title" class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
                     六大核心模組：我能為企業直接交付什麼？
                 </h2>
-                <p class="text-[17px] text-slatecopy">
+                <p data-i18n="sec02Sub" class="text-[17px] text-slatecopy">
                     如同企業級解決方案型錄，明確列出每項能力對應的營運痛點與可驗收交付物，讓用人主管一眼對焦需求。
                 </p>
 
@@ -420,7 +455,7 @@
                 <div class="pt-2">
                     <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-tiffany-50 border border-tiffany-light/60 text-sm text-obsidian">
                         <span class="w-[6px] h-[6px] rounded-full bg-tiffany shrink-0"></span>
-                        <span>以下六大規格皆已有實際商轉開發系統，歡迎面試現場直接實機演示。</span>
+                        <span data-i18n="sec02Pill">以下六大規格皆已有實際商轉開發系統，歡迎面試現場直接實機演示。</span>
                     </div>
                 </div>
             </div>
@@ -433,30 +468,30 @@
                     <div class="space-y-5">
                         <div class="flex items-center justify-between gap-3">
                             <span class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">CATALOG-01 · ERP</span>
-                            <span class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
+                            <span data-i18n="badgeLiveDemo" class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
                         </div>
-                        <h3 class="text-xl font-bold text-obsidian tracking-tight">
+                        <h3 data-i18n="spec1Title" class="text-xl font-bold text-obsidian tracking-tight">
                             ERP 企業資源與營運中台
                         </h3>
-                        <p class="text-[15.5px] leading-[1.75] text-slatecopy">
+                        <p data-i18n-html="spec1Pain" class="text-[15.5px] leading-[1.75] text-slatecopy">
                             <span class="font-semibold text-obsidian">解決痛點：</span>跨部門表單散落、排班計薪易出錯、進銷存與財務帳目不同步。
                         </p>
                         <ul class="space-y-2 text-[15px] text-slatecopy pt-1">
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">人事與財務自動化：</strong>變形工時排班、出勤自動結算、請購與財務核銷流。</span>
+                                <span data-i18n-html="spec1B1"><strong class="text-obsidian font-medium">人事與財務自動化：</strong>變形工時排班、出勤自動結算、請購與財務核銷流。</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">供應鏈與庫存中台：</strong>即時庫存警戒、物流出貨追蹤與跨據點資料同步。</span>
+                                <span data-i18n-html="spec1B2"><strong class="text-obsidian font-medium">供應鏈與庫存中台：</strong>即時庫存警戒、物流出貨追蹤與跨據點資料同步。</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">單一入口權限大廳：</strong>整合多模組微應用 (System Hub)，依角色動態授權。</span>
+                                <span data-i18n-html="spec1B3"><strong class="text-obsidian font-medium">單一入口權限大廳：</strong>整合多模組微應用 (System Hub)，依角色動態授權。</span>
                             </li>
                         </ul>
                     </div>
-                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-xs font-mono text-slatemuted">
+                    <p data-i18n="spec1Out" class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-xs font-mono text-slatemuted">
                         交付成果：可擴充輕量 ERP 系統（面試現場可實機展示）
                     </p>
                 </article>
@@ -466,30 +501,30 @@
                     <div class="space-y-5">
                         <div class="flex items-center justify-between gap-3">
                             <span class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">CATALOG-02 · CRM</span>
-                            <span class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
+                            <span data-i18n="badgeLiveDemo" class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
                         </div>
-                        <h3 class="text-xl font-bold text-obsidian tracking-tight">
+                        <h3 data-i18n="spec2Title" class="text-xl font-bold text-obsidian tracking-tight">
                             CRM 會員訂閱與營收自動化
                         </h3>
-                        <p class="text-[15.5px] leading-[1.75] text-slatecopy">
+                        <p data-i18n-html="spec2Pain" class="text-[15.5px] leading-[1.75] text-slatecopy">
                             <span class="font-semibold text-obsidian">解決痛點：</span>客戶名單零散難追蹤、人工對帳開通耗時、行銷轉換率黑箱。
                         </p>
                         <ul class="space-y-2 text-[15px] text-slatecopy pt-1">
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">線上結帳與自動開通：</strong>串接金流憑證回報、後台一鍵審核與權限白名單控管。</span>
+                                <span data-i18n-html="spec2B1"><strong class="text-obsidian font-medium">線上結帳與自動開通：</strong>串接金流憑證回報、後台一鍵審核與權限白名單控管。</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">客戶生命週期管理：</strong>試用到期提醒、分眾名單標記與渠道廣告歸因追蹤。</span>
+                                <span data-i18n-html="spec2B2"><strong class="text-obsidian font-medium">客戶生命週期管理：</strong>試用到期提醒、分眾名單標記與渠道廣告歸因追蹤。</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">自動化合規推播：</strong>DKIM 企業網域認證信件流與密件隱私遮蔽群發系統。</span>
+                                <span data-i18n-html="spec2B3"><strong class="text-obsidian font-medium">自動化合規推播：</strong>DKIM 企業網域認證信件流與密件隱私遮蔽群發系統。</span>
                             </li>
                         </ul>
                     </div>
-                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-xs font-mono text-slatemuted">
+                    <p data-i18n="spec2Out" class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-xs font-mono text-slatemuted">
                         交付成果：全自動會員營收與審核閉環
                     </p>
                 </article>
@@ -499,30 +534,30 @@
                     <div class="space-y-5">
                         <div class="flex items-center justify-between gap-3">
                             <span class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">CATALOG-03 · AI AGENT</span>
-                            <span class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
+                            <span data-i18n="badgeLiveDemo" class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
                         </div>
-                        <h3 class="text-xl font-bold text-obsidian tracking-tight">
+                        <h3 data-i18n="spec3Title" class="text-xl font-bold text-obsidian tracking-tight">
                             智慧客服機器人與 REST API 代理
                         </h3>
-                        <p class="text-[15.5px] leading-[1.75] text-slatecopy">
+                        <p data-i18n-html="spec3Pain" class="text-[15.5px] leading-[1.75] text-slatecopy">
                             <span class="font-semibold text-obsidian">解決痛點：</span>重複性客訴耗盡人力、外部通訊軟體與企業內部資料庫斷鏈。
                         </p>
                         <ul class="space-y-2 text-[15px] text-slatecopy pt-1">
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">LINE 官方帳號深度代理：</strong>24 小時自動應答、訂單查詢與帳務身分自動綁定。</span>
+                                <span data-i18n-html="spec3B1"><strong class="text-obsidian font-medium">LINE 官方帳號深度代理：</strong>24 小時自動應答、訂單查詢與帳務身分自動綁定。</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">三層意圖分流路由：</strong>正則關鍵字秒回常規問題，複雜情境再轉交 LLM 精準處理。</span>
+                                <span data-i18n-html="spec3B2"><strong class="text-obsidian font-medium">三層意圖分流路由：</strong>正則關鍵字秒回常規問題，複雜情境再轉交 LLM 精準處理。</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">異常告警與自動工單：</strong>無法解決之客訴自動建單，即時推播管理員介入接手。</span>
+                                <span data-i18n-html="spec3B3"><strong class="text-obsidian font-medium">異常告警與自動工單：</strong>無法解決之客訴自動建單，即時推播管理員介入接手。</span>
                             </li>
                         </ul>
                     </div>
-                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-xs font-mono text-slatemuted">
+                    <p data-i18n="spec3Out" class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-xs font-mono text-slatemuted">
                         交付成果：低成本、零漏接的 24/7 智慧客服中樞
                     </p>
                 </article>
@@ -532,30 +567,30 @@
                     <div class="space-y-5">
                         <div class="flex items-center justify-between gap-3">
                             <span class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">CATALOG-04 · VERTICAL AI</span>
-                            <span class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
+                            <span data-i18n="badgeLiveDemo" class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
                         </div>
-                        <h3 class="text-xl font-bold text-obsidian tracking-tight">
+                        <h3 data-i18n="spec4Title" class="text-xl font-bold text-obsidian tracking-tight">
                             垂直領域 AI 應用與知識引擎
                         </h3>
-                        <p class="text-[15.5px] leading-[1.75] text-slatecopy">
+                        <p data-i18n-html="spec4Pain" class="text-[15.5px] leading-[1.75] text-slatecopy">
                             <span class="font-semibold text-obsidian">解決痛點：</span>通用 AI 幻覺率高、無法貼合企業專屬 SOP 與穩定輸出格式。
                         </p>
                         <ul class="space-y-2 text-[15px] text-slatecopy pt-1">
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">混合式防幻覺架構：</strong>確定性程式鎖死規則與知識庫檢索 (RAG)，確保輸出精準。</span>
+                                <span data-i18n-html="spec4B1"><strong class="text-obsidian font-medium">混合式防幻覺架構：</strong>確定性程式鎖死規則與知識庫檢索 (RAG)，確保輸出精準。</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">多模態自動解析：</strong>支援圖片辨識、文件結構化萃取與語音轉文字自動紀錄。</span>
+                                <span data-i18n-html="spec4B2"><strong class="text-obsidian font-medium">多模態自動解析：</strong>支援圖片辨識、文件結構化萃取與語音轉文字自動紀錄。</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">高併發成本控管：</strong>多模型動態切換與備援機制，兼顧回應速度與 Token 預算。</span>
+                                <span data-i18n-html="spec4B3"><strong class="text-obsidian font-medium">高併發成本控管：</strong>多模型動態切換與備援機制，兼顧回應速度與 Token 預算。</span>
                             </li>
                         </ul>
                     </div>
-                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-xs font-mono text-slatemuted">
+                    <p data-i18n="spec4Out" class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-xs font-mono text-slatemuted">
                         交付成果：可控、可稽核的企業專屬 AI 應用
                     </p>
                 </article>
@@ -565,32 +600,32 @@
                     <div class="space-y-5">
                         <div class="flex items-center justify-between gap-3">
                             <span class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">CATALOG-05 · DATA &amp; BI</span>
-                            <span class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
+                            <span data-i18n="badgeLiveDemo" class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
                         </div>
-                        <h3 class="text-xl font-bold text-obsidian tracking-tight">
+                        <h3 data-i18n="spec5Title" class="text-xl font-bold text-obsidian tracking-tight">
                             全端數據治理、資料湖與 BI 戰情室
                         </h3>
-                        <p class="text-[15.5px] leading-[1.75] text-slatecopy">
+                        <p data-i18n-html="spec5Pain" class="text-[15.5px] leading-[1.75] text-slatecopy">
                             <span class="font-semibold text-obsidian">解決痛點：</span>資料孤島林立、報表仰賴人工貼表慢半拍、管理層看不見真實毛利與風險。
                         </p>
                         <ul class="space-y-2 text-[15px] text-slatecopy pt-1">
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">破除資料孤島與建湖：</strong>將散落檔案自動化 ETL 清洗，整合匯入關聯式資料庫與資料湖。</span>
+                                <span data-i18n-html="spec5B1"><strong class="text-obsidian font-medium">破除資料孤島與建湖：</strong>將散落檔案自動化 ETL 清洗，整合匯入關聯式資料庫與資料湖。</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">即時網頁／BI 決策看板：</strong>多維度毛利分析、產品矩陣與跨據點業績即時連動。</span>
+                                <span data-i18n-html="spec5B2"><strong class="text-obsidian font-medium">即時網頁／BI 決策看板：</strong>多維度毛利分析、產品矩陣與跨據點業績即時連動。</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">計量風控與異常預警：</strong>結合數學模型自動偵測異常波動並發送主管告警。</span>
+                                <span data-i18n-html="spec5B3"><strong class="text-obsidian font-medium">計量風控與異常預警：</strong>結合數學模型自動偵測異常波動並發送主管告警。</span>
                             </li>
                         </ul>
                     </div>
                     <div class="pt-5 border-t border-[rgba(15,23,42,0.06)] flex items-center justify-between gap-2 text-xs font-mono text-slatemuted">
-                        <span>交付成果：五階段數據治理與即時戰情室</span>
-                        <a href="https://aia-chiusociety.vercel.app/mma.html" target="_blank" rel="noopener noreferrer" class="text-tiffany-deep hover:text-obsidian font-medium transition-colors shrink-0">
+                        <span data-i18n="spec5Out">交付成果：五階段數據治理與即時戰情室</span>
+                        <a href="https://aia-chiusociety.vercel.app/mma.html" target="_blank" rel="noopener noreferrer" data-i18n="spec5Link" class="text-tiffany-deep hover:text-obsidian font-medium transition-colors shrink-0">
                             數據治理規格與流程說明 ↗
                         </a>
                     </div>
@@ -601,30 +636,30 @@
                     <div class="space-y-5">
                         <div class="flex items-center justify-between gap-3">
                             <span class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">CATALOG-06 · SECURITY</span>
-                            <span class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
+                            <span data-i18n="badgeLiveDemo" class="font-mono text-xs font-medium text-tiffany-deep">商轉可演示</span>
                         </div>
-                        <h3 class="text-xl font-bold text-obsidian tracking-tight">
+                        <h3 data-i18n="spec6Title" class="text-xl font-bold text-obsidian tracking-tight">
                             企業微應用與資安合規治理
                         </h3>
-                        <p class="text-[15.5px] leading-[1.75] text-slatecopy">
+                        <p data-i18n-html="spec6Pain" class="text-[15.5px] leading-[1.75] text-slatecopy">
                             <span class="font-semibold text-obsidian">解決痛點：</span>外購 SaaS 昂貴綁死、員工誤用免費線上工具導致機密文件外洩。
                         </p>
                         <ul class="space-y-2 text-[15px] text-slatecopy pt-1">
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">零外洩本機微應用：</strong>純瀏覽器端 PDF 拆併、報表轉換工具，機密檔案不離地。</span>
+                                <span data-i18n-html="spec6B1"><strong class="text-obsidian font-medium">零外洩本機微應用：</strong>純瀏覽器端 PDF 拆併、報表轉換工具，機密檔案不離地。</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">RBAC 與個資遮蔽：</strong>分級權限控管、敏感欄位自動遮罩 (Masking) 防內部外流。</span>
+                                <span data-i18n-html="spec6B2"><strong class="text-obsidian font-medium">RBAC 與個資遮蔽：</strong>分級權限控管、敏感欄位自動遮罩 (Masking) 防內部外流。</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-tiffany mt-2.5 shrink-0"></span>
-                                <span><strong class="text-obsidian font-medium">完整稽核數位足跡：</strong>內建 Audit Log 記錄關鍵操作，直接對接企業內控稽核。</span>
+                                <span data-i18n-html="spec6B3"><strong class="text-obsidian font-medium">完整稽核數位足跡：</strong>內建 Audit Log 記錄關鍵操作，直接對接企業內控稽核。</span>
                             </li>
                         </ul>
                     </div>
-                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-xs font-mono text-slatemuted">
+                    <p data-i18n="spec6Out" class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-xs font-mono text-slatemuted">
                         交付成果：零授權綁定、符合內控的專屬工具組
                     </p>
                 </article>
@@ -633,7 +668,7 @@
 
             <!-- Subtle Summary Bar inside #specs -->
             <div class="showcase-surface rounded-xl px-7 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p class="text-[15.5px] leading-relaxed text-slatecopy">
+                <p data-i18n="specsSummary" class="text-[15.5px] leading-relaxed text-slatecopy">
                     不需花時間逐一翻閱大量作品——以上六大模組均為實際開發並已驗證運作之系統，可直接依貴司痛點現場實機演示。
                 </p>
                 <span class="font-mono text-xs font-medium tracking-[0.14em] text-tiffany-deep uppercase shrink-0">
@@ -647,13 +682,13 @@
              ====================================================================== -->
         <section id="architecture" class="scroll-mt-28 space-y-12 reveal">
             <div class="space-y-3 pb-7 border-b border-[rgba(15,23,42,0.08)]">
-                <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
+                <p data-i18n="sec03Eyebrow" class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
                     03 / FULL-STACK ARCHITECTURE · 架構實力
                 </p>
-                <h2 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
+                <h2 data-i18n="sec03Title" class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
                     從底層邏輯到商轉上線，四階段完整交付
                 </h2>
-                <p class="text-[17px] text-slatecopy">
+                <p data-i18n="sec03Sub" class="text-[17px] text-slatecopy">
                     從流程拆解到資安上線，兼具企業痛點解法與底層系統深度。
                 </p>
             </div>
@@ -666,13 +701,13 @@
                     <div class="space-y-4">
                         <div class="flex items-baseline gap-3">
                             <span class="font-mono text-sm font-medium text-tiffany">01</span>
-                            <h3 class="text-xl font-bold text-obsidian tracking-tight">流程拆解與 AI 路由</h3>
+                            <h3 data-i18n="arch1Title" class="text-xl font-bold text-obsidian tracking-tight">流程拆解與 AI 路由</h3>
                         </div>
-                        <p class="text-[16.5px] leading-[1.8] text-slatecopy">
+                        <p data-i18n-html="arch1Body" class="text-[16.5px] leading-[1.8] text-slatecopy">
                             <span class="font-semibold text-obsidian">拒當無效燒錢的 AI 玩具。</span>常規作業交給確定性程式確保 100% 準確，AI 僅精準介入高價值判斷，大幅壓低營運與 API 成本。
                         </p>
                     </div>
-                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] font-mono text-xs tracking-wide text-slatemuted">
+                    <p data-i18n="arch1Tags" class="pt-5 border-t border-[rgba(15,23,42,0.06)] font-mono text-xs tracking-wide text-slatemuted">
                         規則路由 · LLM 協作 · 系統架構
                     </p>
                 </article>
@@ -682,13 +717,13 @@
                     <div class="space-y-4">
                         <div class="flex items-baseline gap-3">
                             <span class="font-mono text-sm font-medium text-tiffany">02</span>
-                            <h3 class="text-xl font-bold text-obsidian tracking-tight">輕量介面與決策視覺</h3>
+                            <h3 data-i18n="arch2Title" class="text-xl font-bold text-obsidian tracking-tight">輕量介面與決策視覺</h3>
                         </div>
-                        <p class="text-[16.5px] leading-[1.8] text-slatecopy">
+                        <p data-i18n-html="arch2Body" class="text-[16.5px] leading-[1.8] text-slatecopy">
                             <span class="font-semibold text-obsidian">終結「系統買了沒人愛用」的阻力。</span>零學習門檻、手機與電腦秒開的極簡介面，將雜亂數據轉化為管理層一眼看懂的決策畫面。
                         </p>
                     </div>
-                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] font-mono text-xs tracking-wide text-slatemuted">
+                    <p data-i18n="arch2Tags" class="pt-5 border-t border-[rgba(15,23,42,0.06)] font-mono text-xs tracking-wide text-slatemuted">
                         Vanilla JS · SPA / RWD · BI 視覺化
                     </p>
                 </article>
@@ -698,9 +733,9 @@
                     <div class="space-y-4">
                         <div class="flex items-baseline gap-3">
                             <span class="font-mono text-sm font-medium text-tiffany">03</span>
-                            <h3 class="text-xl font-bold text-obsidian tracking-tight">資料中台與自動串接</h3>
+                            <h3 data-i18n="arch3Title" class="text-xl font-bold text-obsidian tracking-tight">資料中台與自動串接</h3>
                         </div>
-                        <p class="text-[16.5px] leading-[1.8] text-slatecopy">
+                        <p data-i18n-html="arch3Body" class="text-[16.5px] leading-[1.8] text-slatecopy">
                             <span class="font-semibold text-obsidian">消滅跨部門人工貼表與資料孤島。</span>整合關聯式資料庫、LINE 互動與雲端自動化推播，讓企業核心流程 24 小時穩定自轉。
                         </p>
                     </div>
@@ -714,13 +749,13 @@
                     <div class="space-y-4">
                         <div class="flex items-baseline gap-3">
                             <span class="font-mono text-sm font-medium text-tiffany">04</span>
-                            <h3 class="text-xl font-bold text-obsidian tracking-tight">企業權限與資安治理</h3>
+                            <h3 data-i18n="arch4Title" class="text-xl font-bold text-obsidian tracking-tight">企業權限與資安治理</h3>
                         </div>
-                        <p class="text-[16.5px] leading-[1.8] text-slatecopy">
+                        <p data-i18n-html="arch4Body" class="text-[16.5px] leading-[1.8] text-slatecopy">
                             <span class="font-semibold text-obsidian">速度與合規不再二選一。</span>從底層即納入分級權限控管、個資遮蔽與完整數位足跡，讓系統直接符合企業內控與稽核標準。
                         </p>
                     </div>
-                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] font-mono text-xs tracking-wide text-slatemuted">
+                    <p data-i18n="arch4Tags" class="pt-5 border-t border-[rgba(15,23,42,0.06)] font-mono text-xs tracking-wide text-slatemuted">
                         RBAC 權限 · OAuth 2.0 · 個資遮蔽 · Audit Log
                     </p>
                 </article>
@@ -733,13 +768,13 @@
              ====================================================================== -->
         <section id="showcase" class="scroll-mt-28 space-y-12 reveal">
             <div class="space-y-3 pb-7 border-b border-[rgba(15,23,42,0.08)]">
-                <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
+                <p data-i18n="sec04Eyebrow" class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
                     04 / LIVE SYSTEMS &amp; DATA GOVERNANCE · 實機與數據治理
                 </p>
-                <h2 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
+                <h2 data-i18n="sec04Title" class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
                     數據治理規格流程 × 線上商轉實機
                 </h2>
-                <p class="text-[17px] text-slatecopy">
+                <p data-i18n="sec04Sub" class="text-[17px] text-slatecopy">
                     不靠空泛簡報說故事——直接檢閱五階段數據治理規格流程，以及已上線營運的真實商業系統。
                 </p>
             </div>
@@ -755,11 +790,11 @@
                             </span>
                         </div>
 
-                        <h3 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
+                        <h3 data-i18n="show1Title" class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
                             數據治理規格與流程說明
                         </h3>
 
-                        <p class="text-[17px] leading-[1.85] text-slatecopy">
+                        <p data-i18n-html="show1Body" class="text-[17px] leading-[1.85] text-slatecopy">
                             過去已實際獨立完成<span class="font-semibold text-obsidian">全端數據治理落地專案</span>，具備將跨部門散落的資料孤島（Excel、異質系統表單）自動化清洗、整合匯入關聯式資料庫並建置<span class="font-semibold text-obsidian">企業級資料湖（Data Lake）與星狀資料倉儲</span>的完整實戰能力。嚴格恪守商業 NDA 合規原則，此頁面完整拆解五階段數據治理的執行規格與流程邏輯，並以獨立建構、跨表邏輯嚴密勾稽的合成數據示範高階決策交付水準。
                         </p>
                     </div>
@@ -767,7 +802,7 @@
                     <div class="shrink-0 lg:pt-8">
                         <a href="https://aia-chiusociety.vercel.app/mma.html" target="_blank" rel="noopener noreferrer"
                            class="btn-obsidian inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-[15.5px] font-medium tracking-wide w-full sm:w-auto">
-                            <span>查看數據治理規格與流程說明</span>
+                            <span data-i18n="show1Cta">查看數據治理規格與流程說明</span>
                             <span class="font-mono text-sm">↗</span>
                         </a>
                     </div>
@@ -776,7 +811,7 @@
                 <!-- 5-Stage Data Governance Pipeline Strip -->
                 <div class="pt-8 border-t border-[rgba(15,23,42,0.08)] space-y-5">
                     <div class="flex items-center justify-between">
-                        <p class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany-deep uppercase">
+                        <p data-i18n="stagesEyebrow" class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany-deep uppercase">
                             5-STAGE FULL-STACK DATA GOVERNANCE · 五階段數據治理架構
                         </p>
                         <span class="hidden sm:inline font-mono text-xs text-slatemuted">END-TO-END INDEPENDENT DELIVERY</span>
@@ -785,28 +820,28 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                         <div class="bg-white/90 border border-[rgba(15,23,42,0.08)] rounded-xl p-5 space-y-2">
                             <span class="font-mono text-xs font-semibold text-tiffany">STAGE 01</span>
-                            <h4 class="text-[15.5px] font-bold text-obsidian">孤島盤點與擷取</h4>
-                            <p class="text-[13.5px] leading-relaxed text-slatecopy">整合跨部門異質表單與散落檔案，建立自動化 ETL 匯入管線。</p>
+                            <h4 data-i18n="st1Title" class="text-[15.5px] font-bold text-obsidian">孤島盤點與擷取</h4>
+                            <p data-i18n="st1Body" class="text-[13.5px] leading-relaxed text-slatecopy">整合跨部門異質表單與散落檔案，建立自動化 ETL 匯入管線。</p>
                         </div>
                         <div class="bg-white/90 border border-[rgba(15,23,42,0.08)] rounded-xl p-5 space-y-2">
                             <span class="font-mono text-xs font-semibold text-tiffany">STAGE 02</span>
-                            <h4 class="text-[15.5px] font-bold text-obsidian">資料湖與倉儲建置</h4>
-                            <p class="text-[13.5px] leading-relaxed text-slatecopy">正規化入庫、建置資料湖與星狀模型，確保跨表數據單一真相。</p>
+                            <h4 data-i18n="st2Title" class="text-[15.5px] font-bold text-obsidian">資料湖與倉儲建置</h4>
+                            <p data-i18n="st2Body" class="text-[13.5px] leading-relaxed text-slatecopy">正規化入庫、建置資料湖與星狀模型，確保跨表數據單一真相。</p>
                         </div>
                         <div class="bg-white/90 border border-[rgba(15,23,42,0.08)] rounded-xl p-5 space-y-2">
                             <span class="font-mono text-xs font-semibold text-tiffany">STAGE 03</span>
-                            <h4 class="text-[15.5px] font-bold text-obsidian">品質校準與合規</h4>
-                            <p class="text-[13.5px] leading-relaxed text-slatecopy">異常值防呆、RBAC 權限控管、個資遮蔽與稽核軌跡全覆蓋。</p>
+                            <h4 data-i18n="st3Title" class="text-[15.5px] font-bold text-obsidian">品質校準與合規</h4>
+                            <p data-i18n="st3Body" class="text-[13.5px] leading-relaxed text-slatecopy">異常值防呆、RBAC 權限控管、個資遮蔽與稽核軌跡全覆蓋。</p>
                         </div>
                         <div class="bg-white/90 border border-[rgba(15,23,42,0.08)] rounded-xl p-5 space-y-2">
                             <span class="font-mono text-xs font-semibold text-tiffany">STAGE 04</span>
-                            <h4 class="text-[15.5px] font-bold text-obsidian">指標運算與預警</h4>
-                            <p class="text-[13.5px] leading-relaxed text-slatecopy">自動化毛利、損耗與營收歸因運算，異常即時觸發主動通報。</p>
+                            <h4 data-i18n="st4Title" class="text-[15.5px] font-bold text-obsidian">指標運算與預警</h4>
+                            <p data-i18n="st4Body" class="text-[13.5px] leading-relaxed text-slatecopy">自動化毛利、損耗與營收歸因運算，異常即時觸發主動通報。</p>
                         </div>
                         <div class="bg-white/90 border border-[rgba(15,23,42,0.08)] rounded-xl p-5 space-y-2">
                             <span class="font-mono text-xs font-semibold text-tiffany">STAGE 05</span>
-                            <h4 class="text-[15.5px] font-bold text-obsidian">BI 決策戰情交付</h4>
-                            <p class="text-[13.5px] leading-relaxed text-slatecopy">高階主管即時多維度視覺化看板，讓數據直接驅動營運決策。</p>
+                            <h4 data-i18n="st5Title" class="text-[15.5px] font-bold text-obsidian">BI 決策戰情交付</h4>
+                            <p data-i18n="st5Body" class="text-[13.5px] leading-relaxed text-slatecopy">高階主管即時多維度視覺化看板，讓數據直接驅動營運決策。</p>
                         </div>
                     </div>
                 </div>
@@ -823,11 +858,11 @@
                             </span>
                         </div>
 
-                        <h3 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
+                        <h3 data-i18n="show2Title" class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
                             國中社會科智能解題系統（線上商轉實機）
                         </h3>
 
-                        <p class="text-[17px] leading-[1.85] text-slatecopy">
+                        <p data-i18n-html="show2Body" class="text-[17px] leading-[1.85] text-slatecopy">
                             獨立完成從 0 到 1 的產品架構、前端體驗與後端中台建置，已正式對外商轉並承載真實學生與家長流量。系統整合<span class="font-semibold text-obsidian"> AI 課綱解析引擎、自動化會員開通與權限控管、以及後台營運審核流</span>，將傳統高度依賴人力的教學與行政作業，轉化為可規模複製的自動化營收系統。
                         </p>
                     </div>
@@ -835,7 +870,7 @@
                     <div class="shrink-0 lg:pt-8">
                         <a href="https://ios-chiusociety.vercel.app/" target="_blank" rel="noopener noreferrer"
                            class="btn-obsidian inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-[15.5px] font-medium tracking-wide w-full sm:w-auto">
-                            <span>前往體驗線上系統</span>
+                            <span data-i18n="show2Cta">前往體驗線上系統</span>
                             <span class="font-mono text-sm">↗</span>
                         </a>
                     </div>
@@ -844,16 +879,16 @@
                 <!-- 3-Column Architectural Specs Strip with Hairline Vertical Dividers -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 pt-8 border-t border-[rgba(15,23,42,0.08)]">
                     <div class="md:pr-8 space-y-1">
-                        <p class="font-mono text-xs tracking-wider text-slatemuted uppercase">交付範圍</p>
-                        <p class="text-[16px] font-semibold text-obsidian">0 → 1 獨立全端建置</p>
+                        <p data-i18n="show2M1Label" class="font-mono text-xs tracking-wider text-slatemuted uppercase">交付範圍</p>
+                        <p data-i18n="show2M1Val" class="text-[16px] font-semibold text-obsidian">0 → 1 獨立全端建置</p>
                     </div>
                     <div class="md:px-8 md:border-l border-[rgba(15,23,42,0.08)] space-y-1">
-                        <p class="font-mono text-xs tracking-wider text-slatemuted uppercase">營運狀態</p>
-                        <p class="text-[16px] font-semibold text-obsidian">正式商轉・真實流量承載</p>
+                        <p data-i18n="show2M2Label" class="font-mono text-xs tracking-wider text-slatemuted uppercase">營運狀態</p>
+                        <p data-i18n="show2M2Val" class="text-[16px] font-semibold text-obsidian">正式商轉・真實流量承載</p>
                     </div>
                     <div class="md:pl-8 md:border-l border-[rgba(15,23,42,0.08)] space-y-1">
-                        <p class="font-mono text-xs tracking-wider text-slatemuted uppercase">核心架構</p>
-                        <p class="text-[16px] font-semibold text-obsidian">AI 課綱解析 × 自動化權限審核流</p>
+                        <p data-i18n="show2M3Label" class="font-mono text-xs tracking-wider text-slatemuted uppercase">核心架構</p>
+                        <p data-i18n="show2M3Val" class="text-[16px] font-semibold text-obsidian">AI 課綱解析 × 自動化權限審核流</p>
                     </div>
                 </div>
             </article>
@@ -864,10 +899,10 @@
              ====================================================================== -->
         <section id="credentials" class="scroll-mt-28 space-y-12 reveal">
             <div class="space-y-3 pb-7 border-b border-[rgba(15,23,42,0.08)]">
-                <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
+                <p data-i18n="sec05Eyebrow" class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
                     05 / CREDENTIALS &amp; CONTACT · 專案經歷與聯絡約訪
                 </p>
-                <h2 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
+                <h2 data-i18n="sec05Title" class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
                     專案經歷與聯絡約訪
                 </h2>
             </div>
@@ -882,10 +917,10 @@
                         <p class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">
                             PROJECT GOVERNANCE ↗
                         </p>
-                        <h3 class="text-xl font-bold text-obsidian tracking-tight group-hover:text-tiffany-deep transition-colors">
+                        <h3 data-i18n="cred1Title" class="text-xl font-bold text-obsidian tracking-tight group-hover:text-tiffany-deep transition-colors">
                             專案計劃執行管理經歷
                         </h3>
-                        <p class="text-[16px] leading-[1.8] text-slatecopy">
+                        <p data-i18n="cred1Body" class="text-[16px] leading-[1.8] text-slatecopy">
                             完整收錄跨部門專案治理、系統導入實績與專業證照，驗證從需求對焦到如期交付的執行紀錄。
                         </p>
                     </div>
@@ -901,10 +936,10 @@
                         <p class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">
                             NATIONAL PROJECT ↗
                         </p>
-                        <h3 class="text-xl font-bold text-obsidian tracking-tight group-hover:text-tiffany-deep transition-colors">
+                        <h3 data-i18n="cred2Title" class="text-xl font-bold text-obsidian tracking-tight group-hover:text-tiffany-deep transition-colors">
                             國家級專案實績
                         </h3>
-                        <p class="text-[16px] leading-[1.8] text-slatecopy">
+                        <p data-i18n="cred2Body" class="text-[16px] leading-[1.8] text-slatecopy">
                             曾任經濟部能源署專案副召集人暨執行監製，具備公部門跨單位協調、預算控管與大型專案落地經驗。
                         </p>
                     </div>
@@ -919,10 +954,10 @@
                         <p class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">
                             DIRECT CONTACT
                         </p>
-                        <h3 class="text-xl font-bold text-obsidian tracking-tight">
+                        <h3 data-i18n="cred3Title" class="text-xl font-bold text-obsidian tracking-tight">
                             聯絡資訊與面試約訪
                         </h3>
-                        <p class="text-[15px] leading-relaxed text-slatecopy">
+                        <p data-i18n-html="cred3Body" class="text-[15px] leading-relaxed text-slatecopy">
                             經濟部標準局氫能戰略計劃副管理師<br>
                             <span class="text-sm text-slatemuted">（過往國家級計畫執行經歷）</span>
                         </p>
@@ -966,7 +1001,7 @@
             <p class="font-mono text-slatemuted tracking-wider">
                 © 2026 GENOS Kuo. All Rights Reserved.
             </p>
-            <p class="text-slatecopy font-normal tracking-wide text-center sm:text-right">
+            <p data-i18n="footerDegree" class="text-slatecopy font-normal tracking-wide text-center sm:text-right">
                 國立高雄科技大學 金融資訊碩士 ／ 應用數學系學士
             </p>
         </div>
@@ -978,13 +1013,324 @@
          aria-live="polite"
          class="fixed bottom-7 left-1/2 z-50 px-5 py-2.5 rounded-full bg-obsidian text-white shadow-lg flex items-center gap-2 text-xs font-medium tracking-widest">
         <span class="w-1.5 h-1.5 rounded-full bg-tiffany-light"></span>
-        <span>已複製至剪貼簿</span>
+        <span data-i18n="toastCopied">已複製至剪貼簿</span>
     </div>
 
     <!-- ==========================================================================
-         Scripts: Clipboard Copy, Scroll Reveal, & Three.js Möbius Strip
+         Scripts: Bilingual i18n Engine, Clipboard Copy, Scroll Reveal, & 3D Möbius
          ========================================================================== -->
     <script>
+        /* --------------------------------------------------------------------------
+           0. Built-in Bilingual Dictionary (Default: zh-TW | Toggle: en)
+           -------------------------------------------------------------------------- */
+        let currentLang = 'zh';
+        let updateMobiusLanguage = null;
+
+        const I18N = {
+            zh: {
+                pageTitle: '郭奕正 (Genos Kuo) | AI 系統架構師',
+                toggleLabel: 'EN',
+                brandName: '郭奕正',
+                brandSub: 'GENOS KUO',
+                navPhilosophy: '合作理念',
+                navSpecs: '我能交付什麼',
+                navArchitecture: '架構實力',
+                navShowcase: '實機與數據治理',
+                navCredentials: '專案經歷',
+                navContact: '聯絡約訪',
+
+                heroTitle: '把複雜的企業痛點，直接做成跑得動的商業系統。',
+                heroP1: '傳統軟體開發仰賴多人分工與逐行編碼，大量資源往往投入在跨角色的溝通與協作成本；AI 時代則催生了以系統架構為核心的<span class="font-semibold text-obsidian">「Vibe 自然語言工程師」</span>。這種新模式著重於化繁為簡，<span class="font-semibold text-obsidian">以終為始</span>先確立商業邏輯、資料勾稽與驗收藍圖，再透過自然語言精準調度 AI 與雲端工具作為數位團隊執行——從「人力堆疊」升級為<span class="font-semibold text-obsidian">「系統槓桿」</span>，為企業創造零斷層且高 ROI 的實質價值。',
+                heroP2: '在<span class="font-semibold text-obsidian">零信任（Zero-Trust）</span>的人機協作紀律下，AI 的每一步產出皆須經過嚴格的流程驗證、邏輯防呆與邊界控管，確保系統精準交付正確結果。憑藉如此敏捷的交付節奏，能透過高頻率的專案落地快速累積多元作品與實戰經驗——從架構規劃、雲端部署到上線後直面真實營運場景，即時洞察細節並滾動式優化，讓系統持續貼近並驅動實際商業成長。',
+                heroCta: '專案計劃執行管理經歷',
+                mobiusHint: '拖曳旋轉莫比烏斯環 · 點擊節點檢視架構視角',
+
+                sec01Eyebrow: '01 / CORE PHILOSOPHY · 合作理念',
+                sec01Title: '科技需求，始終來自於人。',
+                sec01Sub: '給為營運成果負責的決策者——技術的價值不在炫技，而在團隊願意天天用、組織真正降本增效。',
+                pillar1Title: '人機協作：客製化打造企業真正想用的商轉系統',
+                pillar1Body: '拒絕難以維運的展示玩具。從一線團隊的真實作業出發，透過 AI 人機協作打造<span class="font-semibold text-obsidian">讓人想主動使用、實質縮短工時、持續放大營運效率</span>的客製化商業系統——因為一切科技需求，始終來自於人。',
+                pillar2Title: '以終為始：只要問題還存在，就極盡 AI 所能找出答案',
+                pillar2Body: '不受限於傳統工具與舊流程框架。面對企業營運卡關、跨部門協作斷層與效率黑洞，持續以系統架構思維拆解並驗證解法，極盡 AI 與工程所能，<span class="font-semibold text-obsidian">讓問題真正減少存在。</span>',
+                pillar3Title: '交付紀律：先做完、再做對、更要做好',
+                pillar3Body: '務實控管專案落地節奏——<span class="font-semibold text-obsidian">第一步「做完」</span>確保系統如期上線跑起來；<span class="font-semibold text-obsidian">第二步「做對」</span>以真實營運數據校準商業邏輯與合規邊界；<span class="font-semibold text-obsidian">第三步「做好」</span>持續打磨體驗與效能。三步到位，才算真正交付。',
+
+                sec02Eyebrow: '02 / SOLUTION CATALOG · 我能交付什麼',
+                sec02Title: '六大核心模組：我能為企業直接交付什麼？',
+                sec02Sub: '如同企業級解決方案型錄，明確列出每項能力對應的營運痛點與可驗收交付物，讓用人主管一眼對焦需求。',
+                sec02Pill: '以下六大規格皆已有實際商轉開發系統，歡迎面試現場直接實機演示。',
+                badgeLiveDemo: '商轉可演示',
+
+                spec1Title: 'ERP 企業資源與營運中台',
+                spec1Pain: '<span class="font-semibold text-obsidian">解決痛點：</span>跨部門表單散落、排班計薪易出錯、進銷存與財務帳目不同步。',
+                spec1B1: '<strong class="text-obsidian font-medium">人事與財務自動化：</strong>變形工時排班、出勤自動結算、請購與財務核銷流。',
+                spec1B2: '<strong class="text-obsidian font-medium">供應鏈與庫存中台：</strong>即時庫存警戒、物流出貨追蹤與跨據點資料同步。',
+                spec1B3: '<strong class="text-obsidian font-medium">單一入口權限大廳：</strong>整合多模組微應用 (System Hub)，依角色動態授權。',
+                spec1Out: '交付成果：可擴充輕量 ERP 系統（面試現場可實機展示）',
+
+                spec2Title: 'CRM 會員訂閱與營收自動化',
+                spec2Pain: '<span class="font-semibold text-obsidian">解決痛點：</span>客戶名單零散難追蹤、人工對帳開通耗時、行銷轉換率黑箱。',
+                spec2B1: '<strong class="text-obsidian font-medium">線上結帳與自動開通：</strong>串接金流憑證回報、後台一鍵審核與權限白名單控管。',
+                spec2B2: '<strong class="text-obsidian font-medium">客戶生命週期管理：</strong>試用到期提醒、分眾名單標記與渠道廣告歸因追蹤。',
+                spec2B3: '<strong class="text-obsidian font-medium">自動化合規推播：</strong>DKIM 企業網域認證信件流與密件隱私遮蔽群發系統。',
+                spec2Out: '交付成果：全自動會員營收與審核閉環',
+
+                spec3Title: '智慧客服機器人與 REST API 代理',
+                spec3Pain: '<span class="font-semibold text-obsidian">解決痛點：</span>重複性客訴耗盡人力、外部通訊軟體與企業內部資料庫斷鏈。',
+                spec3B1: '<strong class="text-obsidian font-medium">LINE 官方帳號深度代理：</strong>24 小時自動應答、訂單查詢與帳務身分自動綁定。',
+                spec3B2: '<strong class="text-obsidian font-medium">三層意圖分流路由：</strong>正則關鍵字秒回常規問題，複雜情境再轉交 LLM 精準處理。',
+                spec3B3: '<strong class="text-obsidian font-medium">異常告警與自動工單：</strong>無法解決之客訴自動建單，即時推播管理員介入接手。',
+                spec3Out: '交付成果：低成本、零漏接的 24/7 智慧客服中樞',
+
+                spec4Title: '垂直領域 AI 應用與知識引擎',
+                spec4Pain: '<span class="font-semibold text-obsidian">解決痛點：</span>通用 AI 幻覺率高、無法貼合企業專屬 SOP 與穩定輸出格式。',
+                spec4B1: '<strong class="text-obsidian font-medium">混合式防幻覺架構：</strong>確定性程式鎖死規則與知識庫檢索 (RAG)，確保輸出精準。',
+                spec4B2: '<strong class="text-obsidian font-medium">多模態自動解析：</strong>支援圖片辨識、文件結構化萃取與語音轉文字自動紀錄。',
+                spec4B3: '<strong class="text-obsidian font-medium">高併發成本控管：</strong>多模型動態切換與備援機制，兼顧回應速度與 Token 預算。',
+                spec4Out: '交付成果：可控、可稽核的企業專屬 AI 應用',
+
+                spec5Title: '全端數據治理、資料湖與 BI 戰情室',
+                spec5Pain: '<span class="font-semibold text-obsidian">解決痛點：</span>資料孤島林立、報表仰賴人工貼表慢半拍、管理層看不見真實毛利與風險。',
+                spec5B1: '<strong class="text-obsidian font-medium">破除資料孤島與建湖：</strong>將散落檔案自動化 ETL 清洗，整合匯入關聯式資料庫與資料湖。',
+                spec5B2: '<strong class="text-obsidian font-medium">即時網頁／BI 決策看板：</strong>多維度毛利分析、產品矩陣與跨據點業績即時連動。',
+                spec5B3: '<strong class="text-obsidian font-medium">計量風控與異常預警：</strong>結合數學模型自動偵測異常波動並發送主管告警。',
+                spec5Out: '交付成果：五階段數據治理與即時戰情室',
+                spec5Link: '數據治理規格與流程說明 ↗',
+
+                spec6Title: '企業微應用與資安合規治理',
+                spec6Pain: '<span class="font-semibold text-obsidian">解決痛點：</span>外購 SaaS 昂貴綁死、員工誤用免費線上工具導致機密文件外洩。',
+                spec6B1: '<strong class="text-obsidian font-medium">零外洩本機微應用：</strong>純瀏覽器端 PDF 拆併、報表轉換工具，機密檔案不離地。',
+                spec6B2: '<strong class="text-obsidian font-medium">RBAC 與個資遮蔽：</strong>分級權限控管、敏感欄位自動遮罩 (Masking) 防內部外流。',
+                spec6B3: '<strong class="text-obsidian font-medium">完整稽核數位足跡：</strong>內建 Audit Log 記錄關鍵操作，直接對接企業內控稽核。',
+                spec6Out: '交付成果：零授權綁定、符合內控的專屬工具組',
+                specsSummary: '不需花時間逐一翻閱大量作品——以上六大模組均為實際開發並已驗證運作之系統，可直接依貴司痛點現場實機演示。',
+
+                sec03Eyebrow: '03 / FULL-STACK ARCHITECTURE · 架構實力',
+                sec03Title: '從底層邏輯到商轉上線，四階段完整交付',
+                sec03Sub: '從流程拆解到資安上線，兼具企業痛點解法與底層系統深度。',
+                arch1Title: '流程拆解與 AI 路由',
+                arch1Body: '<span class="font-semibold text-obsidian">拒當無效燒錢的 AI 玩具。</span>常規作業交給確定性程式確保 100% 準確，AI 僅精準介入高價值判斷，大幅壓低營運與 API 成本。',
+                arch1Tags: '規則路由 · LLM 協作 · 系統架構',
+                arch2Title: '輕量介面與決策視覺',
+                arch2Body: '<span class="font-semibold text-obsidian">終結「系統買了沒人愛用」的阻力。</span>零學習門檻、手機與電腦秒開的極簡介面，將雜亂數據轉化為管理層一眼看懂的決策畫面。',
+                arch2Tags: 'Vanilla JS · SPA / RWD · BI 視覺化',
+                arch3Title: '資料中台與自動串接',
+                arch3Body: '<span class="font-semibold text-obsidian">消滅跨部門人工貼表與資料孤島。</span>整合關聯式資料庫、LINE 互動與雲端自動化推播，讓企業核心流程 24 小時穩定自轉。',
+                arch4Title: '企業權限與資安治理',
+                arch4Body: '<span class="font-semibold text-obsidian">速度與合規不再二選一。</span>從底層即納入分級權限控管、個資遮蔽與完整數位足跡，讓系統直接符合企業內控與稽核標準。',
+                arch4Tags: 'RBAC 權限 · OAuth 2.0 · 個資遮蔽 · Audit Log',
+
+                sec04Eyebrow: '04 / LIVE SYSTEMS & DATA GOVERNANCE · 實機與數據治理',
+                sec04Title: '數據治理規格流程 × 線上商轉實機',
+                sec04Sub: '不靠空泛簡報說故事——直接檢閱五階段數據治理規格流程，以及已上線營運的真實商業系統。',
+                show1Title: '數據治理規格與流程說明',
+                show1Body: '過去已實際獨立完成<span class="font-semibold text-obsidian">全端數據治理落地專案</span>，具備將跨部門散落的資料孤島（Excel、異質系統表單）自動化清洗、整合匯入關聯式資料庫並建置<span class="font-semibold text-obsidian">企業級資料湖（Data Lake）與星狀資料倉儲</span>的完整實戰能力。嚴格恪守商業 NDA 合規原則，此頁面完整拆解五階段數據治理的執行規格與流程邏輯，並以獨立建構、跨表邏輯嚴密勾稽的合成數據示範高階決策交付水準。',
+                show1Cta: '查看數據治理規格與流程說明',
+                stagesEyebrow: '5-STAGE FULL-STACK DATA GOVERNANCE · 五階段數據治理架構',
+                st1Title: '孤島盤點與擷取',
+                st1Body: '整合跨部門異質表單與散落檔案，建立自動化 ETL 匯入管線。',
+                st2Title: '資料湖與倉儲建置',
+                st2Body: '正規化入庫、建置資料湖與星狀模型，確保跨表數據單一真相。',
+                st3Title: '品質校準與合規',
+                st3Body: '異常值防呆、RBAC 權限控管、個資遮蔽與稽核軌跡全覆蓋。',
+                st4Title: '指標運算與預警',
+                st4Body: '自動化毛利、損耗與營收歸因運算，異常即時觸發主動通報。',
+                st5Title: 'BI 決策戰情交付',
+                st5Body: '高階主管即時多維度視覺化看板，讓數據直接驅動營運決策。',
+
+                show2Title: '國中社會科智能解題系統（線上商轉實機）',
+                show2Body: '獨立完成從 0 到 1 的產品架構、前端體驗與後端中台建置，已正式對外商轉並承載真實學生與家長流量。系統整合<span class="font-semibold text-obsidian"> AI 課綱解析引擎、自動化會員開通與權限控管、以及後台營運審核流</span>，將傳統高度依賴人力的教學與行政作業，轉化為可規模複製的自動化營收系統。',
+                show2Cta: '前往體驗線上系統',
+                show2M1Label: '交付範圍',
+                show2M1Val: '0 → 1 獨立全端建置',
+                show2M2Label: '營運狀態',
+                show2M2Val: '正式商轉・真實流量承載',
+                show2M3Label: '核心架構',
+                show2M3Val: 'AI 課綱解析 × 自動化權限審核流',
+
+                sec05Eyebrow: '05 / CREDENTIALS & CONTACT · 專案經歷與聯絡約訪',
+                sec05Title: '專案經歷與聯絡約訪',
+                cred1Title: '專案計劃執行管理經歷',
+                cred1Body: '完整收錄跨部門專案治理、系統導入實績與專業證照，驗證從需求對焦到如期交付的執行紀錄。',
+                cred2Title: '國家級專案實績',
+                cred2Body: '曾任經濟部能源署專案副召集人暨執行監製，具備公部門跨單位協調、預算控管與大型專案落地經驗。',
+                cred3Title: '聯絡資訊與面試約訪',
+                cred3Body: '經濟部標準局氫能戰略計劃副管理師<br><span class="text-sm text-slatemuted">（過往國家級計畫執行經歷）</span>',
+
+                footerDegree: '國立高雄科技大學 金融資訊碩士 ／ 應用數學系學士',
+                toastCopied: '已複製至剪貼簿'
+            },
+
+            en: {
+                pageTitle: 'Genos Kuo | AI Systems Architect & Vibe Natural Language Engineer',
+                toggleLabel: '中文',
+                brandName: 'Genos Kuo',
+                brandSub: 'AI ARCHITECT',
+                navPhilosophy: 'Philosophy',
+                navSpecs: 'Deliverables',
+                navArchitecture: 'Architecture',
+                navShowcase: 'Live & Data Specs',
+                navCredentials: 'Credentials',
+                navContact: 'Contact',
+
+                heroTitle: 'Turn complex business bottlenecks into production-ready commercial systems.',
+                heroP1: 'Traditional software development relies on multi-role handoffs and line-by-line coding, where substantial resources go into cross-functional coordination overhead. The AI era introduces the architecture-first <span class="font-semibold text-obsidian">"Vibe Natural Language Engineer."</span> Guided by a <span class="font-semibold text-obsidian">begin-with-the-end-in-mind</span> discipline, this approach defines business logic, data reconciliation, and acceptance blueprints upfront—then orchestrates AI and cloud tools as a digital engineering team via natural language. Upgrading from headcount stacking to <span class="font-semibold text-obsidian">system leverage</span> delivers seamless execution and high ROI.',
+                heroP2: 'Operating under a <span class="font-semibold text-obsidian">Zero-Trust</span> human-AI collaboration discipline, every AI output passes through strict workflow validation, logic safeguards, and boundary controls to guarantee accurate results. This agile cadence enables rapid, high-frequency delivery across diverse projects—from architecture planning and cloud deployment to real-world operational feedback, continuously iterating to drive measurable business growth.',
+                heroCta: 'Project Governance & Career Track',
+                mobiusHint: 'Drag to rotate the Möbius strip · Click nodes to inspect architecture',
+
+                sec01Eyebrow: '01 / CORE PHILOSOPHY',
+                sec01Title: 'Every technological need begins with people.',
+                sec01Sub: 'For decision-makers accountable for P&L—technology is never about hype; it is about daily team adoption and measurable ROI.',
+                pillar1Title: 'Human-AI Collaboration: Custom Systems Teams Actually Want to Use',
+                pillar1Body: 'No unmaintainable demo toys. Starting from frontline workflows, human-AI collaboration delivers bespoke commercial systems that <span class="font-semibold text-obsidian">teams actively adopt, measurably cut manual hours, and compound operational efficiency</span>—because technology always starts with people.',
+                pillar2Title: 'Begin with the End: Leverage Full AI Capability Until Problems Disappear',
+                pillar2Body: 'Unconstrained by legacy tools or rigid playbooks. Facing operational bottlenecks and cross-department friction, every problem is deconstructed architecturally and validated end-to-end—pushing AI and engineering to <span class="font-semibold text-obsidian">permanently eliminate recurring pain points.</span>',
+                pillar3Title: 'Delivery Discipline: Ship It, Make It Right, Then Make It Exceptional',
+                pillar3Body: 'Pragmatic execution in three stages—<span class="font-semibold text-obsidian">Stage 1: Ship</span> a working system on schedule; <span class="font-semibold text-obsidian">Stage 2: Validate</span> business logic and compliance boundaries against live data; <span class="font-semibold text-obsidian">Stage 3: Polish</span> UX and performance. Delivery is complete only when all three align.',
+
+                sec02Eyebrow: '02 / SOLUTION CATALOG · DELIVERABLES',
+                sec02Title: 'Six Core Modules: What I Can Deliver Immediately',
+                sec02Sub: 'Structured like an enterprise solution catalog—mapping exact operational pain points to verifiable deliverables for fast alignment.',
+                sec02Pill: 'All six modules have live production implementations available for hands-on demo during interviews.',
+                badgeLiveDemo: 'LIVE DEMO READY',
+
+                spec1Title: 'ERP Enterprise Operations Hub',
+                spec1Pain: '<span class="font-semibold text-obsidian">Pain Point:</span> Fragmented cross-team forms, error-prone scheduling/payroll, and out-of-sync inventory and accounting ledgers.',
+                spec1B1: '<strong class="text-obsidian font-medium">HR & Finance Automation:</strong> Flexible shift scheduling, automated attendance payroll, procurement, and expense approvals.',
+                spec1B2: '<strong class="text-obsidian font-medium">Supply Chain & Inventory:</strong> Real-time low-stock alerts, shipment tracking, and multi-site data synchronization.',
+                spec1B3: '<strong class="text-obsidian font-medium">Unified RBAC System Hub:</strong> Single portal consolidating modular micro-apps with dynamic role-based access.',
+                spec1Out: 'Deliverable: Scalable Lightweight ERP (Live Demo Available in Interview)',
+
+                spec2Title: 'CRM Subscription & Revenue Automation',
+                spec2Pain: '<span class="font-semibold text-obsidian">Pain Point:</span> Scattered customer lists, slow manual payment verification, and opaque marketing conversion tracking.',
+                spec2B1: '<strong class="text-obsidian font-medium">Checkout & Auto-Provisioning:</strong> Payment receipt verification, one-click admin approval, and automated access whitelisting.',
+                spec2B2: '<strong class="text-obsidian font-medium">Customer Lifecycle Ops:</strong> Trial expiry reminders, segmented tagging, and marketing channel attribution.',
+                spec2B3: '<strong class="text-obsidian font-medium">Compliant Broadcast Engine:</strong> DKIM-authenticated corporate email workflows with privacy-masked BCC delivery.',
+                spec2Out: 'Deliverable: End-to-End Automated Subscription & Approval Loop',
+
+                spec3Title: 'AI Customer Service & REST API Agent',
+                spec3Pain: '<span class="font-semibold text-obsidian">Pain Point:</span> Repetitive inquiries draining staff bandwidth and messaging channels disconnected from internal databases.',
+                spec3B1: '<strong class="text-obsidian font-medium">Deep LINE OA Agent:</strong> 24/7 automated responses, order status lookup, and seamless account-identity binding.',
+                spec3B2: '<strong class="text-obsidian font-medium">3-Tier Intent Routing:</strong> Deterministic regex instant replies for routine FAQs, escalating complex cases to LLMs.',
+                spec3B3: '<strong class="text-obsidian font-medium">Auto-Ticketing & Escalation:</strong> Unresolved issues automatically generate tickets and alert human admins in real time.',
+                spec3Out: 'Deliverable: Low-Cost, Zero-Miss 24/7 AI Service Hub',
+
+                spec4Title: 'Vertical AI Applications & Knowledge Engine',
+                spec4Pain: '<span class="font-semibold text-obsidian">Pain Point:</span> High hallucination rates in generic AI and inability to enforce proprietary SOPs or structured outputs.',
+                spec4B1: '<strong class="text-obsidian font-medium">Hybrid Anti-Hallucination:</strong> Deterministic code guards business rules combined with RAG retrieval for high precision.',
+                spec4B2: '<strong class="text-obsidian font-medium">Multimodal Parsing:</strong> Image recognition, structured document extraction, and automated voice-to-text logging.',
+                spec4B3: '<strong class="text-obsidian font-medium">Concurrency & Token Control:</strong> Multi-model dynamic routing and failover balancing latency with API budget.',
+                spec4Out: 'Deliverable: Controlled, Auditable Enterprise AI Applications',
+
+                spec5Title: 'Full-Stack Data Governance, Data Lake & BI',
+                spec5Pain: '<span class="font-semibold text-obsidian">Pain Point:</span> Data silos, slow manual spreadsheet reporting, and blind spots in real-time margin and risk visibility.',
+                spec5B1: '<strong class="text-obsidian font-medium">Silo Elimination & Data Lake:</strong> Automated ETL cleansing consolidating scattered files into relational databases and data lakes.',
+                spec5B2: '<strong class="text-obsidian font-medium">Real-Time Web / BI Dashboards:</strong> Multi-dimensional margin analytics, product matrices, and cross-branch live KPIs.',
+                spec5B3: '<strong class="text-obsidian font-medium">Quantitative Risk Alerts:</strong> Mathematical anomaly detection triggering automated executive notifications.',
+                spec5Out: 'Deliverable: 5-Stage Data Governance & Executive BI',
+                spec5Link: 'Data Governance Specs & Workflow ↗',
+
+                spec6Title: 'Enterprise Micro-Apps & Security Governance',
+                spec6Pain: '<span class="font-semibold text-obsidian">Pain Point:</span> Costly SaaS lock-in and data leakage risks from employees using free third-party web tools.',
+                spec6B1: '<strong class="text-obsidian font-medium">Zero-Leak Local Micro-Apps:</strong> Browser-native PDF split/merge and report converters—sensitive files never leave the device.',
+                spec6B2: '<strong class="text-obsidian font-medium">RBAC & PII Masking:</strong> Tiered access control with automated masking of sensitive fields to prevent internal exposure.',
+                spec6B3: '<strong class="text-obsidian font-medium">Full Audit Trails:</strong> Built-in Audit Logs capturing critical actions for seamless internal compliance review.',
+                spec6Out: 'Deliverable: Zero-Lock-In, Audit-Ready Internal Tooling',
+                specsSummary: 'No need to sift through dozens of toy repos—all six modules are battle-tested systems ready for live walkthroughs tailored to your pain points.',
+
+                sec03Eyebrow: '03 / FULL-STACK ARCHITECTURE',
+                sec03Title: 'Four-Stage End-to-End Delivery from Logic to Production',
+                sec03Sub: 'Bridging business pain points with full-stack architectural depth—from workflow design to compliant deployment.',
+                arch1Title: 'Workflow Decomposition & AI Routing',
+                arch1Body: '<span class="font-semibold text-obsidian">No costly AI gimmicks.</span> Deterministic code handles routine operations with 100% accuracy while LLMs focus strictly on high-value reasoning—slashing operational and API costs.',
+                arch1Tags: 'Rule Routing · LLM Orchestration · Systems Design',
+                arch2Title: 'Lightweight UI & Decision Visualization',
+                arch2Body: '<span class="font-semibold text-obsidian">Eliminate "bought it, never used it" friction.</span> Zero-learning-curve interfaces loading instantly across mobile and desktop, turning noisy datasets into clear executive views.',
+                arch2Tags: 'Vanilla JS · SPA / RWD · BI Visualization',
+                arch3Title: 'Data Hub & Automated Integrations',
+                arch3Body: '<span class="font-semibold text-obsidian">End manual copy-pasting and data silos.</span> Unifying relational databases, LINE messaging, and cloud automation so core operations run smoothly 24/7.',
+                arch4Title: 'Enterprise RBAC & Security Governance',
+                arch4Body: '<span class="font-semibold text-obsidian">Speed without sacrificing compliance.</span> Built from the ground up with role-based access, PII masking, and full audit trails aligned with corporate governance standards.',
+                arch4Tags: 'RBAC · OAuth 2.0 · PII Masking · Audit Log',
+
+                sec04Eyebrow: '04 / LIVE SYSTEMS & DATA GOVERNANCE',
+                sec04Title: 'Data Governance Specifications × Live Production Systems',
+                sec04Sub: 'Skip the empty slide decks—inspect the 5-stage data governance specification and live commercial systems running in production.',
+                show1Title: 'Data Governance Specifications & Workflow',
+                show1Body: 'Independently delivered <span class="font-semibold text-obsidian">end-to-end enterprise data governance implementations</span>—automating ETL pipelines to cleanse cross-department silos (Excel, legacy forms) into relational databases, <span class="font-semibold text-obsidian">enterprise Data Lakes, and Star-Schema warehouses</span>. In strict compliance with commercial NDAs, this specification breaks down the full 5-stage workflow using independently synthesized, cross-table reconciled datasets to demonstrate executive-grade delivery.',
+                show1Cta: 'View Data Governance Specs & Workflow',
+                stagesEyebrow: '5-STAGE FULL-STACK DATA GOVERNANCE ARCHITECTURE',
+                st1Title: 'Silo Audit & Ingestion',
+                st1Body: 'Consolidate heterogeneous cross-team sheets into automated ETL pipelines.',
+                st2Title: 'Data Lake & Warehouse',
+                st2Body: 'Normalized ingestion, data lakes, and star schemas establishing a single source of truth.',
+                st3Title: 'Quality & Compliance',
+                st3Body: 'Anomaly guardrails, RBAC controls, PII masking, and full audit trails.',
+                st4Title: 'KPI Engine & Alerts',
+                st4Body: 'Automated margin, variance, and attribution calculations with proactive alerts.',
+                st5Title: 'Executive BI Delivery',
+                st5Body: 'Real-time multi-dimensional dashboards empowering data-driven decisions.',
+
+                show2Title: 'AI Social Studies Tutoring Platform (Live Production)',
+                show2Body: 'Independently architected and deployed from 0 to 1, serving active paying students and parents in live production. Integrates an <span class="font-semibold text-obsidian">AI curriculum reasoning engine, automated subscription provisioning, RBAC access control, and an admin approval console</span>—transforming labor-intensive tutoring and ops into a scalable automated SaaS.',
+                show2Cta: 'Launch Live Production System',
+                show2M1Label: 'DELIVERY SCOPE',
+                show2M1Val: '0 → 1 Independent Full-Stack Build',
+                show2M2Label: 'STATUS',
+                show2M2Val: 'Live Commercial SaaS · Active Traffic',
+                show2M3Label: 'CORE ARCHITECTURE',
+                show2M3Val: 'AI Curriculum Engine × Auto-Approval Flow',
+
+                sec05Eyebrow: '05 / CREDENTIALS & CONTACT',
+                sec05Title: 'Credentials & Interview Scheduling',
+                cred1Title: 'Project Governance & Career Track',
+                cred1Body: 'Comprehensive record of cross-department project governance, system implementations, and regulatory certifications verifying on-time delivery.',
+                cred2Title: 'National-Level Project Execution',
+                cred2Body: 'Former Deputy Project Convener & Executive Producer for the Energy Administration (MOEA), experienced in cross-agency alignment and budget governance.',
+                cred3Title: 'Direct Contact & Scheduling',
+                cred3Body: 'Former Deputy Project Manager, National Hydrogen Strategy Program (BSMI, MOEA)<br><span class="text-sm text-slatemuted">(National-level public sector governance track)</span>',
+
+                footerDegree: 'M.S. in Financial Information, NKUST / B.S. in Applied Mathematics',
+                toastCopied: 'Copied to clipboard'
+            }
+        };
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            const dict = I18N[lang];
+            if (!dict) return;
+
+            document.documentElement.lang = lang === 'en' ? 'en' : 'zh-TW';
+            document.title = dict.pageTitle;
+
+            document.querySelectorAll('.lang-toggle-label').forEach((el) => {
+                el.textContent = dict.toggleLabel;
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+                const key = el.getAttribute('data-i18n-html');
+                if (dict[key] !== undefined) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            if (typeof updateMobiusLanguage === 'function') {
+                updateMobiusLanguage(lang);
+            }
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+        }
+
         /* --------------------------------------------------------------------------
            1. Clipboard Copy with Quiet Toast Feedback (iFrame-safe)
            -------------------------------------------------------------------------- */
@@ -1040,7 +1386,7 @@
         }
 
         /* --------------------------------------------------------------------------
-           3. Three.js Bright Studio Parametric Möbius Strip + 6 Identity Nodes
+           3. Three.js Bright Studio Parametric Möbius Strip + 6 Bilingual Nodes
            -------------------------------------------------------------------------- */
         function initMobiusStrip() {
             const container = document.getElementById('crystal-stage');
@@ -1243,36 +1589,36 @@
                 createPearl(Math.PI * 2, 0.28)
             ];
 
-            // 5) 6 Minimalist Floating 3D-Projected Identity Nodes
+            // 5) 6 Minimalist Floating 3D-Projected Identity Nodes (Bilingual)
             const identityFacets = [
                 {
-                    label: 'AI 精準路由',
-                    desc: '確定性程式處理常規，LLM 專注高價值決策判斷。',
+                    zh: { label: 'AI 精準路由', desc: '確定性程式處理常規，LLM 專注高價值決策判斷。' },
+                    en: { label: 'AI Routing', desc: 'Deterministic code handles routine logic; LLMs focus on high-value reasoning.' },
                     pos: new THREE.Vector3(2.35, 1.05, 0.85)
                 },
                 {
-                    label: '全端架構',
-                    desc: '從前端體驗到資料庫中台，單兵貫通 0-to-1 系統建置。',
+                    zh: { label: '全端架構', desc: '從前端體驗到資料庫中台，單兵貫通 0-to-1 系統建置。' },
+                    en: { label: 'Full-Stack', desc: 'End-to-end 0-to-1 delivery from responsive UI to cloud database infrastructure.' },
                     pos: new THREE.Vector3(-2.35, 1.15, -0.75)
                 },
                 {
-                    label: '專案治理',
-                    desc: '具備公部門與跨單位實戰控場力，確保需求如期落地。',
+                    zh: { label: '專案治理', desc: '具備公部門與跨單位實戰控場力，確保需求如期落地。' },
+                    en: { label: 'Governance', desc: 'Proven public-sector and cross-team leadership ensuring on-time execution.' },
                     pos: new THREE.Vector3(0.45, 2.22, -0.92)
                 },
                 {
-                    label: '商業落地',
-                    desc: '不作概念玩具，專注打造承載真實流量的營收產品。',
+                    zh: { label: '商業落地', desc: '不作概念玩具，專注打造承載真實流量的營收產品。' },
+                    en: { label: 'Production', desc: 'No concept toys—focused on shipping revenue-bearing systems under real traffic.' },
                     pos: new THREE.Vector3(-0.55, -2.18, 1.02)
                 },
                 {
-                    label: '資安合規',
-                    desc: '底層內建 RBAC 權限控管、個資遮蔽與稽核軌跡。',
+                    zh: { label: '資安合規', desc: '底層內建 RBAC 權限控管、個資遮蔽與稽核軌跡。' },
+                    en: { label: 'Security', desc: 'Built-in RBAC permissions, PII masking, and complete audit logs from day one.' },
                     pos: new THREE.Vector3(2.15, -1.15, -1.02)
                 },
                 {
-                    label: '數據治理',
-                    desc: '破除資料孤島、建置資料湖與 BI 戰情室，讓管理層一眼看懂全局。',
+                    zh: { label: '數據治理', desc: '破除資料孤島、建置資料湖與 BI 戰情室，讓管理層一眼看懂全局。' },
+                    en: { label: 'Data Ops', desc: 'Eliminate silos with data lakes and executive BI dashboards for instant clarity.' },
                     pos: new THREE.Vector3(-2.22, -0.92, 1.12)
                 }
             ];
@@ -1298,7 +1644,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'node-pill pointer-events-auto' + (idx === 0 ? ' active' : '');
-                btn.innerHTML = `<span class="node-dot"></span><span>${facet.label}</span>`;
+                btn.innerHTML = `<span class="node-dot"></span><span class="node-label">${facet[currentLang].label}</span>`;
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     selectFacet(idx);
@@ -1319,17 +1665,31 @@
                 if (captionWrap && captionTitle && captionDesc) {
                     captionWrap.style.opacity = '0.25';
                     setTimeout(() => {
-                        captionTitle.textContent = identityFacets[activeIdx].label;
-                        captionDesc.textContent = identityFacets[activeIdx].desc;
+                        captionTitle.textContent = identityFacets[activeIdx][currentLang].label;
+                        captionDesc.textContent = identityFacets[activeIdx][currentLang].desc;
                         captionWrap.style.opacity = '1';
                     }, 120);
                 }
             }
 
+            // Expose live language sync for 3D floating nodes + active caption
+            updateMobiusLanguage = function(lang) {
+                nodeObjects.forEach((item) => {
+                    const labelEl = item.btn.querySelector('.node-label');
+                    if (labelEl) {
+                        labelEl.textContent = item.facet[lang].label;
+                    }
+                });
+                if (captionTitle && captionDesc) {
+                    captionTitle.textContent = identityFacets[activeIdx][lang].label;
+                    captionDesc.textContent = identityFacets[activeIdx][lang].desc;
+                }
+            };
+
             // Initialize first caption
             if (captionTitle && captionDesc) {
-                captionTitle.textContent = identityFacets[0].label;
-                captionDesc.textContent = identityFacets[0].desc;
+                captionTitle.textContent = identityFacets[0][currentLang].label;
+                captionDesc.textContent = identityFacets[0][currentLang].desc;
             }
 
             // Drag Rotation with Silky Inertia & Click Detection
