@@ -73,6 +73,15 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
+        /* Hide horizontal scrollbar on mobile quick-nav */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
         /* Signature 4px Tiffany Blue Ribbon pinned at viewport top */
         .tiffany-ribbon {
             height: 4px;
@@ -211,26 +220,47 @@
     <div class="tiffany-ribbon w-full fixed top-0 left-0 z-50"></div>
 
     <!-- ==========================================================================
-         Minimalist Sticky Header (Strictly 3 Clean Links on Right)
+         Intuitive Sticky Header (Recruiter-First Direct Navigation)
          ========================================================================== -->
-    <header class="sticky top-[4px] z-40 bg-white/90 backdrop-blur-md border-b border-[rgba(15,23,42,0.08)]">
-        <div class="max-w-6xl mx-auto px-6 sm:px-10 h-16 sm:h-[72px] flex items-center justify-between">
+    <header class="sticky top-[4px] z-40 bg-white/95 backdrop-blur-md border-b border-[rgba(15,23,42,0.08)]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-4">
             <!-- Left: Clean Wordmark + Tiny 6px Tiffany Dot -->
-            <a href="#top" class="inline-flex items-center gap-2.5 group">
+            <a href="#top" class="inline-flex items-center gap-2.5 group shrink-0">
                 <span class="w-[6px] h-[6px] rounded-full bg-tiffany inline-block transition-transform duration-300 group-hover:scale-125"></span>
                 <span class="text-base sm:text-[17px] font-bold tracking-wider text-obsidian">郭奕正</span>
-                <span class="hidden sm:inline-block font-mono text-xs font-medium tracking-[0.22em] text-slatemuted uppercase ml-1">
+                <span class="hidden lg:inline-block font-mono text-xs font-medium tracking-[0.22em] text-slatemuted uppercase ml-1">
                     GENOS KUO
                 </span>
             </a>
 
-            <!-- Right: STRICTLY 3 Clean Anchor Links -->
-            <nav aria-label="主要導覽" class="flex items-center gap-6 sm:gap-10 text-sm sm:text-[15px] font-medium text-slatecopy">
-                <a href="#philosophy" class="hover:text-obsidian transition-colors">核心理念</a>
-                <a href="#specs" class="hover:text-obsidian transition-colors">交付型錄</a>
-                <a href="#showcase" class="hover:text-obsidian transition-colors">商轉與治理</a>
+            <!-- Desktop: Clear, Zero-Guessing Navigation -->
+            <nav aria-label="主要導覽" class="hidden md:flex items-center gap-6 lg:gap-8 text-[14.5px] font-medium text-slatecopy">
+                <a href="#philosophy" class="hover:text-obsidian transition-colors">合作理念</a>
+                <a href="#specs" class="hover:text-obsidian transition-colors">我能交付什麼</a>
+                <a href="#architecture" class="hover:text-obsidian transition-colors">架構實力</a>
+                <a href="#showcase" class="hover:text-obsidian transition-colors">實機與數據治理</a>
+                <a href="#credentials" class="hover:text-obsidian transition-colors">專案經歷</a>
+                <a href="#contact" class="btn-obsidian px-4 py-2 rounded-full text-[13.5px] font-medium tracking-wide">
+                    聯絡約訪
+                </a>
             </nav>
+
+            <!-- Mobile: Primary Direct Contact Action -->
+            <a href="#contact" class="md:hidden btn-obsidian px-4 py-1.5 rounded-full text-xs font-medium tracking-wide shrink-0">
+                聯絡約訪
+            </a>
         </div>
+
+        <!-- Mobile Quick-Jump Strip (1-Tap Access without Hidden Menus) -->
+        <nav aria-label="行動版快速導覽" class="md:hidden border-t border-[rgba(15,23,42,0.06)] bg-white/95">
+            <div class="flex items-center gap-5 px-5 py-2.5 overflow-x-auto no-scrollbar text-[13.5px] font-medium text-slatecopy whitespace-nowrap">
+                <a href="#philosophy" class="hover:text-obsidian transition-colors">合作理念</a>
+                <a href="#specs" class="hover:text-obsidian transition-colors">我能交付什麼</a>
+                <a href="#architecture" class="hover:text-obsidian transition-colors">架構實力</a>
+                <a href="#showcase" class="hover:text-obsidian transition-colors">實機與數據治理</a>
+                <a href="#credentials" class="hover:text-obsidian transition-colors">專案經歷</a>
+            </div>
+        </nav>
     </header>
 
     <!-- ==========================================================================
@@ -263,8 +293,8 @@
                     </p>
                 </div>
 
-                <!-- Strictly ONE Primary CTA Button -->
-                <div class="pt-2">
+                <!-- Primary CTA Button -->
+                <div class="pt-2 flex flex-wrap items-center gap-3">
                     <a href="https://genos-career.netlify.app/" target="_blank" rel="noopener noreferrer"
                        class="btn-obsidian inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-[15.5px] font-medium tracking-wide">
                         <span>專案計劃執行管理經歷</span>
@@ -305,12 +335,12 @@
         </section>
 
         <!-- ======================================================================
-             SECTION 01: 核心理念 (#philosophy)
+             SECTION 01: 合作理念 (#philosophy)
              ====================================================================== -->
-        <section id="philosophy" class="scroll-mt-24 space-y-12 reveal">
+        <section id="philosophy" class="scroll-mt-28 space-y-12 reveal">
             <div class="space-y-3 pb-7 border-b border-[rgba(15,23,42,0.08)]">
                 <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
-                    01 / CORE PHILOSOPHY · 核心理念
+                    01 / CORE PHILOSOPHY · 合作理念
                 </p>
                 <h2 class="text-2xl sm:text-4xl font-bold text-obsidian tracking-tight leading-snug">
                     科技需求，始終來自於人。
@@ -348,7 +378,7 @@
                             以終為始：只要問題還存在，就極盡 AI 所能找出答案
                         </h3>
                         <p class="text-[16px] leading-[1.85] text-slatecopy">
-                            不受限於傳統工具與舊流程框架。面對企業營運卡關、跨部門內耗與效率黑洞，持續以系統架構思維拆解並驗證解法，極盡 AI 與工程所能，<span class="font-semibold text-obsidian">讓問題真正減少存在。</span>
+                            不受限於傳統工具與舊流程框架。面對企業營運卡關、跨部門協作斷層與效率黑洞，持續以系統架構思維拆解並驗證解法，極盡 AI 與工程所能，<span class="font-semibold text-obsidian">讓問題真正減少存在。</span>
                         </p>
                     </div>
                 </article>
@@ -372,12 +402,12 @@
         </section>
 
         <!-- ======================================================================
-             SECTION 02: 企業 AI 實戰交付型錄 (#specs) — PRODUCT CATALOG FORMAT
+             SECTION 02: 我能交付什麼 (#specs) — PRODUCT CATALOG FORMAT
              ====================================================================== -->
-        <section id="specs" class="scroll-mt-24 space-y-12 reveal">
+        <section id="specs" class="scroll-mt-28 space-y-12 reveal">
             <div class="space-y-4 pb-7 border-b border-[rgba(15,23,42,0.08)]">
                 <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
-                    02 / SOLUTION CATALOG · 企業 AI 實戰交付型錄
+                    02 / SOLUTION CATALOG · 我能交付什麼
                 </p>
                 <h2 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
                     六大核心模組：我能為企業直接交付什麼？
@@ -426,12 +456,9 @@
                             </li>
                         </ul>
                     </div>
-                    <div class="pt-5 border-t border-[rgba(15,23,42,0.06)] flex items-center justify-between gap-2 text-xs font-mono text-slatemuted">
-                        <span>交付成果：可擴充輕量 ERP 系統</span>
-                        <a href="https://aia-chiusociety.vercel.app/mma.html" target="_blank" rel="noopener noreferrer" class="text-tiffany-deep hover:text-obsidian font-medium transition-colors">
-                            檢視中台實機 ↗
-                        </a>
-                    </div>
+                    <p class="pt-5 border-t border-[rgba(15,23,42,0.06)] text-xs font-mono text-slatemuted">
+                        交付成果：可擴充輕量 ERP 系統（面試現場可實機展示）
+                    </p>
                 </article>
 
                 <!-- SPEC-02: CRM -->
@@ -563,8 +590,8 @@
                     </div>
                     <div class="pt-5 border-t border-[rgba(15,23,42,0.06)] flex items-center justify-between gap-2 text-xs font-mono text-slatemuted">
                         <span>交付成果：五階段數據治理與即時戰情室</span>
-                        <a href="https://aia-chiusociety.vercel.app/mma.html" target="_blank" rel="noopener noreferrer" class="text-tiffany-deep hover:text-obsidian font-medium transition-colors">
-                            檢視治理實機 ↗
+                        <a href="https://aia-chiusociety.vercel.app/mma.html" target="_blank" rel="noopener noreferrer" class="text-tiffany-deep hover:text-obsidian font-medium transition-colors shrink-0">
+                            數據治理規格與流程說明 ↗
                         </a>
                     </div>
                 </article>
@@ -616,12 +643,12 @@
         </section>
 
         <!-- ======================================================================
-             SECTION 03: 全端架構實力 (#architecture)
+             SECTION 03: 架構實力 (#architecture)
              ====================================================================== -->
-        <section id="architecture" class="scroll-mt-24 space-y-12 reveal">
+        <section id="architecture" class="scroll-mt-28 space-y-12 reveal">
             <div class="space-y-3 pb-7 border-b border-[rgba(15,23,42,0.08)]">
                 <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
-                    03 / FULL-STACK ARCHITECTURE · 全端系統架構能耐
+                    03 / FULL-STACK ARCHITECTURE · 架構實力
                 </p>
                 <h2 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
                     從底層邏輯到商轉上線，四階段完整交付
@@ -702,45 +729,45 @@
         </section>
 
         <!-- ======================================================================
-             SECTION 04: 代表商轉實績與五階段數據治理 (#showcase)
+             SECTION 04: 實機與數據治理 (#showcase)
              ====================================================================== -->
-        <section id="showcase" class="scroll-mt-24 space-y-12 reveal">
+        <section id="showcase" class="scroll-mt-28 space-y-12 reveal">
             <div class="space-y-3 pb-7 border-b border-[rgba(15,23,42,0.08)]">
                 <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
-                    04 / COMMERCIAL CASE STUDIES · 代表商轉與數據治理實績
+                    04 / LIVE SYSTEMS &amp; DATA GOVERNANCE · 實機與數據治理
                 </p>
                 <h2 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
-                    代表商轉實績 × 五階段全端數據治理
+                    數據治理規格流程 × 線上商轉實機
                 </h2>
                 <p class="text-[17px] text-slatecopy">
-                    不靠 Demo 簡報說故事——直接檢驗已上線營運的真實商業系統與全端數據治理中台。
+                    不靠空泛簡報說故事——直接檢閱五階段數據治理規格流程，以及已上線營運的真實商業系統。
                 </p>
             </div>
 
-            <!-- Showcase 01: 企業全端數據治理與 ERP/BI 決策中台 (mma.html) -->
+            <!-- Showcase 01: 數據治理規格與流程說明 (mma.html) -->
             <article class="showcase-surface rounded-2xl p-8 sm:p-11 lg:p-14 space-y-10">
                 <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
                     <div class="space-y-5 max-w-3xl">
                         <div class="inline-flex items-center gap-2.5">
                             <span class="w-2 h-2 rounded-full bg-tiffany"></span>
                             <span class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany-deep uppercase">
-                                ENTERPRISE DATA GOVERNANCE · ERP &amp; BI COMMAND CENTER
+                                DATA GOVERNANCE SPECIFICATION · 5-STAGE WORKFLOW
                             </span>
                         </div>
 
                         <h3 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
-                            企業全端數據治理與 ERP / BI 決策中台
+                            數據治理規格與流程說明
                         </h3>
 
                         <p class="text-[17px] leading-[1.85] text-slatecopy">
-                            過去已實際獨立完成<span class="font-semibold text-obsidian">全端數據治理落地專案</span>，具備將跨部門散落的資料孤島（Excel、異質系統表單）自動化清洗、整合匯入關聯式資料庫並建置<span class="font-semibold text-obsidian">企業級資料湖（Data Lake）與星狀資料倉儲</span>的完整實戰能力。嚴格恪守商業 NDA 合規原則，本展示系統採用完全獨立建構、跨表邏輯嚴密勾稽之合成數據，直接呈現從底層數據治理到高階財務分析的完整交付水準。
+                            過去已實際獨立完成<span class="font-semibold text-obsidian">全端數據治理落地專案</span>，具備將跨部門散落的資料孤島（Excel、異質系統表單）自動化清洗、整合匯入關聯式資料庫並建置<span class="font-semibold text-obsidian">企業級資料湖（Data Lake）與星狀資料倉儲</span>的完整實戰能力。嚴格恪守商業 NDA 合規原則，此頁面完整拆解五階段數據治理的執行規格與流程邏輯，並以獨立建構、跨表邏輯嚴密勾稽的合成數據示範高階決策交付水準。
                         </p>
                     </div>
 
                     <div class="shrink-0 lg:pt-8">
                         <a href="https://aia-chiusociety.vercel.app/mma.html" target="_blank" rel="noopener noreferrer"
                            class="btn-obsidian inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-[15.5px] font-medium tracking-wide w-full sm:w-auto">
-                            <span>前往檢視數據治理中台</span>
+                            <span>查看數據治理規格與流程說明</span>
                             <span class="font-mono text-sm">↗</span>
                         </a>
                     </div>
@@ -797,7 +824,7 @@
                         </div>
 
                         <h3 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
-                            國中社會科智能解題系統
+                            國中社會科智能解題系統（線上商轉實機）
                         </h3>
 
                         <p class="text-[17px] leading-[1.85] text-slatecopy">
@@ -833,15 +860,15 @@
         </section>
 
         <!-- ======================================================================
-             SECTION 05: 專案資歷與聯絡 (#credentials)
+             SECTION 05: 專案經歷與聯絡約訪 (#credentials / #contact)
              ====================================================================== -->
-        <section id="credentials" class="scroll-mt-24 space-y-12 reveal">
+        <section id="credentials" class="scroll-mt-28 space-y-12 reveal">
             <div class="space-y-3 pb-7 border-b border-[rgba(15,23,42,0.08)]">
                 <p class="font-mono text-xs font-medium tracking-[0.2em] text-tiffany uppercase">
-                    05 / CREDENTIALS &amp; CONTACT · 專案經歷與聯絡
+                    05 / CREDENTIALS &amp; CONTACT · 專案經歷與聯絡約訪
                 </p>
                 <h2 class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
-                    專案資歷與聯絡
+                    專案經歷與聯絡約訪
                 </h2>
             </div>
 
@@ -886,14 +913,14 @@
                     </p>
                 </a>
 
-                <!-- Card 3: 聯絡資訊 -->
-                <div class="gallery-card rounded-xl p-8 flex flex-col justify-between gap-7">
+                <!-- Card 3: 聯絡資訊 (#contact anchor) -->
+                <div id="contact" class="scroll-mt-28 gallery-card rounded-xl p-8 flex flex-col justify-between gap-7">
                     <div class="space-y-3">
                         <p class="font-mono text-xs font-medium tracking-[0.16em] text-tiffany uppercase">
                             DIRECT CONTACT
                         </p>
                         <h3 class="text-xl font-bold text-obsidian tracking-tight">
-                            聯絡資訊
+                            聯絡資訊與面試約訪
                         </h3>
                         <p class="text-[15px] leading-relaxed text-slatecopy">
                             經濟部標準局氫能戰略計劃副管理師<br>
@@ -959,7 +986,7 @@
          ========================================================================== -->
     <script>
         /* --------------------------------------------------------------------------
-1. Clipboard Copy with Quiet Toast Feedback (iFrame-safe)
+           1. Clipboard Copy with Quiet Toast Feedback (iFrame-safe)
            -------------------------------------------------------------------------- */
         let toastTimer = null;
 
@@ -992,7 +1019,7 @@
         }
 
         /* --------------------------------------------------------------------------
-2. Restrained IntersectionObserver Scroll Reveal
+           2. Restrained IntersectionObserver Scroll Reveal
            -------------------------------------------------------------------------- */
         function initScrollReveal() {
             const elements = document.querySelectorAll('.reveal');
@@ -1013,7 +1040,7 @@
         }
 
         /* --------------------------------------------------------------------------
-3. Three.js Bright Studio Parametric Möbius Strip + 6 Identity Nodes
+           3. Three.js Bright Studio Parametric Möbius Strip + 6 Identity Nodes
            -------------------------------------------------------------------------- */
         function initMobiusStrip() {
             const container = document.getElementById('crystal-stage');
